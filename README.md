@@ -8,13 +8,13 @@ Model service metadata for AI agents and developer tools. It turns access detail
 
 Each provider record describes:
 
-- Identity: id, name, description, type, and country of origin
-- Endpoints: chat and reasoning (Anthropic Messages, OpenAI Responses, OpenAI Chat Completions, Google generateContent, Google Interactions), embeddings and reranking (OpenAI Embeddings, Cohere Rerank, Voyage Rerank), generative media (Generative Media, covering speech, audio, image, and video APIs), workflow (ComfyUI Prompt), and decision (System One). Dynamic addresses support template placeholders and variable descriptions; see [GLOSSARY.md](GLOSSARY.md) for the complete protocol list.
+- Identity: id, name, description, type, capabilities (`text`, `image`, `audio`, `video`, `embedding`, `rerank`, `decision`, `3d`), and country of origin
+- Endpoints: organized into three tiers: core protocols in `endpoints` (Anthropic Messages, OpenAI Responses, OpenAI Chat Completions, Google generateContent, Google Interactions), cross-vendor protocols in `shared_endpoints` (OpenAI Embeddings, OpenAI Images Generations, OpenAI Audio Speech, OpenAI Audio Transcriptions, Cohere Rerank, System One), and provider-native protocols in `custom_endpoints`. Dynamic addresses support template placeholders and variable descriptions; see [GLOSSARY.md](GLOSSARY.md) for the complete definitions.
 - Model lists: model list URLs grouped by list type, plus response parsing formats (`openai`, `anthropic`, `google`, and `ollama`)
 - Links: official site, console, developer documentation, API reference, GitHub, API keys, billing, model catalog, and pricing
 - Icons: official artwork (`color`) with light and dark theme variants (`light` and `dark`), falling back to `color` when a variant is missing
 
-Providers are grouped by `type` into `vendor` (official vendors), `relay` (relay and aggregation services), `local` (local services), and `decision` (decision-making model services). A regular provider with additional decision capabilities can declare a `system_one` endpoint without changing its primary type.
+Providers are grouped by `type` into `vendor` (official vendors), `relay` (relay and aggregation services), `local` (local services), and `decision` (decision-making model services). A regular provider with additional decision capabilities can declare `system_one` in `shared_endpoints` without changing its primary type.
 
 When a vendor operates both a China site and an international site, ids use the paired `_cn` and `_global` suffixes, and names end with `(CN)` and `(Global)` respectively. Services with a single site or split across independent platforms don't use region suffixes. The optional `origin_country` field records the vendor's country (ISO 3166-1 alpha-2), independent of region suffixes. Service availability regions are outside the scope of this dataset.
 

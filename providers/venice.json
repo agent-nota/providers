@@ -4,6 +4,7 @@
   "name": "Venice AI",
   "description": "Private, OpenAI-compatible API for open models.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/venice/color.svg",
@@ -22,7 +23,9 @@
   },
   "endpoints": {
     "openai_chat_completions": "https://api.venice.ai/api/v1",
-    "openai_responses": "https://api.venice.ai/api/v1",
+    "openai_responses": "https://api.venice.ai/api/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.venice.ai/api/v1"
   },
   "models_endpoints": {

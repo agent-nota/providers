@@ -4,6 +4,7 @@
   "name": "OCI Generative AI",
   "description": "Managed OpenAI-compatible generative AI inference API on Oracle Cloud Infrastructure.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/oci/color.svg",

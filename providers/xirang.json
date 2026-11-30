@@ -4,6 +4,7 @@
   "name": "China Telecom Xirang",
   "description": "Multi-provider AI model inference and TokenHub platform from China Telecom.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/xirang/color.svg",
@@ -16,7 +17,9 @@
     "docs": "https://www.ctyun.cn/document"
   },
   "endpoints": {
-    "openai_chat_completions": "https://ai.ctaigw.cn/v1",
+    "openai_chat_completions": "https://ai.ctaigw.cn/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://ai.ctaigw.cn/v1"
   },
   "models_endpoints": {

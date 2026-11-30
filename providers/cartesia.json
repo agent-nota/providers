@@ -4,6 +4,7 @@
   "name": "Cartesia",
   "description": "Low-latency Sonic text-to-speech and Ink speech-to-text API from Cartesia.",
   "type": "vendor",
+  "capabilities": ["audio"],
   "origin_country": "us",
   "icon": {
     "color": "icons/cartesia/color.svg",
@@ -17,7 +18,7 @@
     "github": "https://github.com/cartesia-ai",
     "pricing": "https://www.cartesia.ai/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://api.cartesia.ai"
+  "custom_endpoints": {
+    "cartesia": "https://api.cartesia.ai"
   }
 }

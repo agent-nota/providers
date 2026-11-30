@@ -4,6 +4,7 @@
   "name": "Runway",
   "description": "Official video and visual generation API from Runway.",
   "type": "vendor",
+  "capabilities": ["image", "video"],
   "origin_country": "us",
   "icon": {
     "color": "icons/runway/color.svg",
@@ -18,7 +19,7 @@
     "github": "https://github.com/runwayml",
     "pricing": "https://docs.dev.runwayml.com/guides/pricing/"
   },
-  "endpoints": {
-    "generative_media": "https://api.dev.runwayml.com/v1"
+  "custom_endpoints": {
+    "runway": "https://api.dev.runwayml.com/v1"
   }
 }

@@ -4,6 +4,7 @@
   "name": "Databricks",
   "description": "Managed foundation model serving and AI Gateway APIs on Databricks.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/databricks/color.svg",
@@ -21,7 +22,9 @@
   "endpoints": {
     "anthropic_messages": "https://{host}/serving-endpoints/anthropic",
     "openai_responses": "https://{host}/serving-endpoints",
-    "openai_chat_completions": "https://{host}/serving-endpoints",
+    "openai_chat_completions": "https://{host}/serving-endpoints"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://{host}/serving-endpoints"
   },
   "endpoint_variables": {

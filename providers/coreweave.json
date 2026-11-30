@@ -4,6 +4,7 @@
   "name": "CoreWeave",
   "description": "CoreWeave Forge Serverless Inference API for open foundation models.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/coreweave/color.svg",

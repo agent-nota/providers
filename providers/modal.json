@@ -4,6 +4,7 @@
   "name": "Modal",
   "description": "Managed serverless inference gateway for open models from Modal.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/modal/color.svg",

@@ -4,6 +4,7 @@
   "name": "Xiaomi MiMo",
   "description": "Official MiMo model API from Xiaomi.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/xiaomi/color.svg",

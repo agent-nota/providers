@@ -4,6 +4,7 @@
   "name": "Stability AI",
   "description": "Official Stable Image generation and editing REST API from Stability AI.",
   "type": "vendor",
+  "capabilities": ["image"],
   "origin_country": "gb",
   "icon": {
     "color": "icons/stability/color.svg",
@@ -19,7 +20,7 @@
     "api_keys": "https://platform.stability.ai/account/keys",
     "pricing": "https://docs.stability.ai/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://api.stability.ai/v2beta"
+  "custom_endpoints": {
+    "stability": "https://api.stability.ai/v2beta"
   }
 }

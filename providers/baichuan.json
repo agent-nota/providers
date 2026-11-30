@@ -4,6 +4,7 @@
   "name": "Baichuan AI",
   "description": "Official model API from Baichuan AI.",
   "type": "vendor",
+  "capabilities": ["text", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/baichuan/color.svg",
@@ -19,7 +20,9 @@
     "pricing": "https://platform.baichuan-ai.com/price"
   },
   "endpoints": {
-    "openai_chat_completions": "https://api.baichuan-ai.com/v1",
+    "openai_chat_completions": "https://api.baichuan-ai.com/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.baichuan-ai.com/v1"
   },
   "models_endpoints": {

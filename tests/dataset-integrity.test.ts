@@ -10,10 +10,22 @@ const iconsDir = path.join(repoRoot, 'icons');
 interface ProviderRecord {
   id: string;
   type: 'vendor' | 'relay' | 'local' | 'decision';
+  capabilities: string[];
   origin_country?: string;
   icon?: Record<string, string>;
-  endpoints: Record<string, string>;
+  endpoints?: Record<string, string>;
+  shared_endpoints?: Record<string, string>;
+  custom_endpoints?: Record<string, string>;
 }
+
+const SHARED_PROTOCOL_CAPABILITY: Record<string, string> = {
+  openai_embeddings: 'embedding',
+  openai_images_generations: 'image',
+  openai_audio_speech: 'audio',
+  openai_audio_transcriptions: 'audio',
+  cohere_rerank: 'rerank',
+  system_one: 'decision',
+};
 
 function isAscii(value: string): boolean {
   return [...value].every((char) => char.charCodeAt(0) <= 0x7f);
@@ -72,7 +84,31 @@ test('active provider records keep dataset invariants without pinning the provid
     }
 
     if (record.type === 'decision') {
-      assert.ok(record.endpoints.system_one, `${record.id} decision provider should define endpoints.system_one`);
+      assert.ok(
+        record.shared_endpoints?.system_one,
+        `${record.id} decision provider should define shared_endpoints.system_one`
+      );
+      assert.ok(
+        record.capabilities.includes('decision'),
+        `${record.id} decision provider should include decision capability`
+      );
+    }
+
+    if (Object.keys(record.endpoints ?? {}).length > 0) {
+      assert.ok(
+        record.capabilities.includes('text'),
+        `${record.id} with core endpoints should include text capability`
+      );
+    }
+
+    for (const protocol of Object.keys(record.shared_endpoints ?? {})) {
+      const requiredCapability = SHARED_PROTOCOL_CAPABILITY[protocol];
+      if (requiredCapability) {
+        assert.ok(
+          record.capabilities.includes(requiredCapability),
+          `${record.id} with shared_endpoints.${protocol} should include ${requiredCapability} capability`
+        );
+      }
     }
   }
 

@@ -4,6 +4,7 @@
   "name": "Ollama Cloud",
   "description": "Hosted cloud model API from Ollama.",
   "type": "vendor",
+  "capabilities": ["text", "decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/ollama/color.svg",
@@ -22,7 +23,9 @@
   "endpoints": {
     "anthropic_messages": "https://ollama.com",
     "openai_responses": "https://ollama.com/v1",
-    "openai_chat_completions": "https://ollama.com/v1",
+    "openai_chat_completions": "https://ollama.com/v1"
+  },
+  "shared_endpoints": {
     "system_one": "https://ollama.com/v1"
   },
   "models_endpoints": {

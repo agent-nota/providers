@@ -4,6 +4,7 @@
   "name": "AIOnly",
   "description": "Unified multi-provider AI model aggregation gateway.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/aionly/color.svg",

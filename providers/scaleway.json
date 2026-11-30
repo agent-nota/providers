@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "scaleway",
+  "name": "Scaleway Generative APIs",
+  "description": "Managed European OpenAI-compatible generative AI inference API on Scaleway.",
+  "type": "relay",
+  "capabilities": ["text", "audio", "embedding", "rerank"],
+  "origin_country": "fr",
+  "icon": {
+    "color": "icons/scaleway/color.svg",
+    "light": "icons/scaleway/light.svg",
+    "dark": "icons/scaleway/dark.svg"
+  },
+  "links": {
+    "official": "https://www.scaleway.com/en/generative-apis/",
+    "console": "https://console.scaleway.com",
+    "docs": "https://www.scaleway.com/en/docs/generative-apis/",
+    "api_reference": "https://www.scaleway.com/en/developers/api/generative-apis/",
+    "github": "https://github.com/scaleway",
+    "api_keys": "https://console.scaleway.com/iam/api-keys",
+    "models": "https://www.scaleway.com/en/docs/generative-apis/reference-content/supported-models/",
+    "pricing": "https://www.scaleway.com/en/pricing/"
+  },
+  "endpoints": {
+    "openai_responses": "https://api.scaleway.ai/v1",
+    "openai_chat_completions": "https://api.scaleway.ai/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.scaleway.ai/v1",
+    "openai_audio_transcriptions": "https://api.scaleway.ai/v1",
+    "cohere_rerank": "https://api.scaleway.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.scaleway.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

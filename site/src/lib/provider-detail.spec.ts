@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  countProviderEndpoints,
   fillEndpoints,
   fillEndpointTemplate,
   fillModelsEndpoints,
   findProvider,
   listModelsEndpoints,
+  listProviderCapabilities,
+  listProviderEndpointGroups,
   listProviderLinks,
   resolveRegionPairing,
   type ProviderDictionary,
@@ -16,6 +19,7 @@ function makeProvider(id: string, overrides: Partial<ProviderRecord> = {}): Prov
     id,
     name: `Provider ${id}`,
     type: 'vendor',
+    capabilities: ['text'],
     icon: { color: `icons/${id}/color.svg` },
     links: { official: `https://${id}.example.com` },
     endpoints: { openai_chat_completions: `https://api.${id}.example.com/v1` },
@@ -267,5 +271,74 @@ describe('listModelsEndpoints', () => {
 
   it('returns an empty list when no model list endpoints are declared', () => {
     expect(listModelsEndpoints(undefined)).toEqual([]);
+  });
+});
+
+describe('tiered endpoints and capabilities helpers', () => {
+  it('counts endpoints across core, shared, and custom tiers', () => {
+    const provider = makeProvider('multi', {
+      capabilities: ['text', 'embedding', 'video'],
+      endpoints: { openai_chat_completions: 'https://api.example.com/v1' },
+      shared_endpoints: {
+        openai_embeddings: 'https://api.example.com/v1',
+        cohere_rerank: 'https://api.example.com/v1',
+      },
+      custom_endpoints: {
+        vendor_video: 'https://video.example.com/v1',
+      },
+    });
+
+    expect(countProviderEndpoints(provider)).toBe(4);
+  });
+
+  it('orders capabilities by schema order then unknown keys sorted', () => {
+    expect(listProviderCapabilities(['video', 'custom_cap', 'text', 'VIDEO', '3d', 'audio'])).toEqual([
+      'text',
+      'audio',
+      'video',
+      '3d',
+      'custom_cap',
+    ]);
+  });
+
+  it('lists non-empty endpoint groups in tier order while preserving custom declaration order', () => {
+    const provider = makeProvider('tiered', {
+      endpoints: {
+        openai_chat_completions: 'https://api.example.com/v1',
+        anthropic_messages: 'https://api.example.com',
+      },
+      shared_endpoints: {
+        system_one: 'https://api.example.com/v1',
+        openai_embeddings: 'https://api.example.com/v1',
+      },
+      custom_endpoints: {
+        zeta_native: 'https://api.example.com/zeta',
+        alpha_native: 'https://api.example.com/alpha',
+      },
+    });
+
+    expect(listProviderEndpointGroups(provider)).toEqual([
+      {
+        key: 'endpoints',
+        entries: [
+          { protocol: 'anthropic_messages', url: 'https://api.example.com' },
+          { protocol: 'openai_chat_completions', url: 'https://api.example.com/v1' },
+        ],
+      },
+      {
+        key: 'shared_endpoints',
+        entries: [
+          { protocol: 'openai_embeddings', url: 'https://api.example.com/v1' },
+          { protocol: 'system_one', url: 'https://api.example.com/v1' },
+        ],
+      },
+      {
+        key: 'custom_endpoints',
+        entries: [
+          { protocol: 'zeta_native', url: 'https://api.example.com/zeta' },
+          { protocol: 'alpha_native', url: 'https://api.example.com/alpha' },
+        ],
+      },
+    ]);
   });
 });

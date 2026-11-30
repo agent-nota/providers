@@ -4,6 +4,7 @@
   "name": "Recraft",
   "description": "OpenAI-compatible raster and vector image generation API from Recraft.",
   "type": "vendor",
+  "capabilities": ["image"],
   "icon": {
     "color": "icons/recraft/color.svg",
     "light": "icons/recraft/light.svg",
@@ -17,7 +18,7 @@
     "api_keys": "https://app.recraft.ai/profile/api",
     "pricing": "https://www.recraft.ai/docs/api-reference/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://external.api.recraft.ai/v1"
+  "shared_endpoints": {
+    "openai_images_generations": "https://external.api.recraft.ai/v1"
   }
 }

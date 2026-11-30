@@ -4,6 +4,7 @@
   "name": "Perplexity",
   "description": "Search-grounded model API from Perplexity.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/perplexity/color.svg",

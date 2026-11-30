@@ -4,6 +4,7 @@
   "name": "PH8",
   "description": "Multi-provider AI model aggregation and open API platform.",
   "type": "relay",
+  "capabilities": ["text", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/ph8/color.svg",
@@ -19,7 +20,9 @@
   },
   "endpoints": {
     "anthropic_messages": "https://ph8.co",
-    "openai_chat_completions": "https://ph8.co/openai/v1",
+    "openai_chat_completions": "https://ph8.co/openai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://ph8.co/openai/v1",
     "cohere_rerank": "https://ph8.co/openai/v1"
   },

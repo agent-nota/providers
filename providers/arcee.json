@@ -4,6 +4,7 @@
   "name": "Arcee AI",
   "description": "Official Trinity and open-weight model inference API from Arcee AI.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/arcee/color.svg",

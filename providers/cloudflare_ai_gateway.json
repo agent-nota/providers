@@ -4,6 +4,7 @@
   "name": "Cloudflare AI Gateway",
   "description": "Gateway for routing requests across multiple model providers.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/cloudflare/color.svg",

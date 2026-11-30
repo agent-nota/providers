@@ -4,6 +4,7 @@
   "name": "DeepSeek",
   "description": "Official model API from DeepSeek.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/deepseek/color.svg",

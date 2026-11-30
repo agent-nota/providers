@@ -4,6 +4,7 @@
   "name": "YYLX",
   "description": "Multi-provider AI model relay gateway.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/yylx/color.svg",

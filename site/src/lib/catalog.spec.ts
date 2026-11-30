@@ -6,6 +6,7 @@ function makeProvider(id: string, overrides: Partial<ProviderRecord> = {}): Prov
     id,
     name: `Provider ${id}`,
     type: 'vendor',
+    capabilities: ['text'],
     icon: { color: `icons/${id}/color.svg` },
     links: { official: `https://${id}.example.com` },
     endpoints: { openai_chat_completions: `https://api.${id}.example.com/v1` },

@@ -4,6 +4,7 @@
   "name": "Cloudflare Workers AI",
   "description": "Serverless model inference on Cloudflare Workers AI.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/cloudflare/color.svg",
@@ -22,8 +23,13 @@
   },
   "endpoints": {
     "openai_chat_completions": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
-    "openai_responses": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+    "openai_responses": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+  },
+  "custom_endpoints": {
+    "cloudflare_ai_run": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run"
   },
   "endpoint_variables": {
     "account_id": {

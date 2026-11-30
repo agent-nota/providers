@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "gladia",
+  "name": "Gladia",
+  "description": "Official real-time and pre-recorded speech-to-text and audio intelligence API from Gladia.",
+  "type": "vendor",
+  "capabilities": ["audio"],
+  "origin_country": "fr",
+  "icon": {
+    "color": "icons/gladia/color.svg",
+    "light": "icons/gladia/light.svg",
+    "dark": "icons/gladia/dark.svg"
+  },
+  "links": {
+    "official": "https://www.gladia.io",
+    "console": "https://app.gladia.io",
+    "docs": "https://docs.gladia.io",
+    "api_reference": "https://docs.gladia.io/api-reference",
+    "github": "https://github.com/gladiaio",
+    "api_keys": "https://app.gladia.io/apikeys",
+    "pricing": "https://www.gladia.io/pricing"
+  },
+  "custom_endpoints": {
+    "gladia": "https://api.gladia.io/v2"
+  }
+}

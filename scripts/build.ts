@@ -17,9 +17,12 @@ interface Provider {
   id: string;
   name: string;
   type: 'vendor' | 'relay' | 'local' | 'decision';
+  capabilities?: string[];
   origin_country?: string;
   icon?: Record<string, string>;
   endpoints?: Record<string, string>;
+  shared_endpoints?: Record<string, string>;
+  custom_endpoints?: Record<string, string>;
   endpoint_variables?: Record<string, unknown>;
   models_endpoints?: Record<string, { url: string; format: string }>;
   [key: string]: unknown;
@@ -111,7 +114,9 @@ for (const file of files) {
       const detail =
         error.keyword === 'additionalProperties' && typeof error.params.additionalProperty === 'string'
           ? ` (${error.params.additionalProperty})`
-          : '';
+          : error.keyword === 'propertyNames' && typeof error.params.propertyName === 'string'
+            ? ` (${error.params.propertyName})`
+            : '';
       console.error(`  ${error.instancePath || '/'} ${error.message ?? ''}${detail}`);
     }
     failures++;
@@ -173,6 +178,8 @@ for (const file of files) {
   const usedVariables = new Set<string>();
   const urls = [
     ...Object.values(data.endpoints ?? {}),
+    ...Object.values(data.shared_endpoints ?? {}),
+    ...Object.values(data.custom_endpoints ?? {}),
     ...Object.values(data.models_endpoints ?? {}).map((endpoint) => endpoint.url),
   ];
 

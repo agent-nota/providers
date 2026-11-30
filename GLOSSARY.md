@@ -17,6 +17,21 @@ Provider 的单一分类，取值互斥：
 
 `type` 不表达 API 协议、厂商所属国或服务可用区域。
 
+## capability
+
+Provider 通过已收录接入点对外提供的粗粒度模型能力，一个 Provider 可以同时具备多种能力，受控取值如下：
+
+- `text`：文本对话、推理、代码与多模态输入理解（接受图像、文档或音视频输入并输出文本回复的对话能力归入此类）。
+- `image`：图像生成或图像编辑。
+- `audio`：语音合成（TTS）、音频转写（STT）或原生音频生成。
+- `video`：视频生成或视频编辑。
+- `embedding`：文本或多模态向量嵌入。
+- `rerank`：检索结果语义重排。
+- `decision`：决策路由与模型选择。
+- `3d`：3D 模型生成与纹理、骨骼处理。
+
+能力与接入点协议相互正交：能力表达服务“能做什么”，协议表达请求与响应的线格式。
+
 ## id
 
 Provider 的稳定标识，使用小写 snake_case，同时是数据文件名，通常也是图标目录名（同品牌、独立平台或地区变体可共用同一图标目录）。`id` 一经发布永不复用；Provider 废弃时归档，不能让新服务复用旧 `id`。
@@ -27,29 +42,38 @@ Provider 的稳定标识，使用小写 snake_case，同时是数据文件名，
 
 ## endpoint
 
-Provider 在某种协议下的 API 基地址。一个 Provider 可以同时提供多种协议；同一协议只记录一个基地址。基地址可以包含 `{name}` 占位符，由 `endpoint_variables` 说明其取值。
+Provider 在某种协议下的 API 基地址。按覆盖范围与约束粒度分为三层，彼此独立可选，每条 Provider 记录至少具备其中一层，同一协议在对应层级中只记录一个基地址。基地址可以包含 `{name}` 占位符，由 `endpoint_variables` 说明其取值：
+
+- `endpoints`（核心协议接入点）：面向最广开发者群体与通用基础模型能力的核心主流协议。
+- `shared_endpoints`（跨厂商通用接入点）：面向垂直或专长能力、已形成跨厂商共识的通用协议。
+- `custom_endpoints`（自定义接入点）：单厂商或单一项目专有的原生协议，不受闭合枚举约束。
 
 ## protocol
 
-endpoint 的 API 协议，当前包括：
+受控接入点协议描述具体的请求与响应线格式，按层级分为两类：
+
+核心协议（`endpoints`）：
 
 - `anthropic_messages`：Anthropic Messages
 - `openai_responses`：OpenAI Responses
 - `openai_chat_completions`：OpenAI Chat Completions
-- `openai_embeddings`：OpenAI Embeddings
 - `google_generate_content`：Google Gemini 原生 generateContent
 - `google_interactions`：Google Interactions
+
+跨厂商通用协议（`shared_endpoints`）：
+
+- `openai_embeddings`：OpenAI Embeddings
+- `openai_images_generations`：OpenAI Images Generations
+- `openai_audio_speech`：OpenAI Audio Speech（TTS）
+- `openai_audio_transcriptions`：OpenAI Audio Transcriptions（STT）
 - `cohere_rerank`：Cohere Rerank
-- `voyage_rerank`：Voyage Rerank
-- `generative_media`：生成式媒体接入点，统一承载语音合成、音频转写、图像生成、视频生成及多模态媒体推理服务
-- `comfyui_prompt`：ComfyUI 原生工作流接口
 - `system_one`：决策型模型的 System One 协议
 
-大多数协议名描述具体的请求与响应形状；`generative_media` 作为语音、图像与视频类媒体服务的统一入口键，具体线格式由对应 Provider 决定。协议与 Provider 的 `type` 无关；普通 Provider 提供附加决策能力时，同样可以声明 `system_one` 而不改变主类型。
+不归属上述受控枚举的单厂商或单项目原生协议（例如各厂商自有音视频、图像、3D、工作流或专有重排接口）记录在 `custom_endpoints` 中，键名由对应服务按原生协议体系如实命名。协议与 Provider 的 `type` 无关；普通 Provider 提供附加决策能力时，同样可以在 `shared_endpoints` 中声明 `system_one` 而不改变主类型。
 
 ## endpoint variable
 
-endpoint 与 models endpoint 地址中 `{name}` 占位符的取值说明，用于云资源名、区域、工作区、账号或动态本地端口等因部署环境而异的场景。
+`endpoints`、`shared_endpoints`、`custom_endpoints` 与 `models_endpoints` 地址中 `{name}` 占位符的取值说明，用于云资源名、区域、工作区、账号或动态本地端口等因部署环境而异的场景。
 
 ## models endpoint
 

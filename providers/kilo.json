@@ -4,6 +4,7 @@
   "name": "Kilo AI Gateway",
   "description": "Unified multi-provider AI model gateway from Kilo.",
   "type": "relay",
+  "capabilities": ["text", "decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/kilo/color.svg",
@@ -20,7 +21,9 @@
     "pricing": "https://kilo.ai/pricing"
   },
   "endpoints": {
-    "openai_chat_completions": "https://ai-gateway.kilo.ai/api/v1",
+    "openai_chat_completions": "https://ai-gateway.kilo.ai/api/v1"
+  },
+  "shared_endpoints": {
     "system_one": "https://ai-gateway.kilo.ai/api/v1"
   },
   "models_endpoints": {

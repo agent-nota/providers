@@ -4,6 +4,7 @@
   "name": "AIGoCode",
   "description": "Multi-provider AI coding model gateway and usage management platform.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/aigocode/color.svg",

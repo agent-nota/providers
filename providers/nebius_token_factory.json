@@ -4,6 +4,7 @@
   "name": "Nebius Token Factory",
   "description": "OpenAI-compatible inference for open models on Nebius Token Factory.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "nl",
   "icon": {
     "color": "icons/nebius/color.svg",
@@ -20,7 +21,9 @@
   },
   "endpoints": {
     "openai_chat_completions": "https://api.tokenfactory.nebius.com/v1",
-    "openai_responses": "https://api.tokenfactory.nebius.com/v1",
+    "openai_responses": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.tokenfactory.nebius.com/v1"
   },
   "models_endpoints": {

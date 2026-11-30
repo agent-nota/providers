@@ -4,6 +4,7 @@
   "name": "AI21 Labs",
   "description": "Official Jamba foundation model API from AI21 Labs.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "il",
   "icon": {
     "color": "icons/ai21/color.svg",

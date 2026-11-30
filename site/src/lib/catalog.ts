@@ -1,20 +1,28 @@
 export const PROVIDER_TYPES = ['vendor', 'relay', 'local', 'decision'] as const;
 export type ProviderType = (typeof PROVIDER_TYPES)[number];
 
-// 已知受控枚举与 Schema 保持同步；界面只按需取用，未知键由标签回退逻辑原样展示。
-export const KNOWN_PROTOCOLS = [
+export const KNOWN_CAPABILITIES = ['text', 'image', 'audio', 'video', 'embedding', 'rerank', 'decision', '3d'] as const;
+export type ProviderCapability = (typeof KNOWN_CAPABILITIES)[number];
+
+// 核心主流协议与跨厂商通用协议均与 Schema 保持同步；只有这两层参与目录协议筛选。
+export const KNOWN_CORE_PROTOCOLS = [
   'anthropic_messages',
   'openai_responses',
   'openai_chat_completions',
-  'openai_embeddings',
   'google_generate_content',
   'google_interactions',
+] as const;
+
+export const KNOWN_SHARED_PROTOCOLS = [
+  'openai_embeddings',
+  'openai_images_generations',
+  'openai_audio_speech',
+  'openai_audio_transcriptions',
   'cohere_rerank',
-  'voyage_rerank',
-  'generative_media',
-  'comfyui_prompt',
   'system_one',
 ] as const;
+
+export const KNOWN_PROTOCOLS = [...KNOWN_CORE_PROTOCOLS, ...KNOWN_SHARED_PROTOCOLS] as const;
 
 export const KNOWN_FORMATS = ['openai', 'anthropic', 'google', 'ollama'] as const;
 
@@ -45,24 +53,27 @@ export interface ModelsEndpoint {
   format: string;
 }
 
-// 变量名由 endpoints 中的 `{name}` 占位符引用。
+// 变量名由三层接入点与模型列表地址中的 `{name}` 占位符引用。
 // 说明与示例均为可选纯文本。
 export interface EndpointVariable {
   description?: string;
   example?: string;
 }
 
-// 记录类型只描述站点实际访问的字段；协议、链接与格式键由 Schema 演进，
-// 保持为字符串映射，未知键可以平滑透传而不让站点类型检查失败。
+// 记录类型只描述站点实际访问的字段；协议、能力、链接与格式键由 Schema 演进，
+// 保持为字符串或字符串映射，未知键可以平滑透传而不让站点类型检查失败。
 export interface ProviderRecord {
   id: string;
   name: string;
   description?: string;
   type: ProviderType;
+  capabilities: string[];
   origin_country?: string;
   icon?: ProviderIcon;
   links: Record<string, string> & { official: string };
-  endpoints: Record<string, string>;
+  endpoints?: Record<string, string>;
+  shared_endpoints?: Record<string, string>;
+  custom_endpoints?: Record<string, string>;
   endpoint_variables?: Record<string, EndpointVariable>;
   models_endpoints?: Record<string, ModelsEndpoint>;
 }
@@ -98,8 +109,14 @@ export const EMPTY_CATALOG_FILTERS: CatalogFilters = {
   country: '',
 };
 
+export interface ProtocolFacetGroups {
+  core: string[];
+  shared: string[];
+}
+
 export interface CatalogFacets {
   protocols: string[];
+  protocolGroups: ProtocolFacetGroups;
   countries: string[];
 }
 
@@ -134,29 +151,50 @@ function normalizeProtocolSelections(protocols: readonly string[]): string[] {
 }
 
 // 多选协议是 OR：命中任一选中协议的 Provider 都保留；未选协议时不过滤。
+// 仅匹配受控的 endpoints 与 shared_endpoints，custom_endpoints 不参与协议筛选。
 function matchesProtocols(entry: ProviderEntry, protocols: readonly string[]): boolean {
   if (protocols.length === 0) {
     return true;
   }
 
-  return protocols.some((protocol) => Object.hasOwn(entry.record.endpoints, protocol));
+  const coreEndpoints = entry.record.endpoints ?? {};
+  const sharedEndpoints = entry.record.shared_endpoints ?? {};
+  return protocols.some(
+    (protocol) => Object.hasOwn(coreEndpoints, protocol) || Object.hasOwn(sharedEndpoints, protocol)
+  );
+}
+
+function sortByKnownOrder(present: ReadonlySet<string>, knownKeys: readonly string[]): string[] {
+  const known = knownKeys.filter((key) => present.has(key));
+  const knownSet = new Set<string>(knownKeys);
+  const unknown = [...present].filter((key) => !knownSet.has(key)).sort();
+
+  return [...known, ...unknown];
 }
 
 // 筛选面覆盖全部活跃记录，不随当前条件收窄，避免输入过程中选项消失；
-// Schema 新增的未知协议排在已知协议之后，按名称保持稳定顺序。
-function collectProtocolFacets(entries: readonly ProviderEntry[]): string[] {
-  const present = new Set<string>();
+// 仅收集 endpoints 与 shared_endpoints，custom_endpoints 不进入筛选下拉列表。
+function collectProtocolFacets(entries: readonly ProviderEntry[]): ProtocolFacetGroups {
+  const corePresent = new Set<string>();
+  const sharedPresent = new Set<string>();
+
   for (const entry of entries) {
-    for (const protocol of Object.keys(entry.record.endpoints)) {
-      present.add(protocol);
+    for (const protocol of Object.keys(entry.record.endpoints ?? {})) {
+      corePresent.add(protocol);
+    }
+    for (const protocol of Object.keys(entry.record.shared_endpoints ?? {})) {
+      sharedPresent.add(protocol);
     }
   }
 
-  const known = KNOWN_PROTOCOLS.filter((protocol) => present.has(protocol));
-  const knownSet = new Set<string>(KNOWN_PROTOCOLS);
-  const unknown = [...present].filter((protocol) => !knownSet.has(protocol)).sort();
+  for (const protocol of corePresent) {
+    sharedPresent.delete(protocol);
+  }
 
-  return [...known, ...unknown];
+  return {
+    core: sortByKnownOrder(corePresent, KNOWN_CORE_PROTOCOLS),
+    shared: sortByKnownOrder(sharedPresent, KNOWN_SHARED_PROTOCOLS),
+  };
 }
 
 // 国家码来自记录本身，只有符合 ISO 3166-1 alpha-2 形状的值才参与筛选与筛选面。
@@ -200,8 +238,10 @@ function matchesSearch(entry: ProviderEntry, search: string): boolean {
 // 目录查询以内存字典为输入，内部复用 normalizeProviders 的排序，保证结果与构建产物顺序一致。
 export function buildCatalog(providers: ProviderDictionary, filters: CatalogFilters): CatalogResult {
   const allEntries = normalizeProviders(providers);
+  const protocolGroups = collectProtocolFacets(allEntries);
   const facets: CatalogFacets = {
-    protocols: collectProtocolFacets(allEntries),
+    protocols: [...protocolGroups.core, ...protocolGroups.shared],
+    protocolGroups,
     countries: collectCountryFacets(allEntries),
   };
 
@@ -298,6 +338,66 @@ export function serializeCatalogFilters(filters: CatalogFilters): URLSearchParam
 // 有筛选等价于编码后存在任一参数；复用编码结果，重置按钮状态与分享链接不会分叉。
 export function hasActiveCatalogFilters(filters: CatalogFilters): boolean {
   return serializeCatalogFilters(filters).toString() !== '';
+}
+
+// 汇总三层接入点的总数量，供卡片展示接入点计数。
+export function countProviderEndpoints(record: ProviderRecord): number {
+  return (
+    Object.keys(record.endpoints ?? {}).length +
+    Object.keys(record.shared_endpoints ?? {}).length +
+    Object.keys(record.custom_endpoints ?? {}).length
+  );
+}
+
+// 能力顺序与 Schema 受控枚举保持一致；未知能力值排在后面并按字典序稳定排列。
+export function listProviderCapabilities(capabilities: readonly string[] | undefined): string[] {
+  const present = new Set<string>();
+  for (const capability of capabilities ?? []) {
+    const value = capability.trim().toLowerCase();
+    if (value !== '') {
+      present.add(value);
+    }
+  }
+
+  return sortByKnownOrder(present, KNOWN_CAPABILITIES);
+}
+
+export type EndpointGroupKey = 'endpoints' | 'shared_endpoints' | 'custom_endpoints';
+
+export interface EndpointEntry {
+  protocol: string;
+  url: string;
+}
+
+export interface EndpointGroup {
+  key: EndpointGroupKey;
+  entries: EndpointEntry[];
+}
+
+// 详情页按三层结构展示全部接入点：前两层按 Schema 顺序排列，自定义接入点保持原记录声明顺序。
+export function listProviderEndpointGroups(record: ProviderRecord): EndpointGroup[] {
+  const groups: EndpointGroup[] = [];
+
+  if (record.endpoints && Object.keys(record.endpoints).length > 0) {
+    const entries = Object.entries(record.endpoints)
+      .map(([protocol, url]) => ({ protocol, url }))
+      .sort((left, right) => compareByKnownOrder(KNOWN_CORE_PROTOCOLS, left.protocol, right.protocol));
+    groups.push({ key: 'endpoints', entries });
+  }
+
+  if (record.shared_endpoints && Object.keys(record.shared_endpoints).length > 0) {
+    const entries = Object.entries(record.shared_endpoints)
+      .map(([protocol, url]) => ({ protocol, url }))
+      .sort((left, right) => compareByKnownOrder(KNOWN_SHARED_PROTOCOLS, left.protocol, right.protocol));
+    groups.push({ key: 'shared_endpoints', entries });
+  }
+
+  if (record.custom_endpoints && Object.keys(record.custom_endpoints).length > 0) {
+    const entries = Object.entries(record.custom_endpoints).map(([protocol, url]) => ({ protocol, url }));
+    groups.push({ key: 'custom_endpoints', entries });
+  }
+
+  return groups;
 }
 
 export interface QuickLink {
@@ -443,10 +543,10 @@ function mapValues<T>(entries: Record<string, T>, transform: (value: T) => T): R
 }
 
 export function fillEndpoints(
-  endpoints: Record<string, string>,
+  endpoints: Record<string, string> | undefined,
   values: Readonly<Record<string, string>>
 ): Record<string, string> {
-  return mapValues(endpoints, (template) => fillEndpointTemplate(template, values));
+  return mapValues(endpoints ?? {}, (template) => fillEndpointTemplate(template, values));
 }
 
 // 返回新的地址对象，原始模板保持不变，界面可以同时展示并复制两者。

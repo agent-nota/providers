@@ -4,6 +4,7 @@
   "name": "Fish Audio",
   "description": "Multilingual neural text-to-speech and voice cloning API from Fish Audio.",
   "type": "vendor",
+  "capabilities": ["audio"],
   "origin_country": "us",
   "icon": {
     "color": "icons/fish_audio/color.svg",
@@ -19,7 +20,7 @@
     "api_keys": "https://fish.audio/app/api-keys/",
     "pricing": "https://fish.audio/plan/"
   },
-  "endpoints": {
-    "generative_media": "https://api.fish.audio/v1"
+  "custom_endpoints": {
+    "fish_audio": "https://api.fish.audio/v1"
   }
 }

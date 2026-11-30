@@ -4,6 +4,7 @@
   "name": "Command Code",
   "description": "Multi-provider coding model API gateway from Command Code.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/commandcode/color.svg",

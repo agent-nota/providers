@@ -4,6 +4,7 @@
   "name": "Vercel AI Gateway",
   "description": "Unified multi-provider model gateway from Vercel.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/vercel/color.svg",
@@ -23,7 +24,9 @@
   "endpoints": {
     "anthropic_messages": "https://ai-gateway.vercel.sh",
     "openai_responses": "https://ai-gateway.vercel.sh/v1",
-    "openai_chat_completions": "https://ai-gateway.vercel.sh/v1",
+    "openai_chat_completions": "https://ai-gateway.vercel.sh/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://ai-gateway.vercel.sh/v1"
   },
   "models_endpoints": {

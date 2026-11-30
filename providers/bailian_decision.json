@@ -4,6 +4,7 @@
   "name": "Alibaba Cloud Bailian Decision",
   "description": "Alibaba Cloud Model Studio (Bailian) structured decision model service via the System One protocol.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/qwen/color.svg",
@@ -20,7 +21,7 @@
     "models": "https://help.aliyun.com/zh/model-studio/models",
     "pricing": "https://help.aliyun.com/zh/model-studio/model-pricing"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://{workspace_id}.{region}.maas.aliyuncs.com/compatible-mode/v1"
   },
   "endpoint_variables": {

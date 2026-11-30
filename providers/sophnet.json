@@ -4,6 +4,7 @@
   "name": "SophNet",
   "description": "Multi-provider AI model inference and aggregation platform from SophNet.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/sophnet/color.svg",

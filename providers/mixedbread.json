@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "mixedbread",
+  "name": "Mixedbread",
+  "description": "Official embedding and semantic retrieval API from Mixedbread.",
+  "type": "vendor",
+  "capabilities": ["embedding"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/mixedbread/color.svg",
+    "light": "icons/mixedbread/light.svg",
+    "dark": "icons/mixedbread/dark.svg"
+  },
+  "links": {
+    "official": "https://www.mixedbread.com",
+    "docs": "https://www.mixedbread.com/docs",
+    "api_reference": "https://www.mixedbread.com/api-reference",
+    "github": "https://github.com/mixedbread-ai",
+    "pricing": "https://www.mixedbread.com/pricing"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.mixedbread.com/v1"
+  }
+}

@@ -4,6 +4,7 @@
   "name": "GMI Cloud",
   "description": "Serverless multi-provider AI model inference cloud from GMI Cloud.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/gmicloud/color.svg",
@@ -20,7 +21,9 @@
     "pricing": "https://www.gmicloud.ai/en/pricing"
   },
   "endpoints": {
-    "openai_chat_completions": "https://api.gmi-serving.com/v1",
+    "openai_chat_completions": "https://api.gmi-serving.com/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.gmi-serving.com/v1"
   },
   "models_endpoints": {

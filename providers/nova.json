@@ -4,6 +4,7 @@
   "name": "Amazon Nova",
   "description": "Official direct developer API for Amazon Nova foundation models.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/nova/color.svg",

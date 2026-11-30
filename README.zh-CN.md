@@ -8,13 +8,13 @@
 
 每个 Provider 描述：
 
-- 身份：标识、名称、简介、类型与厂商所属国
-- 接入点：覆盖对话与推理（Anthropic Messages、OpenAI Responses、OpenAI Chat Completions、Google generateContent、Google Interactions）、向量与重排（OpenAI Embeddings、Cohere Rerank、Voyage Rerank）、生成式媒体（Generative Media，统一承载语音、音频、图像与视频类服务）、工作流（ComfyUI Prompt）及决策（System One）；动态地址支持模板占位符与变量说明，完整受控协议列表见 [GLOSSARY.md](GLOSSARY.md)
+- 身份与能力：标识、名称、简介、类型、能力列表（`text`、`image`、`audio`、`video`、`embedding`、`rerank`、`decision`、`3d`）与厂商所属国
+- 接入点：按三层组织，包括核心主流协议 `endpoints`（Anthropic Messages、OpenAI Responses、OpenAI Chat Completions、Google generateContent、Google Interactions）、跨厂商通用协议 `shared_endpoints`（OpenAI Embeddings、OpenAI Images Generations、OpenAI Audio Speech、OpenAI Audio Transcriptions、Cohere Rerank、System One）以及厂商原生专有协议 `custom_endpoints`；动态地址支持模板占位符与变量说明，完整定义见 [GLOSSARY.md](GLOSSARY.md)
 - 模型列表：按列表类型组织的模型列表地址与响应解析格式（支持 `openai`、`anthropic`、`google`、`ollama`）
 - 链接：官网、控制台、开发者文档、API 参考、GitHub、获取 API Key、账单、模型目录与定价
 - 图标：官方图形（`color`）与明暗主题（`light`、`dark`）变体，缺省明暗变体时回退到 `color`
 
-Provider 按 `type` 分为 `vendor`（官方厂商）、`relay`（中转服务）、`local`（本地服务）与 `decision`（决策型模型服务）。普通 Provider 提供附加决策能力时，同样可声明 `system_one` 接入点而不改变主类型。
+Provider 按 `type` 分为 `vendor`（官方厂商）、`relay`（中转服务）、`local`（本地服务）与 `decision`（决策型模型服务）。普通 Provider 提供附加决策能力时，同样可在 `shared_endpoints` 中声明 `system_one` 接入点而不改变主类型。
 
 同一厂商同时运营中国站与国际站时，标识成对使用 `_cn` 与 `_global` 后缀，名称末尾分别标注 `(CN)` 与 `(Global)`；单站点或按独立平台拆分的服务不加地区后缀。厂商所属国通过可选的 `origin_country` 表达（ISO 3166-1 alpha-2），与地区后缀相互独立；服务可用区域不在本数据集范围内。
 

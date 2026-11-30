@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "tripo3d_cn",
+  "name": "Tripo3D (CN)",
+  "description": "Official Tripo3D 3D model generation API in China from VAST.",
+  "type": "vendor",
+  "capabilities": ["3d"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/tripo3d/color.svg",
+    "light": "icons/tripo3d/light.svg",
+    "dark": "icons/tripo3d/dark.svg"
+  },
+  "links": {
+    "official": "https://developers.tripo3d.com",
+    "console": "https://platform.tripo3d.com",
+    "docs": "https://developers.tripo3d.com",
+    "github": "https://github.com/VAST-AI-Research"
+  },
+  "custom_endpoints": {
+    "tripo3d": "https://openapi.tripo3d.com/v3"
+  }
+}

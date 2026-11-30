@@ -4,6 +4,7 @@
   "name": "Nous Research",
   "description": "Official inference API from Nous Research.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/nous/color.svg",

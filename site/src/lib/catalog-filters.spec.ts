@@ -16,6 +16,7 @@ function makeProvider(id: string, overrides: Partial<ProviderRecord> = {}): Prov
     id,
     name: `Provider ${id}`,
     type: 'vendor',
+    capabilities: ['text'],
     icon: { color: `icons/${id}/color.svg` },
     links: { official: `https://${id}.example.com` },
     endpoints: { openai_chat_completions: `https://api.${id}.example.com/v1` },
@@ -96,21 +97,45 @@ describe('buildCatalog protocol filter', () => {
         openai_chat_completions: 'https://api.example.com/v1',
         anthropic_messages: 'https://api.example.com',
       },
+      shared_endpoints: {
+        openai_embeddings: 'https://api.example.com/v1',
+      },
     }),
     makeProvider('chat-only', { endpoints: { openai_chat_completions: 'https://api.example.com/v1' } }),
     makeProvider('messages-only', { endpoints: { anthropic_messages: 'https://api.example.com' } }),
-    makeProvider('custom', {
+    makeProvider('shared-only', {
+      capabilities: ['decision'],
+      endpoints: undefined,
+      shared_endpoints: { system_one: 'https://api.example.com/v1' },
+    }),
+    makeProvider('custom-only', {
+      capabilities: ['audio'],
+      endpoints: undefined,
+      custom_endpoints: { elevenlabs: 'https://api.elevenlabs.io/v1' },
+    }),
+    makeProvider('future', {
       endpoints: { zeta_protocol: 'https://api.example.com', alpha_protocol: 'https://api.example.com' },
     })
   );
 
-  it('matches any selected protocol with OR semantics', () => {
+  it('matches any selected protocol across endpoints and shared_endpoints with OR semantics', () => {
     expect(catalogIds(providers, filters({ protocols: ['openai_chat_completions', 'anthropic_messages'] }))).toEqual([
       'both',
       'chat-only',
       'messages-only',
     ]);
     expect(catalogIds(providers, filters({ protocols: ['openai_chat_completions'] }))).toEqual(['both', 'chat-only']);
+    expect(catalogIds(providers, filters({ protocols: ['openai_embeddings', 'system_one'] }))).toEqual([
+      'both',
+      'shared-only',
+    ]);
+  });
+
+  it('never exposes or matches custom_endpoints in protocol filtering', () => {
+    const result = buildCatalog(providers, EMPTY_CATALOG_FILTERS);
+
+    expect(result.facets.protocols).not.toContain('elevenlabs');
+    expect(catalogIds(providers, filters({ protocols: ['elevenlabs'] }))).toEqual([]);
   });
 
   it('ignores blank, duplicate, and differently cased selections', () => {
@@ -119,12 +144,20 @@ describe('buildCatalog protocol filter', () => {
     ).toEqual(['both', 'messages-only']);
   });
 
-  it('exposes every declared protocol as a facet in known order, then unknown keys sorted', () => {
-    expect(buildCatalog(providers, EMPTY_CATALOG_FILTERS).facets.protocols).toEqual([
+  it('groups declared core and shared protocols separately in known order, then unknown keys sorted', () => {
+    const result = buildCatalog(providers, EMPTY_CATALOG_FILTERS);
+
+    expect(result.facets.protocolGroups).toEqual({
+      core: ['anthropic_messages', 'openai_chat_completions', 'alpha_protocol', 'zeta_protocol'],
+      shared: ['openai_embeddings', 'system_one'],
+    });
+    expect(result.facets.protocols).toEqual([
       'anthropic_messages',
       'openai_chat_completions',
       'alpha_protocol',
       'zeta_protocol',
+      'openai_embeddings',
+      'system_one',
     ]);
   });
 

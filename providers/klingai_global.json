@@ -4,6 +4,7 @@
   "name": "Kling AI (Global)",
   "description": "International Kling AI video and visual generation API from Kuaishou.",
   "type": "vendor",
+  "capabilities": ["image", "video"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/klingai/color.svg",
@@ -15,7 +16,7 @@
     "console": "https://kling.ai/dev/model-api",
     "docs": "https://kling.ai/document-api"
   },
-  "endpoints": {
-    "generative_media": "https://api-singapore.klingai.com/v1"
+  "custom_endpoints": {
+    "klingai": "https://api-singapore.klingai.com/v1"
   }
 }

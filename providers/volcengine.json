@@ -4,6 +4,7 @@
   "name": "Volcengine Ark",
   "description": "Official Ark foundation model platform from Volcengine.",
   "type": "vendor",
+  "capabilities": ["text", "image", "video", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/volcengine/color.svg",
@@ -21,8 +22,14 @@
   "endpoints": {
     "anthropic_messages": "https://ark.cn-beijing.volces.com/api/compatible",
     "openai_responses": "https://ark.cn-beijing.volces.com/api/v3",
-    "openai_chat_completions": "https://ark.cn-beijing.volces.com/api/v3",
-    "openai_embeddings": "https://ark.cn-beijing.volces.com/api/v3"
+    "openai_chat_completions": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://ark.cn-beijing.volces.com/api/v3",
+    "openai_images_generations": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "custom_endpoints": {
+    "ark_videos": "https://ark.cn-beijing.volces.com/api/v3"
   },
   "models_endpoints": {
     "default": {

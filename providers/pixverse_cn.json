@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pixverse_cn",
+  "name": "PixVerse (CN)",
+  "description": "Official Paiwo AI (PixVerse China) video generation API from AISphere.",
+  "type": "vendor",
+  "capabilities": ["video"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/pixverse/color.svg",
+    "light": "icons/pixverse/light.svg",
+    "dark": "icons/pixverse/dark.svg"
+  },
+  "links": {
+    "official": "https://pai.video",
+    "console": "https://platform.pai.video",
+    "docs": "https://docs.platform.pai.video"
+  },
+  "custom_endpoints": {
+    "pixverse": "https://app-api.pixverseai.cn/openapi/v2"
+  }
+}

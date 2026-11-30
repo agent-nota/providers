@@ -4,6 +4,7 @@
   "name": "AiHubMix",
   "description": "Unified multi-provider AI model gateway and router.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/aihubmix/color.svg",
@@ -22,10 +23,14 @@
     "anthropic_messages": "https://aihubmix.com",
     "openai_responses": "https://aihubmix.com/v1",
     "openai_chat_completions": "https://aihubmix.com/v1",
+    "google_generate_content": "https://aihubmix.com/gemini/v1beta"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://aihubmix.com/v1",
-    "google_generate_content": "https://aihubmix.com/gemini/v1beta",
-    "cohere_rerank": "https://aihubmix.com/v1",
-    "generative_media": "https://aihubmix.com/v1"
+    "openai_images_generations": "https://aihubmix.com/v1",
+    "openai_audio_speech": "https://aihubmix.com/v1",
+    "openai_audio_transcriptions": "https://aihubmix.com/v1",
+    "cohere_rerank": "https://aihubmix.com/v1"
   },
   "models_endpoints": {
     "default": {

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "friendli",
+  "name": "FriendliAI",
+  "description": "Serverless and dedicated open-model inference platform from FriendliAI.",
+  "type": "relay",
+  "capabilities": ["text"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/friendli/color.svg",
+    "light": "icons/friendli/light.svg",
+    "dark": "icons/friendli/dark.svg"
+  },
+  "links": {
+    "official": "https://friendli.ai",
+    "console": "https://suite.friendli.ai",
+    "docs": "https://friendli.ai/docs",
+    "api_reference": "https://friendli.ai/docs/openapi/introduction",
+    "github": "https://github.com/friendliai",
+    "models": "https://friendli.ai/models",
+    "pricing": "https://friendli.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.friendli.ai/serverless/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.friendli.ai/serverless/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -31,6 +31,8 @@
     "typeGroupLabel": "Provider 类型",
     "typeAll": "全部",
     "protocolFilterLabel": "协议",
+    "protocolGroupCore": "核心协议",
+    "protocolGroupShared": "跨厂商通用协议",
     "protocolClear": "清除协议",
     "countryFilterLabel": "厂商所属国",
     "countryAll": "全部国家",
@@ -41,9 +43,7 @@
   },
   "card": {
     "endpoints_one": "{{count}} 个接入点",
-    "endpoints_other": "{{count}} 个接入点",
-    "variables": "接入点变量",
-    "models": "模型列表"
+    "endpoints_other": "{{count}} 个接入点"
   },
   "provider": {
     "backToCatalog": "返回目录",
@@ -53,6 +53,9 @@
     "visitGlobal": "前往国际站",
     "linksTitle": "外链",
     "endpointsTitle": "接入点",
+    "endpointGroupCore": "核心协议",
+    "endpointGroupShared": "跨厂商通用协议",
+    "endpointGroupCustom": "自定义接入点",
     "variablesTitle": "接入点变量",
     "variablesHint": "填写变量后，下方所有接入点与模型列表地址会实时更新。",
     "fillExample": "填入示例",
@@ -91,17 +94,27 @@
       "local": "本地服务",
       "decision": "决策型服务"
     },
+    "capability": {
+      "text": "文本",
+      "image": "图片",
+      "audio": "音频",
+      "video": "视频",
+      "embedding": "向量嵌入",
+      "rerank": "重排",
+      "decision": "决策",
+      "3d": "3D"
+    },
     "protocol": {
       "anthropic_messages": "Anthropic Messages",
       "openai_responses": "OpenAI Responses",
       "openai_chat_completions": "OpenAI Chat Completions",
-      "openai_embeddings": "OpenAI Embeddings",
       "google_generate_content": "Google generateContent",
       "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
       "cohere_rerank": "Cohere Rerank",
-      "voyage_rerank": "Voyage Rerank",
-      "generative_media": "Generative Media",
-      "comfyui_prompt": "ComfyUI Prompt",
       "system_one": "System One"
     },
     "format": {

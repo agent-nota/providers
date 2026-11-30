@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "tripo3d_global",
+  "name": "Tripo3D (Global)",
+  "description": "International Tripo3D 3D model generation API from VAST.",
+  "type": "vendor",
+  "capabilities": ["3d"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/tripo3d/color.svg",
+    "light": "icons/tripo3d/light.svg",
+    "dark": "icons/tripo3d/dark.svg"
+  },
+  "links": {
+    "official": "https://www.tripo3d.ai",
+    "console": "https://platform.tripo3d.ai",
+    "docs": "https://developers.tripo3d.ai",
+    "github": "https://github.com/VAST-AI-Research"
+  },
+  "custom_endpoints": {
+    "tripo3d": "https://openapi.tripo3d.ai/v3"
+  }
+}

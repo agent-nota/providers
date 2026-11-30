@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vidu_cn",
+  "name": "Vidu (CN)",
+  "description": "Official Vidu video and multimodal generation API in China from Shengshu Technology.",
+  "type": "vendor",
+  "capabilities": ["image", "video"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/vidu/color.svg",
+    "light": "icons/vidu/light.svg",
+    "dark": "icons/vidu/dark.svg"
+  },
+  "links": {
+    "official": "https://www.vidu.cn",
+    "console": "https://platform.vidu.cn",
+    "docs": "https://platform.vidu.cn/docs",
+    "github": "https://github.com/shengshu-ai",
+    "api_keys": "https://platform.vidu.cn/api-keys",
+    "billing": "https://platform.vidu.cn/billing"
+  },
+  "custom_endpoints": {
+    "vidu": "https://api.vidu.cn/ent/v2"
+  }
+}

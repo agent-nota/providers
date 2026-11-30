@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "reka",
+  "name": "Reka AI",
+  "description": "Official multimodal foundation model API from Reka AI.",
+  "type": "vendor",
+  "capabilities": ["text", "video"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/reka/color.svg",
+    "light": "icons/reka/light.svg",
+    "dark": "icons/reka/dark.svg"
+  },
+  "links": {
+    "official": "https://reka.ai",
+    "console": "https://developer.reka.ai",
+    "docs": "https://docs.reka.ai",
+    "github": "https://github.com/reka-ai",
+    "pricing": "https://reka.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.reka.ai/v1"
+  },
+  "custom_endpoints": {
+    "reka_vision": "https://vision-agent.api.reka.ai"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.reka.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

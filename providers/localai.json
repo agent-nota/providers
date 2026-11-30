@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "localai",
+  "name": "LocalAI",
+  "description": "Self-hosted multi-modal AI inference server with OpenAI- and Anthropic-compatible APIs.",
+  "type": "local",
+  "capabilities": ["text", "image", "audio", "embedding", "rerank", "decision"],
+  "icon": {
+    "color": "icons/localai/color.svg",
+    "light": "icons/localai/light.svg",
+    "dark": "icons/localai/dark.svg"
+  },
+  "links": {
+    "official": "https://localai.io",
+    "docs": "https://localai.io/docs/",
+    "api_reference": "https://localai.io/docs/api/",
+    "github": "https://github.com/mudler/LocalAI",
+    "models": "https://models.localai.io"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:8080",
+    "openai_responses": "http://localhost:8080/v1",
+    "openai_chat_completions": "http://localhost:8080/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "http://localhost:8080/v1",
+    "openai_images_generations": "http://localhost:8080/v1",
+    "openai_audio_speech": "http://localhost:8080/v1",
+    "openai_audio_transcriptions": "http://localhost:8080/v1",
+    "cohere_rerank": "http://localhost:8080/v1",
+    "system_one": "http://localhost:8080/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:8080/v1/models",
+      "format": "openai"
+    }
+  }
+}

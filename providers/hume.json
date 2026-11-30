@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "hume",
+  "name": "Hume AI",
+  "description": "Official empathic voice, expressive text-to-speech, and expression measurement API from Hume AI.",
+  "type": "vendor",
+  "capabilities": ["audio"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/hume/color.svg",
+    "light": "icons/hume/light.svg",
+    "dark": "icons/hume/dark.svg"
+  },
+  "links": {
+    "official": "https://www.hume.ai",
+    "console": "https://platform.hume.ai",
+    "docs": "https://dev.hume.ai",
+    "api_reference": "https://dev.hume.ai/reference",
+    "github": "https://github.com/HumeAI",
+    "api_keys": "https://platform.hume.ai/settings/keys",
+    "pricing": "https://www.hume.ai/pricing"
+  },
+  "custom_endpoints": {
+    "hume": "https://api.hume.ai/v0"
+  }
+}

@@ -4,6 +4,7 @@
   "name": "302.AI",
   "description": "Pay-as-you-go multi-provider AI model aggregation platform.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/302ai/color.svg",
@@ -22,10 +23,14 @@
     "anthropic_messages": "https://api.302.ai",
     "openai_responses": "https://api.302.ai/v1",
     "openai_chat_completions": "https://api.302.ai/v1",
+    "google_generate_content": "https://api.302.ai/v1beta"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.302.ai/v1",
-    "google_generate_content": "https://api.302.ai/v1beta",
-    "cohere_rerank": "https://api.302.ai/v1",
-    "generative_media": "https://api.302.ai/v1"
+    "openai_images_generations": "https://api.302.ai/v1",
+    "openai_audio_speech": "https://api.302.ai/v1",
+    "openai_audio_transcriptions": "https://api.302.ai/v1",
+    "cohere_rerank": "https://api.302.ai/v1"
   },
   "models_endpoints": {
     "default": {

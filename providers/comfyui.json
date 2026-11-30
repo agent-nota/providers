@@ -4,6 +4,7 @@
   "name": "ComfyUI",
   "description": "Node-based local workflow engine and HTTP server for generative media.",
   "type": "local",
+  "capabilities": ["image", "audio", "video", "3d"],
   "icon": {
     "color": "icons/comfyui/color.svg",
     "light": "icons/comfyui/light.svg",
@@ -15,7 +16,7 @@
     "api_reference": "https://docs.comfy.org/development/comfyui-server/comms_routes",
     "github": "https://github.com/Comfy-Org/ComfyUI"
   },
-  "endpoints": {
+  "custom_endpoints": {
     "comfyui_prompt": "http://localhost:8188"
   }
 }

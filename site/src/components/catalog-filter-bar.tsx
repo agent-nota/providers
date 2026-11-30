@@ -8,6 +8,9 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
@@ -177,16 +180,41 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="start" className="max-h-72 w-64 overflow-y-auto">
-              {facets.protocols.map((protocol) => (
-                <DropdownMenuCheckboxItem
-                  key={protocol}
-                  checked={filters.protocols.includes(protocol)}
-                  onCheckedChange={() => toggleProtocol(protocol)}
-                  className="text-xs"
-                >
-                  {domainLabel(language, 'protocol', protocol)}
-                </DropdownMenuCheckboxItem>
-              ))}
+              {facets.protocolGroups.core.length > 0 ? (
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-[11px]">{t('home.protocolGroupCore')}</DropdownMenuLabel>
+                  {facets.protocolGroups.core.map((protocol) => (
+                    <DropdownMenuCheckboxItem
+                      key={protocol}
+                      checked={filters.protocols.includes(protocol)}
+                      onCheckedChange={() => toggleProtocol(protocol)}
+                      className="text-xs"
+                    >
+                      {domainLabel(language, 'protocol', protocol)}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuGroup>
+              ) : null}
+
+              {facets.protocolGroups.core.length > 0 && facets.protocolGroups.shared.length > 0 ? (
+                <DropdownMenuSeparator />
+              ) : null}
+
+              {facets.protocolGroups.shared.length > 0 ? (
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-[11px]">{t('home.protocolGroupShared')}</DropdownMenuLabel>
+                  {facets.protocolGroups.shared.map((protocol) => (
+                    <DropdownMenuCheckboxItem
+                      key={protocol}
+                      checked={filters.protocols.includes(protocol)}
+                      onCheckedChange={() => toggleProtocol(protocol)}
+                      className="text-xs"
+                    >
+                      {domainLabel(language, 'protocol', protocol)}
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                </DropdownMenuGroup>
+              ) : null}
             </DropdownMenuContent>
           </DropdownMenu>
 

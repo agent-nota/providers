@@ -4,6 +4,7 @@
   "name": "Ideogram",
   "description": "Official image generation and editing API from Ideogram.",
   "type": "vendor",
+  "capabilities": ["image"],
   "origin_country": "ca",
   "icon": {
     "color": "icons/ideogram/color.svg",
@@ -15,7 +16,7 @@
     "docs": "https://developer.ideogram.ai",
     "api_reference": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v3"
   },
-  "endpoints": {
-    "generative_media": "https://api.ideogram.ai"
+  "custom_endpoints": {
+    "ideogram": "https://api.ideogram.ai"
   }
 }

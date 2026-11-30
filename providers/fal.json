@@ -4,6 +4,7 @@
   "name": "fal",
   "description": "Serverless generative media inference cloud for image, video, and audio models from fal.",
   "type": "relay",
+  "capabilities": ["image", "audio", "video"],
   "origin_country": "us",
   "icon": {
     "color": "icons/fal/color.svg",
@@ -19,7 +20,7 @@
     "models": "https://fal.ai/explore",
     "pricing": "https://fal.ai/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://queue.fal.run"
+  "custom_endpoints": {
+    "fal_queue": "https://queue.fal.run"
   }
 }

@@ -4,6 +4,7 @@
   "name": "xAI",
   "description": "Official Grok model API from xAI.",
   "type": "vendor",
+  "capabilities": ["text", "image", "audio", "video", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/xai/color.svg",
@@ -21,9 +22,14 @@
   },
   "endpoints": {
     "openai_responses": "https://api.x.ai/v1",
-    "openai_chat_completions": "https://api.x.ai/v1",
+    "openai_chat_completions": "https://api.x.ai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.x.ai/v1",
-    "generative_media": "https://api.x.ai/v1"
+    "openai_images_generations": "https://api.x.ai/v1"
+  },
+  "custom_endpoints": {
+    "xai_media": "https://api.x.ai/v1"
   },
   "models_endpoints": {
     "default": {

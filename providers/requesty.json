@@ -4,6 +4,7 @@
   "name": "Requesty",
   "description": "LLM router with a single OpenAI-compatible endpoint.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "gb",
   "icon": {
     "color": "icons/requesty/color.svg",
@@ -22,8 +23,10 @@
   },
   "endpoints": {
     "openai_chat_completions": "https://router.requesty.ai/v1",
-    "openai_embeddings": "https://router.requesty.ai/v1",
     "anthropic_messages": "https://router.requesty.ai/anthropic"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://router.requesty.ai/v1"
   },
   "models_endpoints": {
     "default": {

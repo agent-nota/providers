@@ -4,6 +4,7 @@
   "name": "OpenVINO Model Server",
   "description": "Self-hosted inference server for OpenVINO-optimized models.",
   "type": "local",
+  "capabilities": ["text", "embedding", "rerank"],
   "icon": {
     "color": "icons/ovms/color.svg",
     "light": "icons/ovms/light.svg",
@@ -17,7 +18,9 @@
   },
   "endpoints": {
     "openai_responses": "http://localhost:{port}/v3",
-    "openai_chat_completions": "http://localhost:{port}/v3",
+    "openai_chat_completions": "http://localhost:{port}/v3"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "http://localhost:{port}/v3",
     "cohere_rerank": "http://localhost:{port}/v3"
   },

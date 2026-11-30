@@ -31,6 +31,8 @@
     "typeGroupLabel": "Provider type",
     "typeAll": "All",
     "protocolFilterLabel": "Protocols",
+    "protocolGroupCore": "Core protocols",
+    "protocolGroupShared": "Shared protocols",
     "protocolClear": "Clear protocols",
     "countryFilterLabel": "Country of origin",
     "countryAll": "All countries",
@@ -41,9 +43,7 @@
   },
   "card": {
     "endpoints_one": "{{count}} endpoint",
-    "endpoints_other": "{{count}} endpoints",
-    "variables": "Endpoint variables",
-    "models": "Model list endpoints"
+    "endpoints_other": "{{count}} endpoints"
   },
   "provider": {
     "backToCatalog": "Back to catalog",
@@ -53,6 +53,9 @@
     "visitGlobal": "Visit Global site",
     "linksTitle": "Links",
     "endpointsTitle": "Endpoints",
+    "endpointGroupCore": "Core protocols",
+    "endpointGroupShared": "Shared protocols",
+    "endpointGroupCustom": "Custom endpoints",
     "variablesTitle": "Endpoint variables",
     "variablesHint": "Fill in variables to update every endpoint and model list address below in real time.",
     "fillExample": "Use example",
@@ -91,17 +94,27 @@
       "local": "Local",
       "decision": "Decision"
     },
+    "capability": {
+      "text": "Text",
+      "image": "Image",
+      "audio": "Audio",
+      "video": "Video",
+      "embedding": "Embedding",
+      "rerank": "Rerank",
+      "decision": "Decision",
+      "3d": "3D"
+    },
     "protocol": {
       "anthropic_messages": "Anthropic Messages",
       "openai_responses": "OpenAI Responses",
       "openai_chat_completions": "OpenAI Chat Completions",
-      "openai_embeddings": "OpenAI Embeddings",
       "google_generate_content": "Google generateContent",
       "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
       "cohere_rerank": "Cohere Rerank",
-      "voyage_rerank": "Voyage Rerank",
-      "generative_media": "Generative Media",
-      "comfyui_prompt": "ComfyUI Prompt",
       "system_one": "System One"
     },
     "format": {

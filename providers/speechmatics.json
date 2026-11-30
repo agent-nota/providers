@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "speechmatics",
+  "name": "Speechmatics",
+  "description": "Official speech-to-text transcription and voice AI API from Speechmatics.",
+  "type": "vendor",
+  "capabilities": ["audio"],
+  "origin_country": "gb",
+  "icon": {
+    "color": "icons/speechmatics/color.svg",
+    "light": "icons/speechmatics/light.svg",
+    "dark": "icons/speechmatics/dark.svg"
+  },
+  "links": {
+    "official": "https://www.speechmatics.com",
+    "console": "https://portal.speechmatics.com",
+    "docs": "https://docs.speechmatics.com",
+    "api_reference": "https://docs.speechmatics.com/api-ref",
+    "github": "https://github.com/speechmatics",
+    "api_keys": "https://portal.speechmatics.com/manage-access",
+    "pricing": "https://www.speechmatics.com/pricing"
+  },
+  "custom_endpoints": {
+    "speechmatics": "https://{region}.asr.api.speechmatics.com/v2"
+  },
+  "endpoint_variables": {
+    "region": {
+      "description": "Speechmatics Batch SaaS region subdomain (eu1, us1, or au1; eu2 or us2 for enterprise).",
+      "example": "eu1"
+    }
+  }
+}

@@ -4,6 +4,7 @@
   "name": "PPIO",
   "description": "Multi-provider AI model inference and aggregation cloud from PPIO.",
   "type": "relay",
+  "capabilities": ["text", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/ppio/color.svg",
@@ -22,7 +23,9 @@
   "endpoints": {
     "anthropic_messages": "https://api.ppio.com/anthropic",
     "openai_responses": "https://api.ppio.com/openai/v1",
-    "openai_chat_completions": "https://api.ppio.com/openai/v1",
+    "openai_chat_completions": "https://api.ppio.com/openai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.ppio.com/openai/v1",
     "cohere_rerank": "https://api.ppio.com/openai/v1"
   },

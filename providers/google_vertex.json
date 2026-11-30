@@ -4,6 +4,7 @@
   "name": "Google Vertex AI",
   "description": "Managed AI model platform on Google Cloud.",
   "type": "vendor",
+  "capabilities": ["text", "image", "audio", "video"],
   "origin_country": "us",
   "icon": {
     "color": "icons/google_vertex/color.svg",
@@ -23,6 +24,9 @@
     "google_generate_content": "https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/publishers/google",
     "google_interactions": "https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}",
     "openai_chat_completions": "https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi"
+  },
+  "custom_endpoints": {
+    "vertex_media": "https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/publishers/google"
   },
   "endpoint_variables": {
     "location": {

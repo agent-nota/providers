@@ -12,11 +12,16 @@
 - Move retired providers to `deprecated/<id>.json`. They are excluded from builds and releases, and their ids are never reused.
 - Don't record keys, accounts, authentication credentials, plan or tier variants, reference project names, or external source information. Keep independent services with different platforms or service forms (including different billing models) as separate records; don't merge them based on plan shape.
 
-### Types and protocols
+### Types, capabilities, and protocols
 
-- See [GLOSSARY.md](GLOSSARY.md) for the mutually exclusive `type` values and their definitions (`vendor`, `relay`, `local`, and `decision`). Classify by the primary service form: first-party models or vendor-operated APIs are `vendor`; services that aggregate models from multiple vendors are `relay`; local or self-hosted deployments are `local`; decision-routing services are `decision`.
-- When a regular provider offers additional decision capabilities, add `system_one` to `endpoints` without changing its primary type.
-- Protocol keys under `endpoints` are constrained by the explicit enumeration in [provider.schema.json](schema/provider.schema.json); see [GLOSSARY.md](GLOSSARY.md) for the full list. When adding a protocol key, update the schema, glossary, both READMEs ([README.md](README.md) and [README.zh-CN.md](README.zh-CN.md)), the site's protocol list (`site/src/lib/catalog.ts`), and the controlled labels in `site/src/locales/en.json` and `site/src/locales/zh-CN.json` (`domain` section). Record an ADR when there is a trade-off.
+- See [GLOSSARY.md](GLOSSARY.md) for the mutually exclusive `type` values (`vendor`, `relay`, `local`, and `decision`). Classify by the primary service form: first-party models or vendor-operated APIs are `vendor`; services that aggregate models from multiple vendors are `relay`; local or self-hosted deployments are `local`; decision-routing services are `decision`.
+- Every record must declare `capabilities` using the controlled array in [provider.schema.json](schema/provider.schema.json) (`text`, `image`, `audio`, `video`, `embedding`, `rerank`, `decision`, `3d`). Put text chat, reasoning, code, and multimodal-input understanding under `text`; reserve `image`, `audio`, and `video` for dedicated generation or media processing capabilities.
+- When a regular provider offers additional decision capabilities, add `system_one` to `shared_endpoints` and include `decision` in `capabilities` without changing its primary `type`.
+- Endpoint addresses are organized into three optional tiers, and every record must declare at least one tier:
+  - `endpoints`: controlled core protocols covering the broadest developer base and general foundation models (`anthropic_messages`, `openai_responses`, `openai_chat_completions`, `google_generate_content`, `google_interactions`).
+  - `shared_endpoints`: controlled cross-vendor protocols for specialized capabilities (`openai_embeddings`, `openai_images_generations`, `openai_audio_speech`, `openai_audio_transcriptions`, `cohere_rerank`, `system_one`).
+  - `custom_endpoints`: provider-native or single-project protocols without a closed enumeration. Keys must use lowercase `snake_case` starting with a letter and must not collide with any controlled key in `endpoints` or `shared_endpoints`. Use one key per native protocol base URL (for example, `elevenlabs`, `runway`, `dashscope_native`, `comfyui_prompt`); split keys only when a provider exposes distinct base URLs or independent native protocol families.
+- When adding a controlled protocol key to `endpoints` or `shared_endpoints`, or a new `capabilities` value, update [provider.schema.json](schema/provider.schema.json), [GLOSSARY.md](GLOSSARY.md), both READMEs ([README.md](README.md) and [README.zh-CN.md](README.zh-CN.md)), the site's controlled lists (`site/src/lib/catalog.ts`), and the controlled labels in `site/src/locales/en.json` and `site/src/locales/zh-CN.json` (`domain` section). Record an ADR when there is a trade-off.
 
 ### Region and platform rules
 
@@ -27,10 +32,10 @@
 
 ### Fields, placeholders, and icons
 
-- Required fields: `$schema` (always `"../schema/provider.schema.json"`), `id`, `name`, `type`, `links` (must include at least `official`), and `endpoints` (must include at least one protocol key). The schema rejects unknown fields.
-- Optional fields: `description`, `origin_country`, `icon`, `endpoint_variables`, and `models_endpoints`. For other optional `links` keys, see [provider.schema.json](schema/provider.schema.json).
+- Required fields: `$schema` (always `"../schema/provider.schema.json"`), `id`, `name`, `type`, `capabilities` (non-empty controlled array), `links` (must include at least `official`), and at least one of `endpoints`, `shared_endpoints`, or `custom_endpoints` (each non-empty when present). The schema rejects unknown fields.
+- Optional fields: `description`, `origin_country`, `icon`, `endpoints`, `shared_endpoints`, `custom_endpoints`, `endpoint_variables`, and `models_endpoints`. For other optional `links` keys, see [provider.schema.json](schema/provider.schema.json).
 - Organize `models_endpoints` by extensible lowercase snake_case list types. Each entry requires `url` and `format` (see [GLOSSARY.md](GLOSSARY.md) for the values). Omit the entire field when no supported model list endpoint exists.
-- `{name}` placeholders in `endpoints` and `models_endpoints` must use lowercase snake_case, start with a letter, and be declared in `endpoint_variables`. Declared but unused variables produce a warning.
+- `{name}` placeholders in `endpoints`, `shared_endpoints`, `custom_endpoints`, and `models_endpoints` must use lowercase snake_case, start with a letter, and be declared in `endpoint_variables`. Declared but unused variables produce a warning.
 - `icon` is optional in the schema, but the current dataset integrity tests require every active record to provide `icon.color` (`light` and `dark` are optional and fall back to `color` when missing). Paths must point to `icons/<brand>/` inside the repository. Brands with independent platforms or region variants can share one icon directory. Don't keep unreferenced icon files under `icons/`.
 - Use SVG icons that follow the [Apple App Icon Template](https://developer.apple.com/design/resources/): a 1024×1024 canvas with `viewBox="0 0 1024 1024"`, centered artwork, and a bounding box within the 820×820 safe area. Keep square and equilateral triangle artwork within 710×710 for visual balance. Don't add a full-canvas background; keep the backplate that ships with official lockups.
 - For `color`, use the official artwork and official colors (mark or wordmark). If the official artwork is monochrome black or white, use it as-is; don't fabricate a color version. If there is no official color asset but the artwork can be tinted, apply the official brand color to the monochrome image and record the rationale in a local note.
@@ -65,7 +70,7 @@ pnpm run build
 - `pnpm exec tsc --noEmit`: type-check the TypeScript in `scripts/` and `tests/`.
 - `pnpm run lint`: run oxlint on `scripts/` and `tests/`.
 - `pnpm run format:check`: check repository formatting with oxfmt. `pnpm run format` writes the fixes.
-- `pnpm run check`: validate the JSON Schema, file names against `id`, archived id reuse, region suffix and display name pairs, icon path readability, and placeholder declarations in `endpoints` and `models_endpoints`. Pass `--root <dir>` to check a different root.
+- `pnpm run check`: validate the JSON Schema, file names against `id`, archived id reuse, region suffix and display name pairs, icon path readability, and placeholder declarations across `endpoints`, `shared_endpoints`, `custom_endpoints`, and `models_endpoints`. Pass `--root <dir>` to check a different root.
 - `pnpm test`: run build CLI behavior tests, dataset integrity tests, and npm packaging export smoke tests.
 - `pnpm run build`: generate `dist/providers.json` (sorted by key, with each file's `$schema` stripped and `deprecated/` excluded). Don't commit this directory.
 
@@ -134,7 +139,7 @@ Complete these settings before the first automated release:
 ## Adding a provider
 
 1. Pick the matching example file above for the type and scenario, and copy it to `providers/<id>.json`.
-2. Fill in the required fields `$schema`, `id`, `name`, `type`, `links`, and `endpoints`, and configure `icon.color` (place new icons under `icons/<brand>/`).
+2. Fill in the required fields `$schema`, `id`, `name`, `type`, `capabilities`, `links`, and at least one endpoint group (`endpoints`, `shared_endpoints`, or `custom_endpoints`), and configure `icon.color` (place new icons under `icons/<brand>/`).
 3. Add `description`, `origin_country`, `endpoint_variables`, and `models_endpoints` as needed.
 4. Run `pnpm exec tsc --noEmit`, `pnpm run lint`, `pnpm run format:check`, `pnpm run check`, `pnpm test`, and `pnpm run build`. Make sure everything passes with no warnings.
 5. Run `pnpm run changeset` to record a changeset for `@agent-nota/providers`.

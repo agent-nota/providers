@@ -4,6 +4,7 @@
   "name": "Novita AI",
   "description": "Multi-protocol serverless inference API for open models from Novita AI.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "video", "embedding", "rerank"],
   "origin_country": "us",
   "icon": {
     "color": "icons/novita_ai/color.svg",
@@ -24,9 +25,14 @@
   "endpoints": {
     "anthropic_messages": "https://api.novita.ai/anthropic",
     "openai_responses": "https://api.novita.ai/openai/v1",
-    "openai_chat_completions": "https://api.novita.ai/openai/v1",
+    "openai_chat_completions": "https://api.novita.ai/openai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.novita.ai/openai/v1",
     "cohere_rerank": "https://api.novita.ai/openai/v1"
+  },
+  "custom_endpoints": {
+    "novita_v3": "https://api.novita.ai/v3"
   },
   "models_endpoints": {
     "default": {

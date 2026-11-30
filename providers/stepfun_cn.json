@@ -4,6 +4,7 @@
   "name": "StepFun (CN)",
   "description": "Official model API from StepFun in China.",
   "type": "vendor",
+  "capabilities": ["text", "audio"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/stepfun/color.svg",
@@ -22,6 +23,10 @@
   "endpoints": {
     "anthropic_messages": "https://api.stepfun.com",
     "openai_chat_completions": "https://api.stepfun.com/v1"
+  },
+  "shared_endpoints": {
+    "openai_audio_speech": "https://api.stepfun.com/v1",
+    "openai_audio_transcriptions": "https://api.stepfun.com/v1"
   },
   "models_endpoints": {
     "default": {

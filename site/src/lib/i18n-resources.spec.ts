@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  KNOWN_CAPABILITIES,
+  KNOWN_CORE_PROTOCOLS,
   KNOWN_FORMATS,
   KNOWN_LINK_KEYS,
   KNOWN_MODELS_ENDPOINT_TYPES,
   KNOWN_PROTOCOLS,
+  KNOWN_SHARED_PROTOCOLS,
   PROVIDER_TYPES,
 } from './catalog';
 import { domainLabel, resources, type DomainLabelNamespace } from './i18n-resources';
@@ -13,8 +16,10 @@ import { SUPPORTED_LANGUAGES } from './preferences';
 interface ProviderSchemaShape {
   properties: {
     type: { enum: string[] };
+    capabilities: { items: { enum: string[] } };
     links: { properties: Record<string, unknown> };
     endpoints: { properties: Record<string, unknown> };
+    shared_endpoints: { properties: Record<string, unknown> };
   };
   $defs: {
     model_list_endpoint: {
@@ -30,6 +35,7 @@ const schema = JSON.parse(
 
 const coverage: Array<{ namespace: DomainLabelNamespace; keys: readonly string[] }> = [
   { namespace: 'type', keys: PROVIDER_TYPES },
+  { namespace: 'capability', keys: KNOWN_CAPABILITIES },
   { namespace: 'protocol', keys: KNOWN_PROTOCOLS },
   { namespace: 'format', keys: KNOWN_FORMATS },
   { namespace: 'link', keys: KNOWN_LINK_KEYS },
@@ -47,9 +53,11 @@ describe('controlled domain labels', () => {
     }
   });
 
-  it('localizes type and link labels per language', () => {
+  it('localizes type, capability, and link labels per language', () => {
     expect(domainLabel('zh-CN', 'type', 'vendor')).toBe('官方厂商');
     expect(domainLabel('en', 'type', 'vendor')).toBe('Vendor');
+    expect(domainLabel('zh-CN', 'capability', 'audio')).toBe('音频');
+    expect(domainLabel('en', 'capability', 'audio')).toBe('Audio');
     expect(domainLabel('zh-CN', 'link', 'official')).toBe('官网');
     expect(domainLabel('en', 'link', 'official')).toBe('Official');
     expect(domainLabel('zh-CN', 'modelsEndpointType', 'embedding')).toBe('向量嵌入');
@@ -59,6 +67,8 @@ describe('controlled domain labels', () => {
   it('keeps protocol names readable in both languages', () => {
     expect(domainLabel('zh-CN', 'protocol', 'openai_chat_completions')).toBe('OpenAI Chat Completions');
     expect(domainLabel('en', 'protocol', 'openai_chat_completions')).toBe('OpenAI Chat Completions');
+    expect(domainLabel('zh-CN', 'protocol', 'google_generate_content')).toBe('Google generateContent');
+    expect(domainLabel('en', 'protocol', 'google_interactions')).toBe('Google Interactions');
   });
 
   it('shows unknown keys as-is so future schema additions degrade gracefully', () => {
@@ -75,7 +85,17 @@ describe('controlled domain labels', () => {
 describe('schema alignment', () => {
   it('keeps the known controlled keys in sync with the provider schema', () => {
     expect([...PROVIDER_TYPES].sort()).toEqual([...schema.properties.type.enum].sort());
-    expect([...KNOWN_PROTOCOLS].sort()).toEqual(Object.keys(schema.properties.endpoints.properties).sort());
+    expect([...KNOWN_CAPABILITIES].sort()).toEqual([...schema.properties.capabilities.items.enum].sort());
+    expect([...KNOWN_CORE_PROTOCOLS].sort()).toEqual(Object.keys(schema.properties.endpoints.properties).sort());
+    expect([...KNOWN_SHARED_PROTOCOLS].sort()).toEqual(
+      Object.keys(schema.properties.shared_endpoints.properties).sort()
+    );
+    expect([...KNOWN_PROTOCOLS].sort()).toEqual(
+      [
+        ...Object.keys(schema.properties.endpoints.properties),
+        ...Object.keys(schema.properties.shared_endpoints.properties),
+      ].sort()
+    );
     expect([...KNOWN_FORMATS].sort()).toEqual([...schema.$defs.model_list_endpoint.properties.format.enum].sort());
     expect([...KNOWN_LINK_KEYS].sort()).toEqual(Object.keys(schema.properties.links.properties).sort());
   });

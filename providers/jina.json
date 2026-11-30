@@ -4,6 +4,7 @@
   "name": "Jina AI",
   "description": "Official embeddings, reranker, and DeepSearch API from Jina AI.",
   "type": "vendor",
+  "capabilities": ["text", "embedding", "rerank"],
   "origin_country": "de",
   "icon": {
     "color": "icons/jina/color.svg",
@@ -18,7 +19,9 @@
     "pricing": "https://jina.ai/pricing"
   },
   "endpoints": {
-    "openai_chat_completions": "https://deepsearch.jina.ai/v1",
+    "openai_chat_completions": "https://deepsearch.jina.ai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.jina.ai/v1",
     "cohere_rerank": "https://api.jina.ai/v1"
   },

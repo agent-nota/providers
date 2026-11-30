@@ -4,6 +4,7 @@
   "name": "SiliconFlow",
   "description": "Multi-provider model inference and aggregation cloud from SiliconFlow.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "video", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/siliconflow/color.svg",
@@ -21,10 +22,17 @@
   },
   "endpoints": {
     "anthropic_messages": "https://api.siliconflow.cn",
-    "openai_chat_completions": "https://api.siliconflow.cn/v1",
+    "openai_chat_completions": "https://api.siliconflow.cn/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.siliconflow.cn/v1",
-    "cohere_rerank": "https://api.siliconflow.cn/v1",
-    "generative_media": "https://api.siliconflow.cn/v1"
+    "openai_images_generations": "https://api.siliconflow.cn/v1",
+    "openai_audio_speech": "https://api.siliconflow.cn/v1",
+    "openai_audio_transcriptions": "https://api.siliconflow.cn/v1",
+    "cohere_rerank": "https://api.siliconflow.cn/v1"
+  },
+  "custom_endpoints": {
+    "siliconflow_videos": "https://api.siliconflow.cn/v1"
   },
   "models_endpoints": {
     "default": {

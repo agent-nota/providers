@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ibm_watsonx",
+  "name": "IBM watsonx.ai",
+  "description": "Enterprise foundation model platform and OpenAI-compatible Model Gateway on IBM Cloud.",
+  "type": "vendor",
+  "capabilities": ["text", "embedding"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/ibm_watsonx/color.svg",
+    "light": "icons/ibm_watsonx/light.svg",
+    "dark": "icons/ibm_watsonx/dark.svg"
+  },
+  "links": {
+    "official": "https://www.ibm.com/products/watsonx-ai",
+    "console": "https://dataplatform.cloud.ibm.com",
+    "docs": "https://www.ibm.com/docs/en/watsonx-as-a-service",
+    "api_reference": "https://cloud.ibm.com/apidocs/watsonx-ai",
+    "github": "https://github.com/IBM",
+    "models": "https://www.ibm.com/products/watsonx-ai/foundation-models",
+    "pricing": "https://www.ibm.com/products/watsonx-ai/pricing"
+  },
+  "endpoints": {
+    "openai_responses": "https://{region}.ml.cloud.ibm.com/ml/gateway/v1",
+    "openai_chat_completions": "https://{region}.ml.cloud.ibm.com/ml/gateway/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://{region}.ml.cloud.ibm.com/ml/gateway/v1"
+  },
+  "endpoint_variables": {
+    "region": {
+      "description": "IBM Cloud watsonx.ai region identifier (for example us-south, eu-de, eu-gb, jp-tok, au-syd, or ca-tor).",
+      "example": "us-south"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://{region}.ml.cloud.ibm.com/ml/gateway/v1/models",
+      "format": "openai"
+    }
+  }
+}

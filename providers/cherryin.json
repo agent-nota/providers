@@ -4,6 +4,7 @@
   "name": "CherryIN",
   "description": "Unified multi-provider AI model relay gateway.",
   "type": "relay",
+  "capabilities": ["text", "embedding", "rerank"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/cherryin/color.svg",
@@ -22,8 +23,10 @@
     "anthropic_messages": "https://open.cherryin.ai",
     "openai_responses": "https://open.cherryin.ai/v1",
     "openai_chat_completions": "https://open.cherryin.ai/v1",
+    "google_generate_content": "https://open.cherryin.ai/v1beta"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://open.cherryin.ai/v1",
-    "google_generate_content": "https://open.cherryin.ai/v1beta",
     "cohere_rerank": "https://open.cherryin.ai/v1"
   },
   "models_endpoints": {

@@ -4,6 +4,7 @@
   "name": "Upstage",
   "description": "Official Solar language and embedding model API from Upstage.",
   "type": "vendor",
+  "capabilities": ["text", "embedding"],
   "origin_country": "kr",
   "icon": {
     "color": "icons/upstage/color.svg",
@@ -21,7 +22,9 @@
     "pricing": "https://console.upstage.ai/docs/pricing"
   },
   "endpoints": {
-    "openai_chat_completions": "https://api.upstage.ai/v1",
+    "openai_chat_completions": "https://api.upstage.ai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.upstage.ai/v1"
   },
   "models_endpoints": {

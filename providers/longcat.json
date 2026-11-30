@@ -4,6 +4,7 @@
   "name": "LongCat",
   "description": "Official LongCat model API from Meituan.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/longcat/color.svg",

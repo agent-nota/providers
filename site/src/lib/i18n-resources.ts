@@ -3,7 +3,7 @@ import zhCN from '../locales/zh-CN.json';
 import type { Language } from './preferences';
 
 // 受控领域标签按 Schema 的枚举分组；未知键由 domainLabel 原样展示，保证 Schema 扩展时界面不中断。
-export type DomainLabelNamespace = 'type' | 'protocol' | 'format' | 'link' | 'modelsEndpointType';
+export type DomainLabelNamespace = 'type' | 'capability' | 'protocol' | 'format' | 'link' | 'modelsEndpointType';
 
 // 英文文案是结构基准：新增语言缺键或值类型不符会在编译期报错。
 export type TranslationResource = typeof en;

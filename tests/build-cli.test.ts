@@ -87,11 +87,12 @@ async function withFixtureRoot(options: FixtureOptions, fn: (rootDir: string) =>
 }
 
 function makeProvider(id: string, overrides: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
+  const base: Record<string, unknown> = {
     $schema: '../schema/provider.schema.json',
     id,
     name: `Provider ${id}`,
     type: 'vendor',
+    capabilities: ['text'],
     icon: {
       color: `icons/${id}/color.svg`,
     },
@@ -103,6 +104,14 @@ function makeProvider(id: string, overrides: Record<string, unknown> = {}): Reco
     },
     ...overrides,
   };
+
+  for (const [key, value] of Object.entries(base)) {
+    if (value === undefined) {
+      delete base[key];
+    }
+  }
+
+  return base;
 }
 
 test('checks a valid fixture root via --root and reports the checked provider count', async () => {
@@ -373,14 +382,18 @@ async function checkProviderRecord(id: string, overrides: Record<string, unknown
   return result;
 }
 
-test('accepts embedding, rerank, generative_media, and comfyui_prompt protocol keys while still rejecting unknown protocol keys', async () => {
+test('validates tiered endpoints, custom endpoint guardrails, and requires at least one endpoint group', async () => {
   const validCases: Array<{ id: string; overrides: Record<string, unknown> }> = [
     {
       id: 'embedder',
       overrides: {
-        endpoints: {
+        capabilities: ['embedding', 'rerank'],
+        endpoints: undefined,
+        shared_endpoints: {
           openai_embeddings: 'https://api.embedder.example.com/v1',
           cohere_rerank: 'https://api.embedder.example.com/v1',
+        },
+        custom_endpoints: {
           voyage_rerank: 'https://api.embedder.example.com/v1',
         },
       },
@@ -388,8 +401,15 @@ test('accepts embedding, rerank, generative_media, and comfyui_prompt protocol k
     {
       id: 'media',
       overrides: {
-        endpoints: {
-          generative_media: 'https://api.media.example.com/v1',
+        capabilities: ['image', 'audio', 'video'],
+        endpoints: undefined,
+        shared_endpoints: {
+          openai_images_generations: 'https://api.media.example.com/v1',
+          openai_audio_speech: 'https://api.media.example.com/v1',
+          openai_audio_transcriptions: 'https://api.media.example.com/v1',
+        },
+        custom_endpoints: {
+          media_native: 'https://api.media.example.com/native/v1',
         },
       },
     },
@@ -397,7 +417,9 @@ test('accepts embedding, rerank, generative_media, and comfyui_prompt protocol k
       id: 'workflow',
       overrides: {
         type: 'local',
-        endpoints: {
+        capabilities: ['image', 'video'],
+        endpoints: undefined,
+        custom_endpoints: {
           comfyui_prompt: 'http://localhost:8188',
         },
       },
@@ -411,24 +433,86 @@ test('accepts embedding, rerank, generative_media, and comfyui_prompt protocol k
     assert.match(validResult.stdout, /checked 1 provider file\(s\)/);
   }
 
-  const invalidResult = await checkProviderRecord('embedder', {
-    endpoints: {
-      unknown_protocol: 'https://api.embedder.example.com/v1',
+  const invalidCases: Array<{ id: string; overrides: Record<string, unknown>; expectedPattern: RegExp }> = [
+    {
+      id: 'embedder',
+      overrides: {
+        endpoints: {
+          unknown_protocol: 'https://api.embedder.example.com/v1',
+        },
+      },
+      expectedPattern: /unknown_protocol/,
     },
-  });
+    {
+      id: 'embedder',
+      overrides: {
+        shared_endpoints: {
+          generative_media: 'https://api.embedder.example.com/v1',
+        },
+      },
+      expectedPattern: /generative_media/,
+    },
+    {
+      id: 'embedder',
+      overrides: {
+        custom_endpoints: {
+          openai_chat_completions: 'https://api.embedder.example.com/v1',
+        },
+      },
+      expectedPattern: /openai_chat_completions/,
+    },
+    {
+      id: 'embedder',
+      overrides: {
+        custom_endpoints: {
+          openai_embeddings: 'https://api.embedder.example.com/v1',
+        },
+      },
+      expectedPattern: /openai_embeddings/,
+    },
+    {
+      id: 'embedder',
+      overrides: {
+        custom_endpoints: {
+          InvalidKey: 'https://api.embedder.example.com/v1',
+        },
+      },
+      expectedPattern: /InvalidKey/,
+    },
+    {
+      id: 'empty_endpoints',
+      overrides: {
+        endpoints: undefined,
+      },
+      expectedPattern: /anyOf|required/i,
+    },
+    {
+      id: 'bad_cap',
+      overrides: {
+        capabilities: ['telepathy'],
+      },
+      expectedPattern: /capabilities/i,
+    },
+  ];
 
-  assert.notEqual(invalidResult.exitCode, 0);
-  assert.match(invalidResult.stderr, /embedder\.json/);
-  assert.match(invalidResult.stderr, /unknown_protocol/);
+  for (const { id, overrides, expectedPattern } of invalidCases) {
+    const invalidResult = await checkProviderRecord(id, overrides);
+
+    assert.notEqual(invalidResult.exitCode, 0);
+    assert.match(invalidResult.stderr, new RegExp(`${id}\\.json`));
+    assert.match(invalidResult.stderr, expectedPattern);
+  }
 });
 
-test('accepts endpoints.system_one on decision, relay, and local providers', async () => {
+test('accepts shared_endpoints.system_one on decision, relay, and local providers', async () => {
   const validCases: Array<{ id: string; overrides: Record<string, unknown> }> = [
     {
       id: 'decider',
       overrides: {
         type: 'decision',
-        endpoints: {
+        capabilities: ['decision'],
+        endpoints: undefined,
+        shared_endpoints: {
           system_one: 'https://api.decider.example.com/v1',
         },
       },
@@ -437,8 +521,11 @@ test('accepts endpoints.system_one on decision, relay, and local providers', asy
       id: 'router',
       overrides: {
         type: 'relay',
+        capabilities: ['text', 'decision'],
         endpoints: {
           openai_chat_completions: 'https://api.router.example.com/v1',
+        },
+        shared_endpoints: {
           system_one: 'https://api.router.example.com/v1',
         },
       },
@@ -447,8 +534,11 @@ test('accepts endpoints.system_one on decision, relay, and local providers', asy
       id: 'local_runner',
       overrides: {
         type: 'local',
+        capabilities: ['text', 'decision'],
         endpoints: {
           openai_chat_completions: 'http://localhost:8000/v1',
+        },
+        shared_endpoints: {
           system_one: 'http://localhost:8000/v1',
         },
       },
@@ -461,6 +551,44 @@ test('accepts endpoints.system_one on decision, relay, and local providers', asy
     assert.equal(result.exitCode, 0, result.stderr);
     assert.match(result.stdout, /checked 1 provider file\(s\)/);
   }
+});
+
+test('validates endpoint variable declarations across shared_endpoints and custom_endpoints', async () => {
+  const missingInShared = await checkProviderRecord('acme_shared', {
+    capabilities: ['embedding'],
+    endpoints: undefined,
+    shared_endpoints: {
+      openai_embeddings: 'https://{region}.acme.example.com/v1',
+    },
+  });
+  assert.notEqual(missingInShared.exitCode, 0);
+  assert.match(missingInShared.stderr, /\{region\}/);
+
+  const missingInCustom = await checkProviderRecord('acme_custom', {
+    capabilities: ['audio'],
+    endpoints: undefined,
+    custom_endpoints: {
+      acme_audio: 'https://{account_id}.acme.example.com/v1',
+    },
+  });
+  assert.notEqual(missingInCustom.exitCode, 0);
+  assert.match(missingInCustom.stderr, /\{account_id\}/);
+
+  const declaredInCustom = await checkProviderRecord('acme_custom_ok', {
+    capabilities: ['audio'],
+    endpoints: undefined,
+    custom_endpoints: {
+      acme_audio: 'https://{account_id}.acme.example.com/v1',
+    },
+    endpoint_variables: {
+      account_id: {
+        description: 'Account identifier.',
+        example: 'acc_123',
+      },
+    },
+  });
+  assert.equal(declaredInCustom.exitCode, 0, declaredInCustom.stderr);
+  assert.equal(declaredInCustom.stderr, '');
 });
 
 test('enforces regional id suffix, display name, and partner pairing rules', async () => {

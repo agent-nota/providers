@@ -4,6 +4,7 @@
   "name": "Qwen DashScope (CN)",
   "description": "Alibaba Cloud Model Studio (DashScope) API for Qwen models in China.",
   "type": "vendor",
+  "capabilities": ["text", "image", "audio", "video", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/qwen/color.svg",
@@ -23,8 +24,14 @@
   "endpoints": {
     "anthropic_messages": "https://dashscope.aliyuncs.com/apps/anthropic",
     "openai_responses": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    "openai_chat_completions": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    "openai_embeddings": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    "openai_chat_completions": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "openai_images_generations": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "custom_endpoints": {
+    "dashscope_native": "https://dashscope.aliyuncs.com/api/v1"
   },
   "models_endpoints": {
     "default": {

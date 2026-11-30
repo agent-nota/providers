@@ -4,6 +4,7 @@
   "name": "DeepInfra",
   "description": "OpenAI-compatible inference API for open models.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/deepinfra/color.svg",
@@ -23,8 +24,15 @@
   },
   "endpoints": {
     "openai_chat_completions": "https://api.deepinfra.com/v1/openai",
-    "openai_responses": "https://api.deepinfra.com/v1/openai",
-    "openai_embeddings": "https://api.deepinfra.com/v1"
+    "openai_responses": "https://api.deepinfra.com/v1/openai"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.deepinfra.com/v1",
+    "openai_images_generations": "https://api.deepinfra.com/v1/openai",
+    "openai_audio_transcriptions": "https://api.deepinfra.com/v1/openai"
+  },
+  "custom_endpoints": {
+    "deepinfra_inference": "https://api.deepinfra.com/v1/inference"
   },
   "models_endpoints": {
     "default": {

@@ -4,6 +4,7 @@
   "name": "DigitalOcean",
   "description": "Serverless inference API hosting foundation, embedding, and decision models on DigitalOcean.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding", "decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/digitalocean/color.svg",
@@ -22,10 +23,14 @@
   "endpoints": {
     "anthropic_messages": "https://inference.do-ai.run",
     "openai_responses": "https://inference.do-ai.run/v1",
-    "openai_chat_completions": "https://inference.do-ai.run/v1",
+    "openai_chat_completions": "https://inference.do-ai.run/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://inference.do-ai.run/v1",
-    "generative_media": "https://inference.do-ai.run/v1",
     "system_one": "https://inference.do-ai.run/v1"
+  },
+  "custom_endpoints": {
+    "digitalocean_media": "https://inference.do-ai.run/v1"
   },
   "models_endpoints": {
     "default": {

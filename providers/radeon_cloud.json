@@ -4,6 +4,7 @@
   "name": "AMD Radeon Cloud",
   "description": "Token Factory multi-model inference API hosted on AMD Radeon Cloud.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/radeon_cloud/color.svg",

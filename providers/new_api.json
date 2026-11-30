@@ -4,6 +4,7 @@
   "name": "New API",
   "description": "Self-hosted multi-protocol AI gateway and model management server.",
   "type": "local",
+  "capabilities": ["text", "embedding", "rerank"],
   "icon": {
     "color": "icons/new_api/color.svg",
     "light": "icons/new_api/light.svg",
@@ -19,8 +20,10 @@
     "anthropic_messages": "http://localhost:3000",
     "openai_responses": "http://localhost:3000/v1",
     "openai_chat_completions": "http://localhost:3000/v1",
+    "google_generate_content": "http://localhost:3000/v1beta"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "http://localhost:3000/v1",
-    "google_generate_content": "http://localhost:3000/v1beta",
     "cohere_rerank": "http://localhost:3000/v1"
   },
   "models_endpoints": {

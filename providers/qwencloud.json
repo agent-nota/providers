@@ -4,6 +4,7 @@
   "name": "Qwen Cloud",
   "description": "Official Qwen Cloud international model API platform.",
   "type": "vendor",
+  "capabilities": ["text", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/qwen/color.svg",
@@ -19,7 +20,9 @@
   "endpoints": {
     "anthropic_messages": "https://{region}.maas.qwencloudapi.com/apps/anthropic",
     "openai_responses": "https://{region}.maas.qwencloudapi.com/compatible-mode/v1",
-    "openai_chat_completions": "https://{region}.maas.qwencloudapi.com/compatible-mode/v1",
+    "openai_chat_completions": "https://{region}.maas.qwencloudapi.com/compatible-mode/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://{region}.maas.qwencloudapi.com/compatible-mode/v1"
   },
   "endpoint_variables": {

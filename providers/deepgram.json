@@ -4,6 +4,7 @@
   "name": "Deepgram",
   "description": "Official speech-to-text and text-to-speech API from Deepgram.",
   "type": "vendor",
+  "capabilities": ["audio"],
   "origin_country": "us",
   "icon": {
     "color": "icons/deepgram/color.svg",
@@ -19,7 +20,7 @@
     "models": "https://developers.deepgram.com/docs/models-languages-overview",
     "pricing": "https://deepgram.com/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://api.deepgram.com/v1"
+  "custom_endpoints": {
+    "deepgram": "https://api.deepgram.com/v1"
   }
 }

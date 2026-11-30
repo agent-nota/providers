@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "meshy",
+  "name": "Meshy",
+  "description": "Official 3D model generation, texturing, rigging, and animation API from Meshy.",
+  "type": "vendor",
+  "capabilities": ["3d"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/meshy/color.svg",
+    "light": "icons/meshy/light.svg",
+    "dark": "icons/meshy/dark.svg"
+  },
+  "links": {
+    "official": "https://www.meshy.ai",
+    "console": "https://www.meshy.ai/api",
+    "docs": "https://docs.meshy.ai",
+    "api_reference": "https://docs.meshy.ai/en/api",
+    "github": "https://github.com/meshy-dev",
+    "pricing": "https://www.meshy.ai/pricing"
+  },
+  "custom_endpoints": {
+    "meshy": "https://api.meshy.ai"
+  }
+}

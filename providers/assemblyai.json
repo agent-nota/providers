@@ -4,6 +4,7 @@
   "name": "AssemblyAI",
   "description": "Speech-to-text transcription and audio intelligence API from AssemblyAI.",
   "type": "vendor",
+  "capabilities": ["audio"],
   "origin_country": "us",
   "icon": {
     "color": "icons/assemblyai/color.svg",
@@ -17,7 +18,7 @@
     "github": "https://github.com/AssemblyAI",
     "pricing": "https://www.assemblyai.com/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://api.assemblyai.com/v2"
+  "custom_endpoints": {
+    "assemblyai": "https://api.assemblyai.com/v2"
   }
 }

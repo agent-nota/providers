@@ -4,6 +4,7 @@
   "name": "Together AI",
   "description": "Serverless and dedicated multi-model inference cloud from Together AI.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding", "rerank"],
   "origin_country": "us",
   "icon": {
     "color": "icons/together/color.svg",
@@ -24,10 +25,14 @@
   "endpoints": {
     "anthropic_messages": "https://api.together.ai",
     "openai_responses": "https://api.together.ai/v1",
-    "openai_chat_completions": "https://api.together.ai/v1",
+    "openai_chat_completions": "https://api.together.ai/v1"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://api.together.ai/v1",
-    "cohere_rerank": "https://api.together.ai/v1",
-    "generative_media": "https://api.together.ai/v1"
+    "openai_images_generations": "https://api.together.ai/v1",
+    "openai_audio_speech": "https://api.together.ai/v1",
+    "openai_audio_transcriptions": "https://api.together.ai/v1",
+    "cohere_rerank": "https://api.together.ai/v1"
   },
   "models_endpoints": {
     "default": {

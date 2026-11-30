@@ -4,6 +4,7 @@
   "name": "Kimi (CN)",
   "description": "Official Kimi model API from Moonshot AI in China.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/moonshot/color.svg",

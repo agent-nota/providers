@@ -7,6 +7,7 @@ function makeProvider(overrides: Partial<ProviderRecord> = {}): ProviderRecord {
     id: 'deepseek',
     name: 'DeepSeek',
     type: 'vendor',
+    capabilities: ['text'],
     icon: {
       color: 'icons/deepseek/color.svg',
       light: 'icons/deepseek/light.svg',
@@ -45,6 +46,9 @@ describe('serializeProviderRecord', () => {
         '  "id": "demo",',
         '  "name": "Demo",',
         '  "type": "local",',
+        '  "capabilities": [',
+        '    "text"',
+        '  ],',
         '  "links": {',
         '    "official": "https://example.com"',
         '  },',

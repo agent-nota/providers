@@ -4,6 +4,7 @@
   "name": "AWS Bedrock",
   "description": "Managed foundation model platform on Amazon Web Services.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/aws_bedrock/color.svg",

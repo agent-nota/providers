@@ -4,6 +4,7 @@
   "name": "ClinePass",
   "description": "Multi-provider open coding model gateway from Cline.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/clinepass/color.svg",

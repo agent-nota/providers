@@ -4,6 +4,7 @@
   "name": "AWS Bedrock Mantle",
   "description": "OpenAI- and Anthropic-compatible inference gateway on Amazon Bedrock.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/aws_bedrock/color.svg",

@@ -4,6 +4,7 @@
   "name": "Google Gemini",
   "description": "Official Gemini Developer API from Google.",
   "type": "vendor",
+  "capabilities": ["text", "image", "audio", "video", "embedding"],
   "origin_country": "us",
   "icon": {
     "color": "icons/google/color.svg",
@@ -23,8 +24,14 @@
   "endpoints": {
     "google_generate_content": "https://generativelanguage.googleapis.com/v1beta",
     "google_interactions": "https://generativelanguage.googleapis.com/v1beta",
-    "openai_chat_completions": "https://generativelanguage.googleapis.com/v1beta/openai",
-    "openai_embeddings": "https://generativelanguage.googleapis.com/v1beta/openai"
+    "openai_chat_completions": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "openai_images_generations": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "custom_endpoints": {
+    "google_media": "https://generativelanguage.googleapis.com/v1beta"
   },
   "models_endpoints": {
     "default": {

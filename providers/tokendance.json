@@ -4,6 +4,7 @@
   "name": "TokenDance",
   "description": "Multi-provider AI model aggregation and protocol gateway.",
   "type": "relay",
+  "capabilities": ["text", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/tokendance/color.svg",
@@ -21,8 +22,10 @@
     "anthropic_messages": "https://tokendance.space/gateway",
     "openai_responses": "https://tokendance.space/gateway/v1",
     "openai_chat_completions": "https://tokendance.space/gateway/v1",
-    "openai_embeddings": "https://tokendance.space/gateway/v1",
     "google_generate_content": "https://tokendance.space/gateway/v1beta"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://tokendance.space/gateway/v1"
   },
   "models_endpoints": {
     "default": {

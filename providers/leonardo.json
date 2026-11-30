@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "leonardo",
+  "name": "Leonardo.Ai",
+  "description": "Official image, video, and creative asset generation API from Leonardo.Ai.",
+  "type": "vendor",
+  "capabilities": ["image", "video"],
+  "origin_country": "au",
+  "icon": {
+    "color": "icons/leonardo/color.svg",
+    "light": "icons/leonardo/light.svg",
+    "dark": "icons/leonardo/dark.svg"
+  },
+  "links": {
+    "official": "https://leonardo.ai",
+    "console": "https://app.leonardo.ai",
+    "docs": "https://docs.leonardo.ai",
+    "api_reference": "https://docs.leonardo.ai/reference",
+    "github": "https://github.com/Leonardo-Interactive",
+    "api_keys": "https://app.leonardo.ai/api-access",
+    "pricing": "https://leonardo.ai/pricing"
+  },
+  "custom_endpoints": {
+    "leonardo": "https://cloud.leonardo.ai/api/rest/v1"
+  }
+}

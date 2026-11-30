@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sglang",
+  "name": "SGLang",
+  "description": "High-performance local and self-hosted serving engine for LLMs, VLMs, and diffusion models.",
+  "type": "local",
+  "capabilities": ["text", "image", "audio", "video", "embedding", "decision"],
+  "icon": {
+    "color": "icons/sglang/color.svg",
+    "light": "icons/sglang/light.svg",
+    "dark": "icons/sglang/dark.svg"
+  },
+  "links": {
+    "official": "https://www.sglang.io",
+    "docs": "https://docs.sglang.io",
+    "api_reference": "https://docs.sglang.io/docs/basic_usage/openai_api",
+    "github": "https://github.com/sgl-project/sglang",
+    "models": "https://docs.sglang.io/docs/supported-models"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:30000",
+    "openai_responses": "http://localhost:30000/v1",
+    "openai_chat_completions": "http://localhost:30000/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "http://localhost:30000/v1",
+    "openai_images_generations": "http://localhost:30000/v1",
+    "openai_audio_speech": "http://localhost:30000/v1",
+    "openai_audio_transcriptions": "http://localhost:30000/v1",
+    "system_one": "http://localhost:30000/v1"
+  },
+  "custom_endpoints": {
+    "sglang_videos": "http://localhost:30000/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:30000/v1/models",
+      "format": "openai"
+    }
+  }
+}

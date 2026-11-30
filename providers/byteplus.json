@@ -4,6 +4,7 @@
   "name": "BytePlus ModelArk",
   "description": "Official ModelArk foundation model platform from BytePlus.",
   "type": "vendor",
+  "capabilities": ["text", "image", "video", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/byteplus/color.svg",
@@ -21,8 +22,14 @@
   "endpoints": {
     "anthropic_messages": "https://ark.{region}.bytepluses.com/api/compatible",
     "openai_responses": "https://ark.{region}.bytepluses.com/api/v3",
-    "openai_chat_completions": "https://ark.{region}.bytepluses.com/api/v3",
-    "openai_embeddings": "https://ark.{region}.bytepluses.com/api/v3"
+    "openai_chat_completions": "https://ark.{region}.bytepluses.com/api/v3"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://ark.{region}.bytepluses.com/api/v3",
+    "openai_images_generations": "https://ark.{region}.bytepluses.com/api/v3"
+  },
+  "custom_endpoints": {
+    "ark_videos": "https://ark.{region}.bytepluses.com/api/v3"
   },
   "endpoint_variables": {
     "region": {

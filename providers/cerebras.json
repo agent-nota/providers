@@ -4,6 +4,7 @@
   "name": "Cerebras",
   "description": "High-speed inference API from Cerebras.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/cerebras/color.svg",

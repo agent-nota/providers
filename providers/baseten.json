@@ -4,6 +4,7 @@
   "name": "Baseten",
   "description": "Hosted language and decision model inference APIs from Baseten.",
   "type": "relay",
+  "capabilities": ["text", "decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/baseten/color.svg",
@@ -22,7 +23,9 @@
   "endpoints": {
     "anthropic_messages": "https://inference.baseten.co",
     "openai_responses": "https://inference.baseten.co/v1",
-    "openai_chat_completions": "https://inference.baseten.co/v1",
+    "openai_chat_completions": "https://inference.baseten.co/v1"
+  },
+  "shared_endpoints": {
     "system_one": "https://inference.baseten.co/v1"
   },
   "models_endpoints": {

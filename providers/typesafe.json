@@ -4,6 +4,7 @@
   "name": "TypeSafe Jev",
   "description": "Decision model service for routing and model selection.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/typesafe/color.svg",
@@ -18,7 +19,7 @@
     "api_keys": "https://console.typesafe.ai/keys",
     "models": "https://docs.typesafe.ai/models"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://api.typesafe.ai/v1"
   }
 }

@@ -4,6 +4,7 @@
   "name": "Volcengine Ark Decision",
   "description": "Volcengine Ark structured decision model service via the System One protocol.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/volcengine/color.svg",
@@ -18,7 +19,7 @@
     "api_keys": "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
     "pricing": "https://www.volcengine.com/pricing?product=ark"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://ark.cn-beijing.volces.com/api/v1"
   }
 }

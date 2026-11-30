@@ -29,8 +29,13 @@ for (const id of ids) {
   const record = allProviders[id]
   assert.equal(record.id, id)
   assert.equal('$schema' in record, false)
+  assert.ok(Array.isArray(record.capabilities) && record.capabilities.length > 0)
   assert.ok(record.links?.official)
-  assert.ok(Object.keys(record.endpoints ?? {}).length > 0)
+  const endpointCount =
+    Object.keys(record.endpoints ?? {}).length +
+    Object.keys(record.shared_endpoints ?? {}).length +
+    Object.keys(record.custom_endpoints ?? {}).length
+  assert.ok(endpointCount > 0)
 }
 
 const firstId = ids[0]

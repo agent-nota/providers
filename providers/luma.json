@@ -4,6 +4,7 @@
   "name": "Luma AI",
   "description": "Official Dream Machine video and image generation API from Luma AI.",
   "type": "vendor",
+  "capabilities": ["image", "video"],
   "origin_country": "us",
   "icon": {
     "color": "icons/luma/color.svg",
@@ -16,7 +17,7 @@
     "docs": "https://docs.lumalabs.ai",
     "github": "https://github.com/lumalabs"
   },
-  "endpoints": {
-    "generative_media": "https://api.lumalabs.ai/dream-machine/v1"
+  "custom_endpoints": {
+    "luma": "https://api.lumalabs.ai/dream-machine/v1"
   }
 }

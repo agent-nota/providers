@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "iflytek",
+  "name": "iFlytek Spark",
+  "description": "Official Spark foundation model API from iFlytek.",
+  "type": "vendor",
+  "capabilities": ["text"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/iflytek/color.svg",
+    "light": "icons/iflytek/light.svg",
+    "dark": "icons/iflytek/dark.svg"
+  },
+  "links": {
+    "official": "https://xinghuo.xfyun.cn",
+    "console": "https://console.xfyun.cn",
+    "docs": "https://www.xfyun.cn/doc/spark/",
+    "api_reference": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+    "github": "https://github.com/iflytek",
+    "pricing": "https://xinghuo.xfyun.cn/sparkapi"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://spark-api-open.xf-yun.com/v1"
+  }
+}

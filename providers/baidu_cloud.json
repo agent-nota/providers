@@ -4,6 +4,7 @@
   "name": "Baidu Cloud Qianfan",
   "description": "Official Qianfan foundation model platform on Baidu AI Cloud.",
   "type": "vendor",
+  "capabilities": ["text", "embedding"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/baidu_cloud/color.svg",
@@ -21,7 +22,9 @@
   "endpoints": {
     "anthropic_messages": "https://qianfan.baidubce.com/anthropic",
     "openai_responses": "https://qianfan.baidubce.com/v2",
-    "openai_chat_completions": "https://qianfan.baidubce.com/v2",
+    "openai_chat_completions": "https://qianfan.baidubce.com/v2"
+  },
+  "shared_endpoints": {
     "openai_embeddings": "https://qianfan.baidubce.com/v2"
   },
   "models_endpoints": {

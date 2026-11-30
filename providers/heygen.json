@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "heygen",
+  "name": "HeyGen",
+  "description": "Official AI avatar, video generation, and video translation API from HeyGen.",
+  "type": "vendor",
+  "capabilities": ["video"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/heygen/color.svg",
+    "light": "icons/heygen/light.svg",
+    "dark": "icons/heygen/dark.svg"
+  },
+  "links": {
+    "official": "https://www.heygen.com",
+    "console": "https://app.heygen.com",
+    "docs": "https://docs.heygen.com",
+    "api_reference": "https://docs.heygen.com/reference",
+    "github": "https://github.com/heygen",
+    "pricing": "https://www.heygen.com/pricing"
+  },
+  "custom_endpoints": {
+    "heygen": "https://api.heygen.com/v3"
+  }
+}

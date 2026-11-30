@@ -4,6 +4,7 @@
   "name": "Cloudflare Jev",
   "description": "TypeSafe Jev decision model hosted on Cloudflare Workers AI and AI Gateway.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "us",
   "icon": {
     "color": "icons/cloudflare/color.svg",
@@ -20,7 +21,7 @@
     "models": "https://developers.cloudflare.com/ai/models/",
     "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run"
   },
   "endpoint_variables": {

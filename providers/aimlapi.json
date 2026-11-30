@@ -4,6 +4,7 @@
   "name": "AI/ML API",
   "description": "OpenAI-compatible API aggregating multiple model providers.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "video", "embedding"],
   "icon": {
     "color": "icons/aimlapi/color.svg",
     "light": "icons/aimlapi/light.svg",
@@ -20,7 +21,15 @@
     "models": "https://aimlapi.com/models"
   },
   "endpoints": {
-    "openai_chat_completions": "https://api.aimlapi.com/v1",
-    "openai_embeddings": "https://api.aimlapi.com/v1"
+    "openai_chat_completions": "https://api.aimlapi.com/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.aimlapi.com/v1",
+    "openai_images_generations": "https://api.aimlapi.com/v1",
+    "openai_audio_speech": "https://api.aimlapi.com/v1",
+    "openai_audio_transcriptions": "https://api.aimlapi.com/v1"
+  },
+  "custom_endpoints": {
+    "aimlapi_native": "https://api.aimlapi.com"
   }
 }

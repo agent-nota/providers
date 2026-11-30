@@ -12,11 +12,16 @@
 - 废弃的 Provider 移入 `deprecated/<id>.json`，不参与构建与发布，标识永不复用。
 - 不记录密钥、账号、认证凭据、套餐或计划变体，也不记录参考项目名称或外部来源信息。平台或服务形态不同（含计费模式不同）的独立服务仍拆分为独立记录，不因套餐形态合并。
 
-### 类型与协议
+### 类型、能力与协议
 
 - `type` 互斥取值及定义见 [GLOSSARY.md](GLOSSARY.md)（`vendor`、`relay`、`local`、`decision`）。归类按主要形态确定：第一方模型或厂商自营 API 归 `vendor`；聚合多家厂商模型归 `relay`；本地或自托管部署归 `local`；决策路由服务归 `decision`。
-- 普通 Provider 提供附加决策能力时，在 `endpoints` 中补充 `system_one`，不改变其主类型。
-- `endpoints` 协议键受 [provider.schema.json](schema/provider.schema.json) 显式枚举约束，完整协议列表见 [GLOSSARY.md](GLOSSARY.md)。新增协议键需同步更新 schema、术语表、[README.md](README.md) 与 [README.zh-CN.md](README.zh-CN.md)、站点协议列表（`site/src/lib/catalog.ts`）以及 `site/src/locales/en.json`、`site/src/locales/zh-CN.json` 中的 `domain` 受控标签，并在存在权衡时记录 ADR。
+- 每条记录必须声明 `capabilities`（受 [provider.schema.json](schema/provider.schema.json) 枚举约束：`text`、`image`、`audio`、`video`、`embedding`、`rerank`、`decision`、`3d`）。对话、推理、代码与多模态输入理解归入 `text`；`image`、`audio`、`video` 严格对应生成或专用媒体处理能力。
+- 普通 Provider 提供附加决策能力时，在 `shared_endpoints` 中补充 `system_one` 并在 `capabilities` 中加入 `decision`，不改变其主类型。
+- 接入点按三层可选属性组织，每条记录至少声明其中一层：
+  - `endpoints`：面向最广开发者群体与通用基础模型的核心主流协议受控枚举（`anthropic_messages`、`openai_responses`、`openai_chat_completions`、`google_generate_content`、`google_interactions`）。
+  - `shared_endpoints`：面向垂直或专长能力的跨厂商通用协议受控枚举（`openai_embeddings`、`openai_images_generations`、`openai_audio_speech`、`openai_audio_transcriptions`、`cohere_rerank`、`system_one`）。
+  - `custom_endpoints`：单厂商或单一项目专有的原生协议，不做闭合枚举。键名须为字母开头的小写 `snake_case`，且不得与 `endpoints` 或 `shared_endpoints` 中的任何受控协议键重名。同一原生协议基地址只写一个键（如 `elevenlabs`、`runway`、`dashscope_native`、`comfyui_prompt`）；存在不同基地址或独立原生协议体系时再拆键。
+- 向 `endpoints`、`shared_endpoints` 新增受控协议键，或扩展 `capabilities` 枚举时，需同步更新 schema、术语表、[README.md](README.md) 与 [README.zh-CN.md](README.zh-CN.md)、站点受控列表（`site/src/lib/catalog.ts`）以及 `site/src/locales/en.json`、`site/src/locales/zh-CN.json` 中的 `domain` 受控标签，并在存在权衡时记录 ADR。
 
 ### 地区与平台规则
 
@@ -27,10 +32,10 @@
 
 ### 字段、占位符与图标
 
-- 必填字段：`$schema`（固定为 `"../schema/provider.schema.json"`）、`id`、`name`、`type`、`links`（至少包含 `official`）、`endpoints`（至少包含一个协议键）；未知字段会被 schema 拒绝。
-- 可选字段：`description`、`origin_country`、`icon`、`endpoint_variables`、`models_endpoints`。`links` 支持的其余可选键以 [provider.schema.json](schema/provider.schema.json) 为准。
+- 必填字段：`$schema`（固定为 `"../schema/provider.schema.json"`）、`id`、`name`、`type`、`capabilities`（非空受控数组）、`links`（至少包含 `official`），以及 `endpoints`、`shared_endpoints`、`custom_endpoints` 三者至少其一（出现时均须至少包含一个键）；未知字段会被 schema 拒绝。
+- 可选字段：`description`、`origin_country`、`icon`、`endpoints`、`shared_endpoints`、`custom_endpoints`、`endpoint_variables`、`models_endpoints`。`links` 支持的其余可选键以 [provider.schema.json](schema/provider.schema.json) 为准。
 - `models_endpoints` 按可扩展的小写 snake_case 列表类型组织，每项必填 `url` 与 `format`（具体取值见 [GLOSSARY.md](GLOSSARY.md)）；没有受支持的模型列表接口时省略整个字段。
-- `endpoints` 与 `models_endpoints` 中的 `{name}` 占位符必须符合小写 snake_case 且以字母开头，并在 `endpoint_variables` 中声明；声明但未使用的变量会产生警告。
+- `endpoints`、`shared_endpoints`、`custom_endpoints` 与 `models_endpoints` 中的 `{name}` 占位符必须符合小写 snake_case 且以字母开头，并在 `endpoint_variables` 中声明；声明但未使用的变量会产生警告。
 - `icon` 在 schema 中为可选字段，但当前仓库的数据集完整性测试要求每条活跃记录提供 `icon.color`（`light` 与 `dark` 可选，缺省时回退到 `color`）。路径必须位于仓库内的 `icons/<brand>/`，同品牌、独立平台或地区变体可共用同一图标目录；`icons/` 下不得保留未被引用的图标文件。
 - 图标统一使用 SVG，采用 [Apple App Icon Template](https://developer.apple.com/design/resources/)：画布 1024×1024，`viewBox="0 0 1024 1024"`，图形居中，外接框控制在 820×820 安全区内；正方形与正三角形图形控制在 710×710 以内，让视觉更平衡。不额外添加整块画布背景，官方 lockup 自带的底板可以保留。
 - `color` 使用官方图形与官方颜色（mark 或 wordmark）；官方图形本身为黑色或白色单色时直接采用，不另造彩色版本。没有官方彩色资产、但图形可上色时，可用官方品牌色为单色图上色，并在本地清单记录推导依据。
@@ -65,7 +70,7 @@ pnpm run build
 - `pnpm exec tsc --noEmit`：校验 `scripts/` 与 `tests/` 的 TypeScript 类型。
 - `pnpm run lint`：用 oxlint 检查 `scripts/` 与 `tests/` 的静态问题。
 - `pnpm run format:check`：用 oxfmt 检查仓库格式；`pnpm run format` 可直接写入。
-- `pnpm run check`：校验 JSON Schema、文件名与 `id` 一致性、已归档 `id` 复用、地区后缀与显示名称配对、图标路径可读性，以及 `endpoints` 和 `models_endpoints` 的占位符声明。支持传入 `--root <dir>` 检查其他根目录。
+- `pnpm run check`：校验 JSON Schema、文件名与 `id` 一致性、已归档 `id` 复用、地区后缀与显示名称配对、图标路径可读性，以及 `endpoints`、`shared_endpoints`、`custom_endpoints` 和 `models_endpoints` 的占位符声明。支持传入 `--root <dir>` 检查其他根目录。
 - `pnpm test`：运行构建 CLI 行为测试、数据集完整性测试与 npm 打包导出冒烟测试。
 - `pnpm run build`：生成 `dist/providers.json`（按键排序、剥离逐文件的 `$schema`、排除 `deprecated/`），该目录不提交到仓库。
 
@@ -134,7 +139,7 @@ pnpm run changeset
 ## 新增 Provider
 
 1. 按类型与场景参考上方示例文件，复制一份到 `providers/<id>.json`。
-2. 填写必填字段 `$schema`、`id`、`name`、`type`、`links` 与 `endpoints`，并配置 `icon.color`（新增图标放在 `icons/<brand>/` 下）。
+2. 填写必填字段 `$schema`、`id`、`name`、`type`、`capabilities`、`links` 以及至少一组接入点（`endpoints`、`shared_endpoints` 或 `custom_endpoints`），并配置 `icon.color`（新增图标放在 `icons/<brand>/` 下）。
 3. 按需补充 `description`、`origin_country`、`endpoint_variables` 与 `models_endpoints`。
 4. 运行 `pnpm exec tsc --noEmit`、`pnpm run lint`、`pnpm run format:check`、`pnpm run check`、`pnpm test` 与 `pnpm run build`，确认全部通过且无警告。
 5. 运行 `pnpm run changeset`，为 `@agent-nota/providers` 添加一条 changeset。

@@ -4,6 +4,7 @@
   "name": "Qwen Decision",
   "description": "Qianwen AI Platform structured decision model service via the System One protocol.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/qwen/color.svg",
@@ -19,7 +20,7 @@
     "api_keys": "https://platform.qianwenai.com/home/api-keys",
     "models": "https://www.qianwenai.com/models"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://maas.qianwenaiapi.com/compatible-mode/v1"
   }
 }

@@ -4,6 +4,7 @@
   "name": "Decision Models",
   "description": "Hosted open-weight typed decision models via the System One protocol.",
   "type": "decision",
+  "capabilities": ["decision"],
   "origin_country": "de",
   "icon": {
     "color": "icons/decisionmodels/color.svg",
@@ -18,7 +19,7 @@
     "models": "https://decisionmodels.io/models",
     "pricing": "https://decisionmodels.io/pricing"
   },
-  "endpoints": {
+  "shared_endpoints": {
     "system_one": "https://api.decisionmodels.io/v1"
   },
   "models_endpoints": {

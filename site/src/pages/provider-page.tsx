@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowLeftRight, ExternalLink, Globe2, RotateCcw } from 'luci
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router';
+import { CapabilityIcon } from '@/components/capability-icon';
 import { CopyButton } from '@/components/copy-button';
 import { usePreferences } from '@/components/preferences-provider';
 import { ProviderCodePanel } from '@/components/provider-code-panel';
@@ -17,9 +18,12 @@ import {
   fillModelsEndpoints,
   findProvider,
   listModelsEndpoints,
+  listProviderCapabilities,
+  listProviderEndpointGroups,
   listProviderLinks,
   resolveRegionPairing,
   resolveStaticMirrorUrl,
+  type EndpointGroupKey,
   type ProviderEntry,
 } from '@/lib/catalog';
 import { countryName } from '@/lib/country-names';
@@ -71,6 +75,15 @@ function EndpointAddress({ value, template, labels }: EndpointAddressProps) {
   );
 }
 
+const ENDPOINT_GROUP_LABEL_KEYS: Record<
+  EndpointGroupKey,
+  'provider.endpointGroupCore' | 'provider.endpointGroupShared' | 'provider.endpointGroupCustom'
+> = {
+  endpoints: 'provider.endpointGroupCore',
+  shared_endpoints: 'provider.endpointGroupShared',
+  custom_endpoints: 'provider.endpointGroupCustom',
+};
+
 function ProviderDetail({ entry }: { entry: ProviderEntry }) {
   const { t } = useTranslation();
   const { language } = usePreferences();
@@ -80,9 +93,14 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
   const { record } = entry;
   const variableEntries = Object.entries(record.endpoint_variables ?? {});
   const regionPairing = resolveRegionPairing(providerDictionary, entry.id);
+  const capabilities = listProviderCapabilities(record.capabilities);
   const links = listProviderLinks(record.links);
-  const endpoints = Object.entries(record.endpoints);
-  const filledEndpoints = fillEndpoints(record.endpoints, variableValues);
+  const endpointGroups = listProviderEndpointGroups(record);
+  const filledEndpointsByGroup: Record<EndpointGroupKey, Record<string, string>> = {
+    endpoints: fillEndpoints(record.endpoints, variableValues),
+    shared_endpoints: fillEndpoints(record.shared_endpoints, variableValues),
+    custom_endpoints: fillEndpoints(record.custom_endpoints, variableValues),
+  };
   const modelsEndpoints = listModelsEndpoints(record.models_endpoints);
   const filledModelsEndpoints = fillModelsEndpoints(record.models_endpoints, variableValues);
   const hasVariableValues = Object.values(variableValues).some((value) => value.trim() !== '');
@@ -155,6 +173,17 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
                     </span>
                   </Link>
                 ) : null}
+              </div>
+            ) : null}
+
+            {capabilities.length > 0 ? (
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                {capabilities.map((capability) => (
+                  <Badge key={capability} variant="secondary">
+                    <CapabilityIcon capability={capability} className="size-3" />
+                    {domainLabel(language, 'capability', capability)}
+                  </Badge>
+                ))}
               </div>
             ) : null}
 
@@ -271,19 +300,35 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
             </div>
           ) : null}
 
-          <ul className="mt-3 divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900">
-            {endpoints.map(([protocol, template]) => {
-              const filled = filledEndpoints[protocol] ?? template;
+          <div className="mt-3 space-y-4">
+            {endpointGroups.map((group) => {
+              const filledGroup = filledEndpointsByGroup[group.key];
+              const isCustom = group.key === 'custom_endpoints';
 
               return (
-                <li key={protocol} className="flex flex-wrap items-start gap-x-3 gap-y-1.5 px-4 py-3">
-                  <Badge variant="secondary">{domainLabel(language, 'protocol', protocol)}</Badge>
-                  <EndpointAddress value={filled} template={template} labels={copyLabels} />
-                  <CopyButton value={filled} label={copyLabels.copyAddress} copiedLabel={copyLabels.copied} />
-                </li>
+                <div key={group.key}>
+                  <h3 className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                    {t(ENDPOINT_GROUP_LABEL_KEYS[group.key])}
+                  </h3>
+                  <ul className="mt-1.5 divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900">
+                    {group.entries.map(({ protocol, url: template }) => {
+                      const filled = filledGroup[protocol] ?? template;
+
+                      return (
+                        <li key={protocol} className="flex flex-wrap items-start gap-x-3 gap-y-1.5 px-4 py-3">
+                          <Badge variant={isCustom ? 'outline' : 'secondary'} className={isCustom ? 'font-mono' : ''}>
+                            {isCustom ? protocol : domainLabel(language, 'protocol', protocol)}
+                          </Badge>
+                          <EndpointAddress value={filled} template={template} labels={copyLabels} />
+                          <CopyButton value={filled} label={copyLabels.copyAddress} copiedLabel={copyLabels.copied} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </section>
 
         {modelsEndpoints.length > 0 ? (

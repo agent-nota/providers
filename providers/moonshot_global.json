@@ -4,6 +4,7 @@
   "name": "Kimi (Global)",
   "description": "International Kimi model API from Moonshot AI.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/moonshot/color.svg",

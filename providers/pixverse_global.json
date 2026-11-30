@@ -1,0 +1,22 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pixverse_global",
+  "name": "PixVerse (Global)",
+  "description": "International PixVerse video generation API from AISphere.",
+  "type": "vendor",
+  "capabilities": ["video"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/pixverse/color.svg",
+    "light": "icons/pixverse/light.svg",
+    "dark": "icons/pixverse/dark.svg"
+  },
+  "links": {
+    "official": "https://pixverse.ai",
+    "console": "https://platform.pixverse.ai",
+    "docs": "https://docs.platform.pixverse.ai"
+  },
+  "custom_endpoints": {
+    "pixverse": "https://app-api.pixverse.ai/openapi/v2"
+  }
+}

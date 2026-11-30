@@ -4,6 +4,7 @@
   "name": "Anthropic",
   "description": "Official Claude model API from Anthropic.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/anthropic/color.svg",

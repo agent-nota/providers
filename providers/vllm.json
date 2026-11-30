@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vllm",
+  "name": "vLLM",
+  "description": "High-throughput local and self-hosted inference engine for LLMs and multimodal models.",
+  "type": "local",
+  "capabilities": ["text", "audio", "embedding", "rerank", "decision"],
+  "icon": {
+    "color": "icons/vllm/color.svg",
+    "light": "icons/vllm/light.svg",
+    "dark": "icons/vllm/dark.svg"
+  },
+  "links": {
+    "official": "https://vllm.ai",
+    "docs": "https://docs.vllm.ai/en/stable/",
+    "api_reference": "https://docs.vllm.ai/en/stable/serving/online_serving/",
+    "github": "https://github.com/vllm-project/vllm",
+    "models": "https://docs.vllm.ai/en/stable/models/supported_models/"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:8000",
+    "openai_responses": "http://localhost:8000/v1",
+    "openai_chat_completions": "http://localhost:8000/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "http://localhost:8000/v1",
+    "openai_audio_transcriptions": "http://localhost:8000/v1",
+    "cohere_rerank": "http://localhost:8000/v1",
+    "system_one": "http://localhost:8000/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:8000/v1/models",
+      "format": "openai"
+    }
+  }
+}

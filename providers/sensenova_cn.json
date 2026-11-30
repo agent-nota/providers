@@ -4,6 +4,7 @@
   "name": "SenseNova (CN)",
   "description": "Official SenseNova model API platform from SenseTime in China.",
   "type": "vendor",
+  "capabilities": ["text", "image"],
   "origin_country": "cn",
   "icon": {
     "color": "icons/sensenova/color.svg",
@@ -18,8 +19,10 @@
   "endpoints": {
     "anthropic_messages": "https://token.sensenova.cn",
     "openai_responses": "https://token.sensenova.cn/v1",
-    "openai_chat_completions": "https://token.sensenova.cn/v1",
-    "generative_media": "https://token.sensenova.cn/v1"
+    "openai_chat_completions": "https://token.sensenova.cn/v1"
+  },
+  "shared_endpoints": {
+    "openai_images_generations": "https://token.sensenova.cn/v1"
   },
   "models_endpoints": {
     "default": {

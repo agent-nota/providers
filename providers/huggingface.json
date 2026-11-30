@@ -4,6 +4,7 @@
   "name": "Hugging Face",
   "description": "Multi-provider serverless model inference router from Hugging Face.",
   "type": "relay",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/huggingface/color.svg",

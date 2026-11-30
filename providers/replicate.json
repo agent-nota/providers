@@ -4,6 +4,7 @@
   "name": "Replicate",
   "description": "Cloud API for running open-source and commercial image, video, audio, and language models.",
   "type": "relay",
+  "capabilities": ["text", "image", "audio", "video"],
   "origin_country": "us",
   "icon": {
     "color": "icons/replicate/color.svg",
@@ -21,7 +22,7 @@
     "models": "https://replicate.com/explore",
     "pricing": "https://replicate.com/pricing"
   },
-  "endpoints": {
-    "generative_media": "https://api.replicate.com/v1"
+  "custom_endpoints": {
+    "replicate": "https://api.replicate.com/v1"
   }
 }

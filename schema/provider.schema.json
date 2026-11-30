@@ -5,7 +5,27 @@
   "description": "A model service provider record.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$schema", "id", "name", "type", "links", "endpoints"],
+  "required": ["$schema", "id", "name", "type", "capabilities", "links"],
+  "anyOf": [
+    {
+      "properties": {
+        "endpoints": {}
+      },
+      "required": ["endpoints"]
+    },
+    {
+      "properties": {
+        "shared_endpoints": {}
+      },
+      "required": ["shared_endpoints"]
+    },
+    {
+      "properties": {
+        "custom_endpoints": {}
+      },
+      "required": ["custom_endpoints"]
+    }
+  ],
   "properties": {
     "$schema": {
       "const": "../schema/provider.schema.json"
@@ -25,6 +45,14 @@
     },
     "type": {
       "enum": ["vendor", "relay", "local", "decision"]
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["text", "image", "audio", "video", "embedding", "rerank", "decision", "3d"]
+      }
     },
     "origin_country": {
       "type": "string",
@@ -106,30 +134,62 @@
         "openai_chat_completions": {
           "$ref": "#/$defs/endpoint"
         },
-        "openai_embeddings": {
-          "$ref": "#/$defs/endpoint"
-        },
         "google_generate_content": {
           "$ref": "#/$defs/endpoint"
         },
         "google_interactions": {
           "$ref": "#/$defs/endpoint"
+        }
+      }
+    },
+    "shared_endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "openai_embeddings": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_images_generations": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_audio_speech": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_audio_transcriptions": {
+          "$ref": "#/$defs/endpoint"
         },
         "cohere_rerank": {
-          "$ref": "#/$defs/endpoint"
-        },
-        "voyage_rerank": {
-          "$ref": "#/$defs/endpoint"
-        },
-        "generative_media": {
-          "$ref": "#/$defs/endpoint"
-        },
-        "comfyui_prompt": {
           "$ref": "#/$defs/endpoint"
         },
         "system_one": {
           "$ref": "#/$defs/endpoint"
         }
+      }
+    },
+    "custom_endpoints": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+        "not": {
+          "enum": [
+            "anthropic_messages",
+            "openai_responses",
+            "openai_chat_completions",
+            "google_generate_content",
+            "google_interactions",
+            "openai_embeddings",
+            "openai_images_generations",
+            "openai_audio_speech",
+            "openai_audio_transcriptions",
+            "cohere_rerank",
+            "system_one"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/endpoint"
       }
     },
     "endpoint_variables": {

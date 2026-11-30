@@ -4,6 +4,7 @@
   "name": "Meta",
   "description": "Official Meta Model API for Muse and Meta foundation models.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "us",
   "icon": {
     "color": "icons/meta/color.svg",

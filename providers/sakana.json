@@ -4,6 +4,7 @@
   "name": "Sakana AI",
   "description": "Official Fugu and Namazu model API from Sakana AI.",
   "type": "vendor",
+  "capabilities": ["text"],
   "origin_country": "jp",
   "icon": {
     "color": "icons/sakana/color.svg",

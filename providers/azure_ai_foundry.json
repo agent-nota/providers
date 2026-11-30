@@ -1,0 +1,49 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "azure_ai_foundry",
+  "name": "Microsoft Foundry",
+  "description": "Managed multi-model AI platform on Microsoft Azure (formerly Azure AI Foundry).",
+  "type": "vendor",
+  "capabilities": ["text", "image", "audio", "video", "embedding"],
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/azure_ai_foundry/color.svg",
+    "light": "icons/azure_ai_foundry/light.svg",
+    "dark": "icons/azure_ai_foundry/dark.svg"
+  },
+  "links": {
+    "official": "https://azure.microsoft.com/products/ai-foundry",
+    "console": "https://ai.azure.com",
+    "docs": "https://learn.microsoft.com/azure/ai-foundry/",
+    "api_reference": "https://learn.microsoft.com/azure/ai-foundry/openai/reference",
+    "github": "https://github.com/azure-ai-foundry",
+    "models": "https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/models",
+    "pricing": "https://azure.microsoft.com/pricing/details/ai-foundry/"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://{resource}.services.ai.azure.com/anthropic",
+    "openai_responses": "https://{resource}.services.ai.azure.com/openai/v1",
+    "openai_chat_completions": "https://{resource}.services.ai.azure.com/openai/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://{resource}.services.ai.azure.com/openai/v1",
+    "openai_images_generations": "https://{resource}.services.ai.azure.com/openai/v1",
+    "openai_audio_speech": "https://{resource}.services.ai.azure.com/openai/v1",
+    "openai_audio_transcriptions": "https://{resource}.services.ai.azure.com/openai/v1"
+  },
+  "custom_endpoints": {
+    "azure_video": "https://{resource}.services.ai.azure.com/openai/v1"
+  },
+  "endpoint_variables": {
+    "resource": {
+      "description": "Microsoft Foundry (Azure AI Foundry) resource name.",
+      "example": "my-foundry-resource"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://{resource}.services.ai.azure.com/openai/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -4,6 +4,7 @@
   "name": "Voyage AI",
   "description": "Official embedding and reranker API from Voyage AI.",
   "type": "vendor",
+  "capabilities": ["embedding", "rerank"],
   "origin_country": "us",
   "icon": {
     "color": "icons/voyage/color.svg",
@@ -20,8 +21,10 @@
     "models": "https://docs.voyageai.com/docs/embeddings",
     "pricing": "https://docs.voyageai.com/docs/pricing"
   },
-  "endpoints": {
-    "openai_embeddings": "https://api.voyageai.com/v1",
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.voyageai.com/v1"
+  },
+  "custom_endpoints": {
     "voyage_rerank": "https://api.voyageai.com/v1"
   }
 }
