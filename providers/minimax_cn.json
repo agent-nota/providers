@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "minimax_cn",
+  "name": "MiniMax (CN)",
+  "description": "Official model API from MiniMax in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/minimax/color.svg",
+    "light": "icons/minimax/light.svg",
+    "dark": "icons/minimax/dark.svg"
+  },
+  "links": {
+    "official": "https://www.minimaxi.com",
+    "console": "https://platform.minimaxi.com",
+    "docs": "https://platform.minimaxi.com/docs",
+    "github": "https://github.com/MiniMax-AI",
+    "api_keys": "https://platform.minimaxi.com/user-center/basic-information/interface-key",
+    "pricing": "https://platform.minimaxi.com/docs/guides/pricing-paygo"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.minimaxi.com/anthropic",
+    "openai_responses": "https://api.minimaxi.com/v1",
+    "openai_chat_completions": "https://api.minimaxi.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.minimaxi.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

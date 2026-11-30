@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "xiaomi",
+  "name": "Xiaomi MiMo",
+  "description": "Official MiMo model API from Xiaomi.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/xiaomi/color.svg",
+    "light": "icons/xiaomi/light.svg",
+    "dark": "icons/xiaomi/dark.svg"
+  },
+  "links": {
+    "official": "https://platform.xiaomimimo.com",
+    "console": "https://platform.xiaomimimo.com",
+    "docs": "https://platform.xiaomimimo.com/#/docs",
+    "github": "https://github.com/XiaomiMiMo",
+    "api_keys": "https://platform.xiaomimimo.com/#/console/api-keys",
+    "pricing": "https://platform.xiaomimimo.com/#/docs/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.xiaomimimo.com/anthropic",
+    "openai_responses": "https://api.xiaomimimo.com/v1",
+    "openai_chat_completions": "https://api.xiaomimimo.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.xiaomimimo.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

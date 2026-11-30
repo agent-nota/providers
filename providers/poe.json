@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "poe",
+  "name": "Poe",
+  "description": "Multi-provider model aggregation API from Poe.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/poe/color.svg",
+    "light": "icons/poe/light.svg",
+    "dark": "icons/poe/dark.svg"
+  },
+  "links": {
+    "official": "https://poe.com",
+    "docs": "https://creator.poe.com/docs/external-applications/openai-compatible-api",
+    "api_keys": "https://poe.com/api/keys",
+    "models": "https://poe.com/explore"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.poe.com",
+    "openai_responses": "https://api.poe.com/v1",
+    "openai_chat_completions": "https://api.poe.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.poe.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

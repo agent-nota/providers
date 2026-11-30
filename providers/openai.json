@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "openai",
+  "name": "OpenAI",
+  "description": "Official model API from OpenAI.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/openai/color.svg",
+    "light": "icons/openai/light.svg",
+    "dark": "icons/openai/dark.svg"
+  },
+  "links": {
+    "official": "https://openai.com",
+    "console": "https://platform.openai.com",
+    "docs": "https://platform.openai.com/docs",
+    "api_reference": "https://platform.openai.com/docs/api-reference",
+    "github": "https://github.com/openai",
+    "api_keys": "https://platform.openai.com/api-keys",
+    "billing": "https://platform.openai.com/settings/organization/billing/overview",
+    "models": "https://platform.openai.com/docs/models",
+    "pricing": "https://platform.openai.com/docs/pricing"
+  },
+  "endpoints": {
+    "openai_responses": "https://api.openai.com/v1",
+    "openai_chat_completions": "https://api.openai.com/v1",
+    "openai_embeddings": "https://api.openai.com/v1",
+    "generative_media": "https://api.openai.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.openai.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

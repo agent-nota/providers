@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ovms",
+  "name": "OpenVINO Model Server",
+  "description": "Self-hosted inference server for OpenVINO-optimized models.",
+  "type": "local",
+  "icon": {
+    "color": "icons/ovms/color.svg",
+    "light": "icons/ovms/light.svg",
+    "dark": "icons/ovms/dark.svg"
+  },
+  "links": {
+    "official": "https://docs.openvino.ai/2026/model-server/ovms_what_is_openvino_model_server.html",
+    "docs": "https://docs.openvino.ai/2026/model-server/ovms_docs_clients_genai.html",
+    "api_reference": "https://docs.openvino.ai/2026/model-server/ovms_docs_rest_api_chat.html",
+    "github": "https://github.com/openvinotoolkit/model_server"
+  },
+  "endpoints": {
+    "openai_responses": "http://localhost:{port}/v3",
+    "openai_chat_completions": "http://localhost:{port}/v3",
+    "openai_embeddings": "http://localhost:{port}/v3",
+    "cohere_rerank": "http://localhost:{port}/v3"
+  },
+  "endpoint_variables": {
+    "port": {
+      "description": "HTTP REST port configured via --rest_port (HTTP is disabled unless specified).",
+      "example": "8000"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:{port}/v3/models",
+      "format": "openai"
+    }
+  }
+}

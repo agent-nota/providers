@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "aigocode",
+  "name": "AIGoCode",
+  "description": "Multi-provider AI coding model gateway and usage management platform.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/aigocode/color.svg",
+    "light": "icons/aigocode/light.svg",
+    "dark": "icons/aigocode/dark.svg"
+  },
+  "links": {
+    "official": "https://www.aigocode.net",
+    "console": "https://www.aigocode.net/dashboard",
+    "docs": "https://www.aigocode.net/docs",
+    "models": "https://www.aigocode.net/models",
+    "pricing": "https://www.aigocode.net/#pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.aigocode.dev",
+    "openai_responses": "https://api.aigocode.dev/v1",
+    "openai_chat_completions": "https://api.aigocode.dev/v1",
+    "google_generate_content": "https://api.aigocode.dev/v1beta"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.aigocode.dev/v1/models",
+      "format": "openai"
+    }
+  }
+}

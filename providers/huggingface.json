@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "description": "Multi-provider serverless model inference router from Hugging Face.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/huggingface/color.svg",
+    "light": "icons/huggingface/light.svg",
+    "dark": "icons/huggingface/dark.svg"
+  },
+  "links": {
+    "official": "https://huggingface.co",
+    "docs": "https://huggingface.co/docs/inference-providers",
+    "github": "https://github.com/huggingface",
+    "api_keys": "https://huggingface.co/settings/tokens",
+    "billing": "https://huggingface.co/settings/billing",
+    "models": "https://huggingface.co/inference/models",
+    "pricing": "https://huggingface.co/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://router.huggingface.co",
+    "openai_responses": "https://router.huggingface.co/v1",
+    "openai_chat_completions": "https://router.huggingface.co/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://router.huggingface.co/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "upstage",
+  "name": "Upstage",
+  "description": "Official Solar language and embedding model API from Upstage.",
+  "type": "vendor",
+  "origin_country": "kr",
+  "icon": {
+    "color": "icons/upstage/color.svg",
+    "light": "icons/upstage/light.svg",
+    "dark": "icons/upstage/dark.svg"
+  },
+  "links": {
+    "official": "https://www.upstage.ai",
+    "console": "https://console.upstage.ai",
+    "docs": "https://console.upstage.ai/docs/getting-started",
+    "api_reference": "https://console.upstage.ai/api-reference",
+    "github": "https://github.com/UpstageAI",
+    "api_keys": "https://console.upstage.ai/api-keys",
+    "models": "https://console.upstage.ai/docs/models",
+    "pricing": "https://console.upstage.ai/docs/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.upstage.ai/v1",
+    "openai_embeddings": "https://api.upstage.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.upstage.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

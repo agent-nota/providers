@@ -1,0 +1,131 @@
+{
+  "common": {
+    "repository": "仓库",
+    "providersJson": "providers.json",
+    "schema": "Schema",
+    "copied": "已复制"
+  },
+  "language": {
+    "groupLabel": "语言",
+    "zh-CN": "简体中文",
+    "en": "English"
+  },
+  "theme": {
+    "groupLabel": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "iconMode": {
+    "groupLabel": "图标",
+    "color": "彩色",
+    "adaptive": "跟随主题"
+  },
+  "home": {
+    "title": "Provider 目录",
+    "activeProviders_one": "共 {{count}} 个活跃 Provider",
+    "activeProviders_other": "共 {{count}} 个活跃 Provider",
+    "resultsSummary": "显示 {{filtered}} / {{total}} 个活跃 Provider",
+    "searchLabel": "搜索 Provider",
+    "searchPlaceholder": "搜索名称或标识",
+    "typeGroupLabel": "Provider 类型",
+    "typeAll": "全部",
+    "protocolFilterLabel": "协议",
+    "protocolClear": "清除协议",
+    "countryFilterLabel": "厂商所属国",
+    "countryAll": "全部国家",
+    "countryClear": "清除国家筛选",
+    "resetFilters": "重置筛选",
+    "emptyTitle": "没有匹配的 Provider",
+    "emptyBody": "调整搜索词或筛选条件，或直接重置以浏览完整目录。"
+  },
+  "card": {
+    "endpoints_one": "{{count}} 个接入点",
+    "endpoints_other": "{{count}} 个接入点",
+    "variables": "接入点变量",
+    "models": "模型列表"
+  },
+  "provider": {
+    "backToCatalog": "返回目录",
+    "copyId": "复制标识",
+    "originCountry": "厂商所属国",
+    "visitCn": "前往中国站",
+    "visitGlobal": "前往国际站",
+    "linksTitle": "外链",
+    "endpointsTitle": "接入点",
+    "variablesTitle": "接入点变量",
+    "variablesHint": "填写变量后，下方所有接入点与模型列表地址会实时更新。",
+    "fillExample": "填入示例",
+    "clearVariables": "清空",
+    "template": "模板",
+    "modelsTitle": "模型列表接入点",
+    "format": "格式",
+    "copyAddress": "复制地址",
+    "copyTemplate": "复制模板",
+    "iconsTitle": "图标变体",
+    "iconOnLight": "浅色底板",
+    "iconOnDark": "深色底板",
+    "iconFallback": "回退自 color",
+    "copyIconUrl": "复制 SVG 地址",
+    "downloadIcon": "下载 SVG",
+    "codeTitle": "原始数据与集成",
+    "integrationTab": "集成代码",
+    "copyJson": "复制 JSON",
+    "downloadJson": "下载 JSON",
+    "openJson": "打开静态 JSON",
+    "esmImport": "ESM 导入",
+    "staticFetch": "静态 HTTP fetch",
+    "copyCode": "复制代码",
+    "rawJson": "原始 JSON",
+    "schema": "Provider Schema"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "description": "你访问的路径或 Provider 标识不存在，可能已被归档或链接有误。",
+    "backToCatalog": "返回目录"
+  },
+  "domain": {
+    "type": {
+      "vendor": "官方厂商",
+      "relay": "中转服务",
+      "local": "本地服务",
+      "decision": "决策型服务"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "cohere_rerank": "Cohere Rerank",
+      "voyage_rerank": "Voyage Rerank",
+      "generative_media": "Generative Media",
+      "comfyui_prompt": "ComfyUI Prompt",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "官网",
+      "console": "控制台",
+      "docs": "文档",
+      "api_reference": "API 参考",
+      "github": "GitHub",
+      "api_keys": "API Key",
+      "billing": "账单",
+      "models": "模型目录",
+      "pricing": "价格"
+    },
+    "modelsEndpointType": {
+      "default": "默认",
+      "embedding": "向量嵌入",
+      "image": "图像",
+      "reranker": "重排"
+    }
+  }
+}

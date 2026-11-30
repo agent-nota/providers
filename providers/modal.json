@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "modal",
+  "name": "Modal",
+  "description": "Managed serverless inference gateway for open models from Modal.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/modal/color.svg",
+    "light": "icons/modal/light.svg",
+    "dark": "icons/modal/dark.svg"
+  },
+  "links": {
+    "official": "https://modal.com",
+    "console": "https://modal.com/apps",
+    "docs": "https://modal.com/docs/guide/endpoints",
+    "github": "https://github.com/modal-labs",
+    "pricing": "https://modal.com/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://inference.{region}.modal.direct",
+    "openai_responses": "https://inference.{region}.modal.direct/v1",
+    "openai_chat_completions": "https://inference.{region}.modal.direct/v1"
+  },
+  "endpoint_variables": {
+    "region": {
+      "description": "Modal inference gateway region identifier (for example us-west or eu-west).",
+      "example": "us-west"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://inference.{region}.modal.direct/v1/models",
+      "format": "openai"
+    }
+  }
+}

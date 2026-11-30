@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ai21",
+  "name": "AI21 Labs",
+  "description": "Official Jamba foundation model API from AI21 Labs.",
+  "type": "vendor",
+  "origin_country": "il",
+  "icon": {
+    "color": "icons/ai21/color.svg",
+    "light": "icons/ai21/light.svg",
+    "dark": "icons/ai21/dark.svg"
+  },
+  "links": {
+    "official": "https://www.ai21.com",
+    "console": "https://studio.ai21.com/v2",
+    "docs": "https://docs.ai21.com",
+    "api_reference": "https://docs.ai21.com/reference/jamba-1-6-api-ref",
+    "github": "https://github.com/AI21Labs",
+    "models": "https://docs.ai21.com/docs/jamba-foundation-models",
+    "pricing": "https://www.ai21.com/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.ai21.com/studio/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.ai21.com/studio/v1/models",
+      "format": "openai"
+    }
+  }
+}

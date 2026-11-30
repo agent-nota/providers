@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "volcengine_decision",
+  "name": "Volcengine Ark Decision",
+  "description": "Volcengine Ark structured decision model service via the System One protocol.",
+  "type": "decision",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/volcengine/color.svg",
+    "light": "icons/volcengine/light.svg",
+    "dark": "icons/volcengine/dark.svg"
+  },
+  "links": {
+    "official": "https://www.volcengine.com/product/ark",
+    "console": "https://console.volcengine.com/ark",
+    "docs": "https://www.volcengine.com/docs/82379",
+    "github": "https://github.com/volcengine",
+    "api_keys": "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
+    "pricing": "https://www.volcengine.com/pricing?product=ark"
+  },
+  "endpoints": {
+    "system_one": "https://ark.cn-beijing.volces.com/api/v1"
+  }
+}

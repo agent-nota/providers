@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sensenova_cn",
+  "name": "SenseNova (CN)",
+  "description": "Official SenseNova model API platform from SenseTime in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/sensenova/color.svg",
+    "light": "icons/sensenova/light.svg",
+    "dark": "icons/sensenova/dark.svg"
+  },
+  "links": {
+    "official": "https://platform.sensenova.cn",
+    "console": "https://platform.sensenova.cn/console",
+    "docs": "https://platform.sensenova.cn/docs"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://token.sensenova.cn",
+    "openai_responses": "https://token.sensenova.cn/v1",
+    "openai_chat_completions": "https://token.sensenova.cn/v1",
+    "generative_media": "https://token.sensenova.cn/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://token.sensenova.cn/v1/models",
+      "format": "openai"
+    }
+  }
+}

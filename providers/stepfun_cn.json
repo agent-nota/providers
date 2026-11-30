@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "stepfun_cn",
+  "name": "StepFun (CN)",
+  "description": "Official model API from StepFun in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/stepfun/color.svg",
+    "light": "icons/stepfun/light.svg",
+    "dark": "icons/stepfun/dark.svg"
+  },
+  "links": {
+    "official": "https://www.stepfun.com",
+    "console": "https://platform.stepfun.com",
+    "docs": "https://platform.stepfun.com/docs/overview/quickstart",
+    "api_reference": "https://platform.stepfun.com/docs/api-reference/chat",
+    "github": "https://github.com/stepfun-ai",
+    "api_keys": "https://platform.stepfun.com/interface-key",
+    "pricing": "https://platform.stepfun.com/docs/pricing/details"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.stepfun.com",
+    "openai_chat_completions": "https://api.stepfun.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.stepfun.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

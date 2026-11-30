@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "deepinfra",
+  "name": "DeepInfra",
+  "description": "OpenAI-compatible inference API for open models.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/deepinfra/color.svg",
+    "light": "icons/deepinfra/light.svg",
+    "dark": "icons/deepinfra/dark.svg"
+  },
+  "links": {
+    "official": "https://deepinfra.com",
+    "console": "https://deepinfra.com/dash",
+    "docs": "https://docs.deepinfra.com",
+    "api_reference": "https://docs.deepinfra.com/api-reference/introduction",
+    "github": "https://github.com/DeepInfra",
+    "api_keys": "https://deepinfra.com/dash/keys",
+    "billing": "https://deepinfra.com/dash/billing",
+    "models": "https://deepinfra.com/models",
+    "pricing": "https://deepinfra.com/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.deepinfra.com/v1/openai",
+    "openai_responses": "https://api.deepinfra.com/v1/openai",
+    "openai_embeddings": "https://api.deepinfra.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.deepinfra.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

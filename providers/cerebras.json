@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cerebras",
+  "name": "Cerebras",
+  "description": "High-speed inference API from Cerebras.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/cerebras/color.svg",
+    "light": "icons/cerebras/light.svg",
+    "dark": "icons/cerebras/dark.svg"
+  },
+  "links": {
+    "official": "https://www.cerebras.ai",
+    "console": "https://cloud.cerebras.ai",
+    "docs": "https://inference-docs.cerebras.ai",
+    "api_reference": "https://inference-docs.cerebras.ai/api-reference/chat-completions",
+    "github": "https://github.com/Cerebras",
+    "models": "https://inference-docs.cerebras.ai/models/overview",
+    "pricing": "https://www.cerebras.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.cerebras.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.cerebras.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

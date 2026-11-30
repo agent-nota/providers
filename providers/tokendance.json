@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "tokendance",
+  "name": "TokenDance",
+  "description": "Multi-provider AI model aggregation and protocol gateway.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/tokendance/color.svg",
+    "light": "icons/tokendance/light.svg",
+    "dark": "icons/tokendance/dark.svg"
+  },
+  "links": {
+    "official": "https://tokendance.space",
+    "console": "https://tokendance.space/console",
+    "docs": "https://tokendance.space/docs",
+    "models": "https://tokendance.space/models",
+    "pricing": "https://tokendance.space/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://tokendance.space/gateway",
+    "openai_responses": "https://tokendance.space/gateway/v1",
+    "openai_chat_completions": "https://tokendance.space/gateway/v1",
+    "openai_embeddings": "https://tokendance.space/gateway/v1",
+    "google_generate_content": "https://tokendance.space/gateway/v1beta"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://tokendance.space/gateway/v1/models",
+      "format": "openai"
+    }
+  }
+}

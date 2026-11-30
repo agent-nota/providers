@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "stability",
+  "name": "Stability AI",
+  "description": "Official Stable Image generation and editing REST API from Stability AI.",
+  "type": "vendor",
+  "origin_country": "gb",
+  "icon": {
+    "color": "icons/stability/color.svg",
+    "light": "icons/stability/light.svg",
+    "dark": "icons/stability/dark.svg"
+  },
+  "links": {
+    "official": "https://stability.ai",
+    "console": "https://platform.stability.ai",
+    "docs": "https://docs.stability.ai/",
+    "api_reference": "https://platform.stability.ai/docs/api-reference",
+    "github": "https://github.com/Stability-AI",
+    "api_keys": "https://platform.stability.ai/account/keys",
+    "pricing": "https://docs.stability.ai/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.stability.ai/v2beta"
+  }
+}

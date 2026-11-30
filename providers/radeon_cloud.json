@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "radeon_cloud",
+  "name": "AMD Radeon Cloud",
+  "description": "Token Factory multi-model inference API hosted on AMD Radeon Cloud.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/radeon_cloud/color.svg",
+    "light": "icons/radeon_cloud/light.svg",
+    "dark": "icons/radeon_cloud/dark.svg"
+  },
+  "links": {
+    "official": "https://developer.amd.com.cn/radeon",
+    "console": "https://developer.amd.com.cn/radeon/tokenfactory",
+    "docs": "https://amd-aim.github.io/radeon-cloud-docs/",
+    "api_reference": "https://amd-aim.github.io/radeon-cloud-docs/api/overview/",
+    "github": "https://github.com/amd-aim",
+    "models": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://developer.amd.com.cn/radeon/api",
+    "openai_chat_completions": "https://developer.amd.com.cn/radeon/api/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://developer.amd.com.cn/radeon/api/v1/models",
+      "format": "openai"
+    }
+  }
+}

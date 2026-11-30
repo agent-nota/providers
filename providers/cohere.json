@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cohere",
+  "name": "Cohere",
+  "description": "Official model API from Cohere.",
+  "type": "vendor",
+  "origin_country": "ca",
+  "icon": {
+    "color": "icons/cohere/color.svg",
+    "light": "icons/cohere/light.svg",
+    "dark": "icons/cohere/dark.svg"
+  },
+  "links": {
+    "official": "https://cohere.com",
+    "console": "https://dashboard.cohere.com",
+    "docs": "https://docs.cohere.com",
+    "api_reference": "https://docs.cohere.com/reference/about",
+    "github": "https://github.com/cohere-ai",
+    "api_keys": "https://dashboard.cohere.com/api-keys",
+    "billing": "https://dashboard.cohere.com/billing",
+    "models": "https://docs.cohere.com/docs/models",
+    "pricing": "https://cohere.com/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.cohere.ai/compatibility/v1",
+    "openai_embeddings": "https://api.cohere.ai/compatibility/v1",
+    "cohere_rerank": "https://api.cohere.com/v2"
+  }
+}

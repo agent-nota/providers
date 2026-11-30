@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "zhipu_cn",
+  "name": "Zhipu AI (CN)",
+  "description": "Official BigModel API platform from Zhipu AI in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/zhipu/color.svg",
+    "light": "icons/zhipu/light.svg",
+    "dark": "icons/zhipu/dark.svg"
+  },
+  "links": {
+    "official": "https://open.bigmodel.cn",
+    "console": "https://open.bigmodel.cn",
+    "docs": "https://docs.bigmodel.cn",
+    "github": "https://github.com/zai-org",
+    "api_keys": "https://open.bigmodel.cn/usercenter/proj-mgmt/apikeys",
+    "pricing": "https://open.bigmodel.cn/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://open.bigmodel.cn/api/anthropic",
+    "openai_responses": "https://open.bigmodel.cn/api/v1",
+    "openai_chat_completions": "https://open.bigmodel.cn/api/paas/v4",
+    "openai_embeddings": "https://open.bigmodel.cn/api/paas/v4"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://open.bigmodel.cn/api/paas/v4/models",
+      "format": "openai"
+    }
+  }
+}

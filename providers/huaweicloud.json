@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "huaweicloud",
+  "name": "Huawei Cloud ModelArts",
+  "description": "Official ModelArts Studio MaaS API on Huawei Cloud.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/huaweicloud/color.svg",
+    "light": "icons/huaweicloud/light.svg",
+    "dark": "icons/huaweicloud/dark.svg"
+  },
+  "links": {
+    "official": "https://www.huaweicloud.com/product/modelarts/studio.html",
+    "console": "https://console.huaweicloud.com/modelarts",
+    "docs": "https://support.huaweicloud.com/usermanual-maas-modelarts",
+    "github": "https://github.com/huaweicloud",
+    "pricing": "https://www.huaweicloud.com/pricing.html#/modelarts"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.modelarts-maas.com/anthropic",
+    "openai_chat_completions": "https://api.modelarts-maas.com/openai/v1",
+    "openai_embeddings": "https://api.modelarts-maas.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.modelarts-maas.com/v2/models",
+      "format": "openai"
+    }
+  }
+}

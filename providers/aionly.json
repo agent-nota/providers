@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "aionly",
+  "name": "AIOnly",
+  "description": "Unified multi-provider AI model aggregation gateway.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/aionly/color.svg",
+    "light": "icons/aionly/light.svg",
+    "dark": "icons/aionly/dark.svg"
+  },
+  "links": {
+    "official": "https://www.aiionly.com",
+    "console": "https://www.aiionly.com/console",
+    "docs": "https://www.aiionly.com/document",
+    "api_keys": "https://www.aiionly.com/keyApi",
+    "models": "https://www.aiionly.com/modelSquare",
+    "pricing": "https://www.aiionly.com/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://llm.aiionly.com",
+    "openai_responses": "https://llm.aiionly.com/v1",
+    "openai_chat_completions": "https://llm.aiionly.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://llm.aiionly.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

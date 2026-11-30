@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cartesia",
+  "name": "Cartesia",
+  "description": "Low-latency Sonic text-to-speech and Ink speech-to-text API from Cartesia.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/cartesia/color.svg",
+    "light": "icons/cartesia/light.svg",
+    "dark": "icons/cartesia/dark.svg"
+  },
+  "links": {
+    "official": "https://www.cartesia.ai",
+    "console": "https://play.cartesia.ai",
+    "docs": "https://docs.cartesia.ai",
+    "github": "https://github.com/cartesia-ai",
+    "pricing": "https://www.cartesia.ai/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.cartesia.ai"
+  }
+}

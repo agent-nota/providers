@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "deepgram",
+  "name": "Deepgram",
+  "description": "Official speech-to-text and text-to-speech API from Deepgram.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/deepgram/color.svg",
+    "light": "icons/deepgram/light.svg",
+    "dark": "icons/deepgram/dark.svg"
+  },
+  "links": {
+    "official": "https://deepgram.com",
+    "console": "https://console.deepgram.com",
+    "docs": "https://developers.deepgram.com/docs",
+    "api_reference": "https://developers.deepgram.com/reference/deepgram-api-overview",
+    "github": "https://github.com/deepgram",
+    "models": "https://developers.deepgram.com/docs/models-languages-overview",
+    "pricing": "https://deepgram.com/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.deepgram.com/v1"
+  }
+}

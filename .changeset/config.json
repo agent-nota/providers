@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "format": "oxfmt",
+  "changelog": ["@changesets/changelog-github", { "repo": "agent-nota/providers" }],
+  "commit": false,
+  "ignore": ["@agent-nota/providers-site"],
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "stagedPublishing": false
+}

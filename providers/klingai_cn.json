@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "klingai_cn",
+  "name": "Kling AI (CN)",
+  "description": "Official Kling AI video and visual generation API in China from Kuaishou.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/klingai/color.svg",
+    "light": "icons/klingai/light.svg",
+    "dark": "icons/klingai/dark.svg"
+  },
+  "links": {
+    "official": "https://klingai.com/app/",
+    "console": "https://klingai.com/app/dev/model-api",
+    "docs": "https://klingai.com/document-api"
+  },
+  "endpoints": {
+    "generative_media": "https://api-beijing.klingai.com/v1"
+  }
+}

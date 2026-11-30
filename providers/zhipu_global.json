@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "zhipu_global",
+  "name": "Z.AI (Global)",
+  "description": "International model API platform from Zhipu AI.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/zhipu/color.svg",
+    "light": "icons/zhipu/light.svg",
+    "dark": "icons/zhipu/dark.svg"
+  },
+  "links": {
+    "official": "https://z.ai",
+    "console": "https://z.ai/model-api",
+    "docs": "https://docs.z.ai",
+    "github": "https://github.com/zai-org",
+    "api_keys": "https://z.ai/manage-apikey/apikey-list",
+    "pricing": "https://docs.z.ai/guides/overview/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.z.ai/api/anthropic",
+    "openai_responses": "https://api.z.ai/api/v1",
+    "openai_chat_completions": "https://api.z.ai/api/paas/v4",
+    "openai_embeddings": "https://api.z.ai/api/paas/v4"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.z.ai/api/paas/v4/models",
+      "format": "openai"
+    }
+  }
+}

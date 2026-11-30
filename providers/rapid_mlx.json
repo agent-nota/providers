@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "rapid_mlx",
+  "name": "Rapid-MLX",
+  "description": "Local MLX inference server for Apple Silicon with OpenAI- and Anthropic-compatible APIs.",
+  "type": "local",
+  "icon": {
+    "color": "icons/rapid_mlx/color.svg",
+    "light": "icons/rapid_mlx/light.svg",
+    "dark": "icons/rapid_mlx/dark.svg"
+  },
+  "links": {
+    "official": "https://rapidmlx.com",
+    "docs": "https://rapidmlx.com/docs/",
+    "github": "https://github.com/raullenchai/Rapid-MLX",
+    "models": "https://rapidmlx.com/models/"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:{port}",
+    "openai_responses": "http://localhost:{port}/v1",
+    "openai_chat_completions": "http://localhost:{port}/v1",
+    "openai_embeddings": "http://localhost:{port}/v1",
+    "cohere_rerank": "http://localhost:{port}/v1",
+    "system_one": "http://localhost:{port}/v1"
+  },
+  "endpoint_variables": {
+    "port": {
+      "description": "Local server port (auto-selected from the first free port in 8000-8009 unless pinned with --port).",
+      "example": "8000"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:{port}/v1/models",
+      "format": "openai"
+    }
+  }
+}

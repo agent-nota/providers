@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/agent-nota/providers/schema/provider.schema.json",
+  "title": "Provider",
+  "description": "A model service provider record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "id", "name", "type", "links", "endpoints"],
+  "properties": {
+    "$schema": {
+      "const": "../schema/provider.schema.json"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": ["vendor", "relay", "local", "decision"]
+    },
+    "origin_country": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dark": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["official"],
+      "properties": {
+        "official": {
+          "type": "string",
+          "format": "uri"
+        },
+        "console": {
+          "type": "string",
+          "format": "uri"
+        },
+        "docs": {
+          "type": "string",
+          "format": "uri"
+        },
+        "api_reference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github": {
+          "type": "string",
+          "format": "uri"
+        },
+        "api_keys": {
+          "type": "string",
+          "format": "uri"
+        },
+        "billing": {
+          "type": "string",
+          "format": "uri"
+        },
+        "models": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pricing": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "anthropic_messages": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_responses": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_chat_completions": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "openai_embeddings": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "google_generate_content": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "google_interactions": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "cohere_rerank": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "voyage_rerank": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "generative_media": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "comfyui_prompt": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "system_one": {
+          "$ref": "#/$defs/endpoint"
+        }
+      }
+    },
+    "endpoint_variables": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "models_endpoints": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+      },
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/model_list_endpoint"
+      }
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://\\S+$"
+    },
+    "model_list_endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "format"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https?://\\S+$"
+        },
+        "format": {
+          "enum": ["openai", "anthropic", "google", "ollama"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nova",
+  "name": "Amazon Nova",
+  "description": "Official direct developer API for Amazon Nova foundation models.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/nova/color.svg",
+    "light": "icons/nova/light.svg",
+    "dark": "icons/nova/dark.svg"
+  },
+  "links": {
+    "official": "https://nova.amazon.com",
+    "docs": "https://nova.amazon.com/dev/documentation",
+    "api_reference": "https://nova.amazon.com/dev/api"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.nova.amazon.com/v1"
+  }
+}

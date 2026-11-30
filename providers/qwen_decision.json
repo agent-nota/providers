@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "qwen_decision",
+  "name": "Qwen Decision",
+  "description": "Qianwen AI Platform structured decision model service via the System One protocol.",
+  "type": "decision",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/qwen/color.svg",
+    "light": "icons/qwen/light.svg",
+    "dark": "icons/qwen/dark.svg"
+  },
+  "links": {
+    "official": "https://qianwenai.com",
+    "console": "https://platform.qianwenai.com",
+    "docs": "https://platform.qianwenai.com/docs/models/decision-model-preview",
+    "api_reference": "https://platform.qianwenai.com/docs/api-reference/decision-model-api",
+    "github": "https://github.com/QwenLM",
+    "api_keys": "https://platform.qianwenai.com/home/api-keys",
+    "models": "https://www.qianwenai.com/models"
+  },
+  "endpoints": {
+    "system_one": "https://maas.qianwenaiapi.com/compatible-mode/v1"
+  }
+}

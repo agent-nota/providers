@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "replicate",
+  "name": "Replicate",
+  "description": "Cloud API for running open-source and commercial image, video, audio, and language models.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/replicate/color.svg",
+    "light": "icons/replicate/light.svg",
+    "dark": "icons/replicate/dark.svg"
+  },
+  "links": {
+    "official": "https://replicate.com",
+    "console": "https://replicate.com/account",
+    "docs": "https://replicate.com/docs",
+    "api_reference": "https://replicate.com/docs/reference/http",
+    "github": "https://github.com/replicate",
+    "api_keys": "https://replicate.com/account/api-tokens",
+    "billing": "https://replicate.com/account/billing",
+    "models": "https://replicate.com/explore",
+    "pricing": "https://replicate.com/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.replicate.com/v1"
+  }
+}

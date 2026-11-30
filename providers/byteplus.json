@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "byteplus",
+  "name": "BytePlus ModelArk",
+  "description": "Official ModelArk foundation model platform from BytePlus.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/byteplus/color.svg",
+    "light": "icons/byteplus/light.svg",
+    "dark": "icons/byteplus/dark.svg"
+  },
+  "links": {
+    "official": "https://www.byteplus.com/en/product/modelark",
+    "console": "https://console.byteplus.com/ark",
+    "docs": "https://docs.byteplus.com/en/docs/ModelArk",
+    "github": "https://github.com/byteplus-sdk",
+    "api_keys": "https://console.byteplus.com/ark/region:ark+ap-southeast-1/apiKey",
+    "pricing": "https://docs.byteplus.com/en/docs/modelark/model-pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://ark.{region}.bytepluses.com/api/compatible",
+    "openai_responses": "https://ark.{region}.bytepluses.com/api/v3",
+    "openai_chat_completions": "https://ark.{region}.bytepluses.com/api/v3",
+    "openai_embeddings": "https://ark.{region}.bytepluses.com/api/v3"
+  },
+  "endpoint_variables": {
+    "region": {
+      "description": "BytePlus ModelArk region identifier (for example ap-southeast or eu-west).",
+      "example": "ap-southeast"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ark.{region}.bytepluses.com/api/v3/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "recraft",
+  "name": "Recraft",
+  "description": "OpenAI-compatible raster and vector image generation API from Recraft.",
+  "type": "vendor",
+  "icon": {
+    "color": "icons/recraft/color.svg",
+    "light": "icons/recraft/light.svg",
+    "dark": "icons/recraft/dark.svg"
+  },
+  "links": {
+    "official": "https://www.recraft.ai",
+    "console": "https://app.recraft.ai/profile/api",
+    "docs": "https://www.recraft.ai/docs/api-reference/getting-started",
+    "api_reference": "https://external.api.recraft.ai/doc/",
+    "api_keys": "https://app.recraft.ai/profile/api",
+    "pricing": "https://www.recraft.ai/docs/api-reference/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://external.api.recraft.ai/v1"
+  }
+}

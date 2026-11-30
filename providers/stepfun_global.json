@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "stepfun_global",
+  "name": "StepFun (Global)",
+  "description": "International model API from StepFun.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/stepfun/color.svg",
+    "light": "icons/stepfun/light.svg",
+    "dark": "icons/stepfun/dark.svg"
+  },
+  "links": {
+    "official": "https://www.stepfun.ai",
+    "console": "https://platform.stepfun.ai",
+    "docs": "https://platform.stepfun.ai/docs",
+    "github": "https://github.com/stepfun-ai",
+    "api_keys": "https://platform.stepfun.ai/interface-key",
+    "pricing": "https://platform.stepfun.ai/docs/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.stepfun.ai",
+    "openai_chat_completions": "https://api.stepfun.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.stepfun.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "comfyui",
+  "name": "ComfyUI",
+  "description": "Node-based local workflow engine and HTTP server for generative media.",
+  "type": "local",
+  "icon": {
+    "color": "icons/comfyui/color.svg",
+    "light": "icons/comfyui/light.svg",
+    "dark": "icons/comfyui/dark.svg"
+  },
+  "links": {
+    "official": "https://comfy.org",
+    "docs": "https://docs.comfy.org",
+    "api_reference": "https://docs.comfy.org/development/comfyui-server/comms_routes",
+    "github": "https://github.com/Comfy-Org/ComfyUI"
+  },
+  "endpoints": {
+    "comfyui_prompt": "http://localhost:8188"
+  }
+}

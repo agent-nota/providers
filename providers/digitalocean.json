@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "digitalocean",
+  "name": "DigitalOcean",
+  "description": "Serverless inference API hosting foundation, embedding, and decision models on DigitalOcean.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/digitalocean/color.svg",
+    "light": "icons/digitalocean/light.svg",
+    "dark": "icons/digitalocean/dark.svg"
+  },
+  "links": {
+    "official": "https://www.digitalocean.com/products/ai-platform",
+    "console": "https://cloud.digitalocean.com/gen-ai",
+    "docs": "https://docs.digitalocean.com/products/inference/",
+    "api_reference": "https://docs.digitalocean.com/products/inference/how-to/si-endpoints/",
+    "github": "https://github.com/digitalocean",
+    "models": "https://docs.digitalocean.com/products/inference/details/models/",
+    "pricing": "https://docs.digitalocean.com/products/inference/details/pricing/"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://inference.do-ai.run",
+    "openai_responses": "https://inference.do-ai.run/v1",
+    "openai_chat_completions": "https://inference.do-ai.run/v1",
+    "openai_embeddings": "https://inference.do-ai.run/v1",
+    "generative_media": "https://inference.do-ai.run/v1",
+    "system_one": "https://inference.do-ai.run/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://inference.do-ai.run/v1/models",
+      "format": "openai"
+    }
+  }
+}

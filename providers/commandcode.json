@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "commandcode",
+  "name": "Command Code",
+  "description": "Multi-provider coding model API gateway from Command Code.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/commandcode/color.svg",
+    "light": "icons/commandcode/light.svg",
+    "dark": "icons/commandcode/dark.svg"
+  },
+  "links": {
+    "official": "https://commandcode.ai",
+    "console": "https://commandcode.ai/studio",
+    "docs": "https://commandcode.ai/docs",
+    "github": "https://github.com/CommandCodeAI",
+    "models": "https://commandcode.ai/models",
+    "pricing": "https://commandcode.ai/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.commandcode.ai/provider",
+    "openai_responses": "https://api.commandcode.ai/provider/v1",
+    "openai_chat_completions": "https://api.commandcode.ai/provider/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.commandcode.ai/provider/v1/models",
+      "format": "openai"
+    }
+  }
+}

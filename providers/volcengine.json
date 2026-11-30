@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "volcengine",
+  "name": "Volcengine Ark",
+  "description": "Official Ark foundation model platform from Volcengine.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/volcengine/color.svg",
+    "light": "icons/volcengine/light.svg",
+    "dark": "icons/volcengine/dark.svg"
+  },
+  "links": {
+    "official": "https://www.volcengine.com/product/ark",
+    "console": "https://console.volcengine.com/ark",
+    "docs": "https://www.volcengine.com/docs/82379",
+    "github": "https://github.com/volcengine",
+    "api_keys": "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey",
+    "pricing": "https://www.volcengine.com/pricing?product=ark"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://ark.cn-beijing.volces.com/api/compatible",
+    "openai_responses": "https://ark.cn-beijing.volces.com/api/v3",
+    "openai_chat_completions": "https://ark.cn-beijing.volces.com/api/v3",
+    "openai_embeddings": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ark.cn-beijing.volces.com/api/v3/models",
+      "format": "openai"
+    }
+  }
+}

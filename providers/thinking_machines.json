@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "thinking_machines",
+  "name": "Thinking Machines",
+  "description": "Tinker training and inference API from Thinking Machines Lab.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/thinking_machines/color.svg",
+    "light": "icons/thinking_machines/light.svg",
+    "dark": "icons/thinking_machines/dark.svg"
+  },
+  "links": {
+    "official": "https://thinkingmachines.ai/tinker/",
+    "console": "https://tinker-console.thinkingmachines.ai",
+    "docs": "https://tinker-docs.thinkingmachines.ai",
+    "api_reference": "https://tinker-docs.thinkingmachines.ai/inference/anthropic/",
+    "github": "https://github.com/thinking-machines-lab"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api",
+    "openai_chat_completions": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1/models",
+      "format": "openai"
+    }
+  }
+}

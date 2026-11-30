@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "databricks",
+  "name": "Databricks",
+  "description": "Managed foundation model serving and AI Gateway APIs on Databricks.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/databricks/color.svg",
+    "light": "icons/databricks/light.svg",
+    "dark": "icons/databricks/dark.svg"
+  },
+  "links": {
+    "official": "https://www.databricks.com/product/artificial-intelligence",
+    "docs": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/",
+    "api_reference": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/api-reference",
+    "github": "https://github.com/databricks",
+    "models": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
+    "pricing": "https://www.databricks.com/product/pricing/foundation-model-serving"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://{host}/serving-endpoints/anthropic",
+    "openai_responses": "https://{host}/serving-endpoints",
+    "openai_chat_completions": "https://{host}/serving-endpoints",
+    "openai_embeddings": "https://{host}/serving-endpoints"
+  },
+  "endpoint_variables": {
+    "host": {
+      "description": "Databricks workspace hostname without scheme.",
+      "example": "my-workspace.cloud.databricks.com"
+    }
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://{host}/serving-endpoints/models",
+      "format": "openai"
+    }
+  }
+}

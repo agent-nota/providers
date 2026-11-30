@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vercel_jev",
+  "name": "Vercel Jev",
+  "description": "TypeSafe Jev decision model API routed through Vercel AI Gateway.",
+  "type": "decision",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/vercel/color.svg",
+    "light": "icons/vercel/light.svg",
+    "dark": "icons/vercel/dark.svg"
+  },
+  "links": {
+    "official": "https://vercel.com/ai-gateway",
+    "console": "https://vercel.com/~/ai-gateway",
+    "docs": "https://vercel.com/docs/ai-gateway/modalities/decision",
+    "api_reference": "https://vercel.com/docs/ai-gateway/sdks-and-apis/typesafe",
+    "github": "https://github.com/vercel/ai",
+    "api_keys": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys",
+    "models": "https://vercel.com/ai-gateway/models?capabilities=decision",
+    "pricing": "https://vercel.com/docs/ai-gateway/pricing"
+  },
+  "endpoints": {
+    "system_one": "https://ai-gateway.vercel.sh/typesafe/v1"
+  }
+}

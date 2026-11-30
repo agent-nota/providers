@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nvidia",
+  "name": "NVIDIA NIM",
+  "description": "Hosted multi-model NIM inference API catalog from NVIDIA.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/nvidia/color.svg",
+    "light": "icons/nvidia/light.svg",
+    "dark": "icons/nvidia/dark.svg"
+  },
+  "links": {
+    "official": "https://build.nvidia.com",
+    "console": "https://build.nvidia.com",
+    "docs": "https://docs.api.nvidia.com/nim",
+    "api_reference": "https://docs.api.nvidia.com/nim/reference",
+    "github": "https://github.com/NVIDIA",
+    "api_keys": "https://build.nvidia.com/settings/api-keys",
+    "models": "https://build.nvidia.com/models"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://integrate.api.nvidia.com/v1",
+    "openai_embeddings": "https://integrate.api.nvidia.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://integrate.api.nvidia.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

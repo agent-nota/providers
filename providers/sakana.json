@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sakana",
+  "name": "Sakana AI",
+  "description": "Official Fugu and Namazu model API from Sakana AI.",
+  "type": "vendor",
+  "origin_country": "jp",
+  "icon": {
+    "color": "icons/sakana/color.svg",
+    "light": "icons/sakana/light.svg",
+    "dark": "icons/sakana/dark.svg"
+  },
+  "links": {
+    "official": "https://sakana.ai",
+    "console": "https://console.sakana.ai",
+    "github": "https://github.com/SakanaAI",
+    "api_keys": "https://console.sakana.ai/api-keys",
+    "models": "https://console.sakana.ai/models",
+    "pricing": "https://console.sakana.ai/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.sakana.ai",
+    "openai_responses": "https://api.sakana.ai/v1",
+    "openai_chat_completions": "https://api.sakana.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.sakana.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

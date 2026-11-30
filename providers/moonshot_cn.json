@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "moonshot_cn",
+  "name": "Kimi (CN)",
+  "description": "Official Kimi model API from Moonshot AI in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/moonshot/color.svg",
+    "light": "icons/moonshot/light.svg",
+    "dark": "icons/moonshot/dark.svg"
+  },
+  "links": {
+    "official": "https://www.moonshot.cn",
+    "console": "https://platform.moonshot.cn/console",
+    "docs": "https://platform.moonshot.cn/docs",
+    "api_reference": "https://platform.moonshot.cn/docs/api/chat",
+    "github": "https://github.com/MoonshotAI",
+    "api_keys": "https://platform.moonshot.cn/console/api-keys",
+    "pricing": "https://platform.moonshot.cn/docs/pricing/chat"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.moonshot.cn/anthropic",
+    "openai_responses": "https://api.moonshot.cn/v1",
+    "openai_chat_completions": "https://api.moonshot.cn/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.moonshot.cn/v1/models",
+      "format": "openai"
+    }
+  }
+}

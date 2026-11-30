@@ -1,0 +1,25 @@
+import en from '../locales/en.json';
+import zhCN from '../locales/zh-CN.json';
+import type { Language } from './preferences';
+
+// 受控领域标签按 Schema 的枚举分组；未知键由 domainLabel 原样展示，保证 Schema 扩展时界面不中断。
+export type DomainLabelNamespace = 'type' | 'protocol' | 'format' | 'link' | 'modelsEndpointType';
+
+// 英文文案是结构基准：新增语言缺键或值类型不符会在编译期报错。
+export type TranslationResource = typeof en;
+
+// 语言文案放在 src/locales 下随构建打包，保持同步初始化，避免首帧闪现翻译键。
+// 新增语言：添加与语言代码同名的 JSON 并补进 resources 与 SUPPORTED_LANGUAGES。
+// 协议与格式名属于技术专名，各语言保持同一英文写法，修改时需同步所有 locale。
+export const resources = {
+  en: { translation: en },
+  'zh-CN': { translation: zhCN },
+} satisfies Record<Language, { translation: TranslationResource }>;
+
+// 协议、格式、链接类别与列表类型标签供后续目录与详情视图消费；未知键原样展示，Schema 扩展时界面不中断。
+export function domainLabel(language: Language, namespace: DomainLabelNamespace, key: string): string {
+  const labels: Record<string, string> = resources[language].translation.domain[namespace];
+  // 标签表是普通对象，constructor、toString 等原型成员也会被索引到；只有字符串才是标签。
+  const label = labels[key];
+  return typeof label === 'string' ? label : key;
+}

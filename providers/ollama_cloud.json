@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ollama_cloud",
+  "name": "Ollama Cloud",
+  "description": "Hosted cloud model API from Ollama.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/ollama/color.svg",
+    "light": "icons/ollama/light.svg",
+    "dark": "icons/ollama/dark.svg"
+  },
+  "links": {
+    "official": "https://ollama.com",
+    "console": "https://ollama.com/settings",
+    "docs": "https://docs.ollama.com/cloud",
+    "github": "https://github.com/ollama/ollama",
+    "api_keys": "https://ollama.com/settings/keys",
+    "models": "https://ollama.com/search?c=cloud",
+    "pricing": "https://ollama.com/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://ollama.com",
+    "openai_responses": "https://ollama.com/v1",
+    "openai_chat_completions": "https://ollama.com/v1",
+    "system_one": "https://ollama.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ollama.com/api/tags",
+      "format": "ollama"
+    }
+  }
+}

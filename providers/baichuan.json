@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "baichuan",
+  "name": "Baichuan AI",
+  "description": "Official model API from Baichuan AI.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/baichuan/color.svg",
+    "light": "icons/baichuan/light.svg",
+    "dark": "icons/baichuan/dark.svg"
+  },
+  "links": {
+    "official": "https://www.baichuan-ai.com",
+    "console": "https://platform.baichuan-ai.com/console",
+    "docs": "https://platform.baichuan-ai.com/docs/api",
+    "github": "https://github.com/baichuan-inc",
+    "api_keys": "https://platform.baichuan-ai.com/console/apikey",
+    "pricing": "https://platform.baichuan-ai.com/price"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.baichuan-ai.com/v1",
+    "openai_embeddings": "https://api.baichuan-ai.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.baichuan-ai.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cloudflare_jev",
+  "name": "Cloudflare Jev",
+  "description": "TypeSafe Jev decision model hosted on Cloudflare Workers AI and AI Gateway.",
+  "type": "decision",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/cloudflare/color.svg",
+    "light": "icons/cloudflare/light.svg",
+    "dark": "icons/cloudflare/dark.svg"
+  },
+  "links": {
+    "official": "https://www.cloudflare.com/products/workers-ai/",
+    "console": "https://dash.cloudflare.com",
+    "docs": "https://developers.cloudflare.com/ai/models/typesafe/jev/",
+    "api_reference": "https://developers.cloudflare.com/ai-gateway/usage/rest-api/",
+    "github": "https://github.com/cloudflare",
+    "api_keys": "https://dash.cloudflare.com/profile/api-tokens",
+    "models": "https://developers.cloudflare.com/ai/models/",
+    "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  "endpoints": {
+    "system_one": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run"
+  },
+  "endpoint_variables": {
+    "account_id": {
+      "description": "Cloudflare account ID.",
+      "example": "0123456789abcdef0123456789abcdef"
+    }
+  }
+}

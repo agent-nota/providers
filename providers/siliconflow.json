@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "siliconflow",
+  "name": "SiliconFlow",
+  "description": "Multi-provider model inference and aggregation cloud from SiliconFlow.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/siliconflow/color.svg",
+    "light": "icons/siliconflow/light.svg",
+    "dark": "icons/siliconflow/dark.svg"
+  },
+  "links": {
+    "official": "https://www.siliconflow.cn",
+    "console": "https://cloud.siliconflow.cn",
+    "docs": "https://docs.siliconflow.cn",
+    "github": "https://github.com/siliconflow",
+    "api_keys": "https://cloud.siliconflow.cn/account/ak",
+    "models": "https://cloud.siliconflow.cn/models",
+    "pricing": "https://www.siliconflow.cn/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.siliconflow.cn",
+    "openai_chat_completions": "https://api.siliconflow.cn/v1",
+    "openai_embeddings": "https://api.siliconflow.cn/v1",
+    "cohere_rerank": "https://api.siliconflow.cn/v1",
+    "generative_media": "https://api.siliconflow.cn/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.siliconflow.cn/v1/models",
+      "format": "openai"
+    },
+    "embedding": {
+      "url": "https://api.siliconflow.cn/v1/models?sub_type=embedding",
+      "format": "openai"
+    },
+    "image": {
+      "url": "https://api.siliconflow.cn/v1/models?type=image",
+      "format": "openai"
+    },
+    "reranker": {
+      "url": "https://api.siliconflow.cn/v1/models?sub_type=reranker",
+      "format": "openai"
+    }
+  }
+}

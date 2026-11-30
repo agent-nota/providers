@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "fish_audio",
+  "name": "Fish Audio",
+  "description": "Multilingual neural text-to-speech and voice cloning API from Fish Audio.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/fish_audio/color.svg",
+    "light": "icons/fish_audio/light.svg",
+    "dark": "icons/fish_audio/dark.svg"
+  },
+  "links": {
+    "official": "https://fish.audio",
+    "console": "https://fish.audio/app/developers/billing/",
+    "docs": "https://docs.fish.audio",
+    "api_reference": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech",
+    "github": "https://github.com/fishaudio",
+    "api_keys": "https://fish.audio/app/api-keys/",
+    "pricing": "https://fish.audio/plan/"
+  },
+  "endpoints": {
+    "generative_media": "https://api.fish.audio/v1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "aimlapi",
+  "name": "AI/ML API",
+  "description": "OpenAI-compatible API aggregating multiple model providers.",
+  "type": "relay",
+  "icon": {
+    "color": "icons/aimlapi/color.svg",
+    "light": "icons/aimlapi/light.svg",
+    "dark": "icons/aimlapi/dark.svg"
+  },
+  "links": {
+    "official": "https://aimlapi.com",
+    "console": "https://aimlapi.com/app",
+    "docs": "https://docs.aimlapi.com",
+    "api_reference": "https://docs.aimlapi.com/api-references/service-endpoints",
+    "github": "https://github.com/aimlapi",
+    "api_keys": "https://aimlapi.com/app/keys",
+    "billing": "https://aimlapi.com/app/billing",
+    "models": "https://aimlapi.com/models"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.aimlapi.com/v1",
+    "openai_embeddings": "https://api.aimlapi.com/v1"
+  }
+}

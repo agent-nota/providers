@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "xai",
+  "name": "xAI",
+  "description": "Official Grok model API from xAI.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/xai/color.svg",
+    "light": "icons/xai/light.svg",
+    "dark": "icons/xai/dark.svg"
+  },
+  "links": {
+    "official": "https://x.ai",
+    "console": "https://console.x.ai",
+    "docs": "https://docs.x.ai",
+    "api_reference": "https://docs.x.ai/api",
+    "github": "https://github.com/xai-org",
+    "models": "https://docs.x.ai/docs/models",
+    "pricing": "https://docs.x.ai/developers/pricing"
+  },
+  "endpoints": {
+    "openai_responses": "https://api.x.ai/v1",
+    "openai_chat_completions": "https://api.x.ai/v1",
+    "openai_embeddings": "https://api.x.ai/v1",
+    "generative_media": "https://api.x.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.x.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sambanova",
+  "name": "SambaNova",
+  "description": "High-speed RDU-powered inference API from SambaNova.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/sambanova/color.svg",
+    "light": "icons/sambanova/light.svg",
+    "dark": "icons/sambanova/dark.svg"
+  },
+  "links": {
+    "official": "https://sambanova.ai",
+    "console": "https://cloud.sambanova.ai",
+    "docs": "https://docs.sambanova.ai",
+    "api_reference": "https://docs.sambanova.ai/docs/en/api-reference",
+    "github": "https://github.com/sambanova",
+    "api_keys": "https://cloud.sambanova.ai/apis",
+    "models": "https://docs.sambanova.ai/docs/en/models/sambacloud-models",
+    "pricing": "https://cloud.sambanova.ai/plans/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.sambanova.ai",
+    "openai_responses": "https://api.sambanova.ai/v1",
+    "openai_chat_completions": "https://api.sambanova.ai/v1",
+    "openai_embeddings": "https://api.sambanova.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.sambanova.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

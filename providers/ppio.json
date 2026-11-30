@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ppio",
+  "name": "PPIO",
+  "description": "Multi-provider AI model inference and aggregation cloud from PPIO.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/ppio/color.svg",
+    "light": "icons/ppio/light.svg",
+    "dark": "icons/ppio/dark.svg"
+  },
+  "links": {
+    "official": "https://ppio.com",
+    "console": "https://ppio.com/settings/key-management",
+    "docs": "https://ppio.com/docs",
+    "github": "https://github.com/PPIO",
+    "api_keys": "https://ppio.com/settings/key-management",
+    "models": "https://ppio.com/model-market",
+    "pricing": "https://ppio.com/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.ppio.com/anthropic",
+    "openai_responses": "https://api.ppio.com/openai/v1",
+    "openai_chat_completions": "https://api.ppio.com/openai/v1",
+    "openai_embeddings": "https://api.ppio.com/openai/v1",
+    "cohere_rerank": "https://api.ppio.com/openai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.ppio.com/openai/v1/models",
+      "format": "openai"
+    }
+  }
+}

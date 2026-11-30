@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "decisionmodels",
+  "name": "Decision Models",
+  "description": "Hosted open-weight typed decision models via the System One protocol.",
+  "type": "decision",
+  "origin_country": "de",
+  "icon": {
+    "color": "icons/decisionmodels/color.svg",
+    "light": "icons/decisionmodels/light.svg",
+    "dark": "icons/decisionmodels/dark.svg"
+  },
+  "links": {
+    "official": "https://decisionmodels.io",
+    "console": "https://decisionmodels.io/dashboard",
+    "docs": "https://decisionmodels.io/docs",
+    "api_reference": "https://api.decisionmodels.io/openapi.json",
+    "models": "https://decisionmodels.io/models",
+    "pricing": "https://decisionmodels.io/pricing"
+  },
+  "endpoints": {
+    "system_one": "https://api.decisionmodels.io/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.decisionmodels.io/v1/models",
+      "format": "openai"
+    }
+  }
+}

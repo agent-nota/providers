@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sensenova_global",
+  "name": "SenseNova (Global)",
+  "description": "International SenseNova model API platform from SenseTime.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/sensenova/color.svg",
+    "light": "icons/sensenova/light.svg",
+    "dark": "icons/sensenova/dark.svg"
+  },
+  "links": {
+    "official": "https://platform.sensenova.ai",
+    "console": "https://platform.sensenova.ai/console",
+    "docs": "https://platform.sensenova.ai/docs"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://token.sensenova.ai",
+    "openai_responses": "https://token.sensenova.ai/v1",
+    "openai_chat_completions": "https://token.sensenova.ai/v1",
+    "generative_media": "https://token.sensenova.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://token.sensenova.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

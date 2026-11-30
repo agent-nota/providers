@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "lanyun",
+  "name": "Lanyun MaaS",
+  "description": "Multi-provider Model-as-a-Service gateway from Lanyun.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/lanyun/color.svg",
+    "light": "icons/lanyun/light.svg",
+    "dark": "icons/lanyun/dark.svg"
+  },
+  "links": {
+    "official": "https://maas.lanyun.net",
+    "console": "https://console.lanyun.net",
+    "docs": "https://maas.lanyun.net/docs"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://maas-api.lanyun.net/anthropic",
+    "openai_responses": "https://maas-api.lanyun.net/v1",
+    "openai_chat_completions": "https://maas-api.lanyun.net/v1",
+    "openai_embeddings": "https://maas-api.lanyun.net/v1",
+    "cohere_rerank": "https://maas-api.lanyun.net/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://maas-api.lanyun.net/v1/models",
+      "format": "openai"
+    }
+  }
+}

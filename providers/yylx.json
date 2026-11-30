@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "yylx",
+  "name": "YYLX",
+  "description": "Multi-provider AI model relay gateway.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/yylx/color.svg",
+    "light": "icons/yylx/light.svg",
+    "dark": "icons/yylx/dark.svg"
+  },
+  "links": {
+    "official": "https://yylx.io",
+    "console": "https://app.yylx.io",
+    "docs": "https://yylx.io/docs/",
+    "models": "https://app.yylx.io/model-plaza",
+    "pricing": "https://app.yylx.io/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://app.yylx.io",
+    "openai_responses": "https://app.yylx.io/v1",
+    "openai_chat_completions": "https://app.yylx.io/v1",
+    "google_generate_content": "https://app.yylx.io/v1beta"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://app.yylx.io/v1/models",
+      "format": "openai"
+    }
+  }
+}

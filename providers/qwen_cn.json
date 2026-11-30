@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "qwen_cn",
+  "name": "Qwen DashScope (CN)",
+  "description": "Alibaba Cloud Model Studio (DashScope) API for Qwen models in China.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/qwen/color.svg",
+    "light": "icons/qwen/light.svg",
+    "dark": "icons/qwen/dark.svg"
+  },
+  "links": {
+    "official": "https://bailian.console.aliyun.com",
+    "console": "https://bailian.console.aliyun.com",
+    "docs": "https://help.aliyun.com/zh/model-studio",
+    "api_reference": "https://help.aliyun.com/zh/model-studio/developer-reference",
+    "github": "https://github.com/QwenLM",
+    "api_keys": "https://bailian.console.aliyun.com/?tab=model#/api-key",
+    "models": "https://help.aliyun.com/zh/model-studio/models",
+    "pricing": "https://help.aliyun.com/zh/model-studio/model-pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://dashscope.aliyuncs.com/apps/anthropic",
+    "openai_responses": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "openai_chat_completions": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "openai_embeddings": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nous",
+  "name": "Nous Research",
+  "description": "Official inference API from Nous Research.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/nous/color.svg",
+    "light": "icons/nous/light.svg",
+    "dark": "icons/nous/dark.svg"
+  },
+  "links": {
+    "official": "https://nousresearch.com",
+    "console": "https://portal.nousresearch.com",
+    "docs": "https://portal.nousresearch.com/api-docs",
+    "github": "https://github.com/NousResearch",
+    "api_keys": "https://portal.nousresearch.com/api-keys"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://inference-api.nousresearch.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://inference-api.nousresearch.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

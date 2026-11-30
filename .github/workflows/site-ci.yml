@@ -1,0 +1,74 @@
+name: Site CI
+
+on:
+  push:
+    paths:
+      - '.github/workflows/site-ci.yml'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'providers/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'site/**'
+  pull_request:
+    paths:
+      - '.github/workflows/site-ci.yml'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'providers/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'site/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: mise.toml
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint site
+        run: pnpm --filter @agent-nota/providers-site run lint
+
+      - name: Check site formatting
+        run: pnpm --filter @agent-nota/providers-site run format:check
+
+      - name: Typecheck site
+        run: pnpm --filter @agent-nota/providers-site run typecheck
+
+      - name: Run site tests
+        run: pnpm --filter @agent-nota/providers-site run test
+
+      - name: Build site
+        run: pnpm --filter @agent-nota/providers-site run build

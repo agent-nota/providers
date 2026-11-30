@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "bailing",
+  "name": "Bailing",
+  "description": "Official Bailing model API platform from Ant Group (InclusionAI).",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/bailing/color.svg",
+    "light": "icons/bailing/light.svg",
+    "dark": "icons/bailing/dark.svg"
+  },
+  "links": {
+    "official": "https://developer.ant-ling.com",
+    "docs": "https://developer.ant-ling.com/zh-CN/docs",
+    "github": "https://github.com/inclusionAI",
+    "pricing": "https://developer.ant-ling.com/zh-CN/docs/models/price/"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.ant-ling.com/anthropic",
+    "openai_chat_completions": "https://api.ant-ling.com/v1",
+    "generative_media": "https://api.ant-ling.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.ant-ling.com/v1/models",
+      "format": "openai"
+    }
+  }
+}

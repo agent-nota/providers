@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "description": "Official speech synthesis and speech-to-text API from ElevenLabs.",
+  "type": "vendor",
+  "origin_country": "gb",
+  "icon": {
+    "color": "icons/elevenlabs/color.svg",
+    "light": "icons/elevenlabs/light.svg",
+    "dark": "icons/elevenlabs/dark.svg"
+  },
+  "links": {
+    "official": "https://elevenlabs.io",
+    "console": "https://elevenlabs.io/app",
+    "docs": "https://elevenlabs.io/docs",
+    "api_reference": "https://elevenlabs.io/docs/api-reference/introduction",
+    "github": "https://github.com/elevenlabs",
+    "api_keys": "https://elevenlabs.io/app/developers/api-keys",
+    "models": "https://elevenlabs.io/docs/overview/models",
+    "pricing": "https://elevenlabs.io/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.elevenlabs.io/v1"
+  }
+}

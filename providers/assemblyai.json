@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "assemblyai",
+  "name": "AssemblyAI",
+  "description": "Speech-to-text transcription and audio intelligence API from AssemblyAI.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/assemblyai/color.svg",
+    "light": "icons/assemblyai/light.svg",
+    "dark": "icons/assemblyai/dark.svg"
+  },
+  "links": {
+    "official": "https://www.assemblyai.com",
+    "console": "https://www.assemblyai.com/dashboard",
+    "docs": "https://www.assemblyai.com/docs",
+    "github": "https://github.com/AssemblyAI",
+    "pricing": "https://www.assemblyai.com/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.assemblyai.com/v2"
+  }
+}

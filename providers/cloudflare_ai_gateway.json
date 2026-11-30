@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cloudflare_ai_gateway",
+  "name": "Cloudflare AI Gateway",
+  "description": "Gateway for routing requests across multiple model providers.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/cloudflare/color.svg",
+    "light": "icons/cloudflare/light.svg",
+    "dark": "icons/cloudflare/dark.svg"
+  },
+  "links": {
+    "official": "https://www.cloudflare.com/products/ai-gateway/",
+    "console": "https://dash.cloudflare.com",
+    "docs": "https://developers.cloudflare.com/ai-gateway/",
+    "api_reference": "https://developers.cloudflare.com/ai-gateway/usage/chat-completion/",
+    "github": "https://github.com/cloudflare",
+    "api_keys": "https://dash.cloudflare.com/profile/api-tokens",
+    "pricing": "https://developers.cloudflare.com/ai-gateway/pricing/"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai",
+    "openai_responses": "https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai",
+    "anthropic_messages": "https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/anthropic"
+  },
+  "endpoint_variables": {
+    "account_id": {
+      "description": "Cloudflare account ID.",
+      "example": "0123456789abcdef0123456789abcdef"
+    },
+    "gateway_id": {
+      "description": "Cloudflare AI Gateway ID.",
+      "example": "my-gateway"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ollama",
+  "name": "Ollama",
+  "description": "Local model runtime with OpenAI- and Anthropic-compatible APIs.",
+  "type": "local",
+  "icon": {
+    "color": "icons/ollama/color.svg",
+    "light": "icons/ollama/light.svg",
+    "dark": "icons/ollama/dark.svg"
+  },
+  "links": {
+    "official": "https://ollama.com",
+    "docs": "https://docs.ollama.com",
+    "api_reference": "https://docs.ollama.com/api",
+    "github": "https://github.com/ollama/ollama",
+    "models": "https://ollama.com/library"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:11434",
+    "openai_responses": "http://localhost:11434/v1",
+    "openai_chat_completions": "http://localhost:11434/v1",
+    "openai_embeddings": "http://localhost:11434/v1",
+    "system_one": "http://localhost:11434/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:11434/api/tags",
+      "format": "ollama"
+    }
+  }
+}

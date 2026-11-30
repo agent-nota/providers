@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "requesty",
+  "name": "Requesty",
+  "description": "LLM router with a single OpenAI-compatible endpoint.",
+  "type": "relay",
+  "origin_country": "gb",
+  "icon": {
+    "color": "icons/requesty/color.svg",
+    "light": "icons/requesty/light.svg",
+    "dark": "icons/requesty/dark.svg"
+  },
+  "links": {
+    "official": "https://requesty.ai",
+    "console": "https://app.requesty.ai",
+    "docs": "https://docs.requesty.ai",
+    "api_reference": "https://docs.requesty.ai/api-reference",
+    "github": "https://github.com/requestyAI",
+    "api_keys": "https://app.requesty.ai/api-keys",
+    "models": "https://app.requesty.ai/model-list",
+    "pricing": "https://requesty.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://router.requesty.ai/v1",
+    "openai_embeddings": "https://router.requesty.ai/v1",
+    "anthropic_messages": "https://router.requesty.ai/anthropic"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://router.requesty.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

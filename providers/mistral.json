@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "mistral",
+  "name": "Mistral AI",
+  "description": "Official model API from Mistral AI.",
+  "type": "vendor",
+  "origin_country": "fr",
+  "icon": {
+    "color": "icons/mistral/color.svg",
+    "light": "icons/mistral/light.svg",
+    "dark": "icons/mistral/dark.svg"
+  },
+  "links": {
+    "official": "https://mistral.ai",
+    "console": "https://console.mistral.ai",
+    "docs": "https://docs.mistral.ai",
+    "api_reference": "https://docs.mistral.ai/api",
+    "github": "https://github.com/mistralai",
+    "api_keys": "https://console.mistral.ai/api-keys",
+    "models": "https://docs.mistral.ai/getting-started/models",
+    "pricing": "https://mistral.ai/pricing"
+  },
+  "endpoints": {
+    "openai_responses": "https://api.mistral.ai/v1",
+    "openai_chat_completions": "https://api.mistral.ai/v1",
+    "openai_embeddings": "https://api.mistral.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.mistral.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

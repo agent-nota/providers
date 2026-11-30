@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "pipellm",
+  "name": "PipeLLM",
+  "description": "Multi-provider AI model relay and protocol router from PipeLLM.",
+  "type": "relay",
+  "icon": {
+    "color": "icons/pipellm/color.svg",
+    "light": "icons/pipellm/light.svg",
+    "dark": "icons/pipellm/dark.svg"
+  },
+  "links": {
+    "official": "https://www.pipellm.ai",
+    "console": "https://console.pipellm.ai",
+    "docs": "https://docs.pipellm.ai",
+    "api_reference": "https://docs.pipellm.ai/api-reference/introduction",
+    "models": "https://www.pipellm.ai/models",
+    "pricing": "https://www.pipellm.ai/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.pipellm.ai",
+    "openai_responses": "https://api.pipellm.ai/v1",
+    "openai_chat_completions": "https://api.pipellm.ai/v1",
+    "google_generate_content": "https://api.pipellm.ai/v1beta",
+    "system_one": "https://api.pipellm.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.pipellm.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

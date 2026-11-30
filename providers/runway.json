@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "runway",
+  "name": "Runway",
+  "description": "Official video and visual generation API from Runway.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/runway/color.svg",
+    "light": "icons/runway/light.svg",
+    "dark": "icons/runway/dark.svg"
+  },
+  "links": {
+    "official": "https://runway.com",
+    "console": "https://dev.runwayml.com",
+    "docs": "https://docs.dev.runwayml.com",
+    "api_reference": "https://docs.dev.runwayml.com/api/",
+    "github": "https://github.com/runwayml",
+    "pricing": "https://docs.dev.runwayml.com/guides/pricing/"
+  },
+  "endpoints": {
+    "generative_media": "https://api.dev.runwayml.com/v1"
+  }
+}

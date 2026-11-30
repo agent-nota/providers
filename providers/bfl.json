@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "bfl",
+  "name": "Black Forest Labs",
+  "description": "Official FLUX image and video generation API from Black Forest Labs.",
+  "type": "vendor",
+  "origin_country": "de",
+  "icon": {
+    "color": "icons/bfl/color.svg",
+    "light": "icons/bfl/light.svg",
+    "dark": "icons/bfl/dark.svg"
+  },
+  "links": {
+    "official": "https://bfl.ai",
+    "console": "https://dashboard.bfl.ai",
+    "docs": "https://docs.bfl.ai",
+    "github": "https://github.com/black-forest-labs",
+    "pricing": "https://bfl.ai/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://api.bfl.ai/v1"
+  }
+}

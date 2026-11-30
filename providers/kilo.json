@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "kilo",
+  "name": "Kilo AI Gateway",
+  "description": "Unified multi-provider AI model gateway from Kilo.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/kilo/color.svg",
+    "light": "icons/kilo/light.svg",
+    "dark": "icons/kilo/dark.svg"
+  },
+  "links": {
+    "official": "https://kilo.ai",
+    "console": "https://app.kilo.ai",
+    "docs": "https://kilo.ai/docs/gateway",
+    "api_reference": "https://kilo.ai/docs/gateway/api-reference",
+    "github": "https://github.com/Kilo-Org/kilocode",
+    "models": "https://kilo.ai/docs/gateway/models-and-providers",
+    "pricing": "https://kilo.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://ai-gateway.kilo.ai/api/v1",
+    "system_one": "https://ai-gateway.kilo.ai/api/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ai-gateway.kilo.ai/api/v1/models",
+      "format": "openai"
+    }
+  }
+}

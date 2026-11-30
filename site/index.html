@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon@3x.png" />
+    <meta name="description" content="Browse structured metadata for AI model service providers." />
+    <title>Agent Nota \ Providers</title>
+    <script>
+      // 在首帧渲染前应用持久化主题，避免深色模式下的白色闪烁。
+      // 存储键与取值必须与 src/lib/preferences.ts 保持一致。
+      (() => {
+        try {
+          const setting = localStorage.getItem('agent-nota-providers:theme') ?? 'system';
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = setting === 'dark' || (setting !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          const language = (localStorage.getItem('agent-nota-providers:language') ?? '').trim().toLowerCase();
+          if (language === 'zh-cn') {
+            document.documentElement.lang = 'zh-CN';
+          } else if (language === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch {
+          // 存储不可用时保持默认浅色；挂载后的偏好提供者会重新应用。
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

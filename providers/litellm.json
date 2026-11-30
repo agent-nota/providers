@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "litellm",
+  "name": "LiteLLM",
+  "description": "Self-hosted AI gateway translating OpenAI, Anthropic, and Google APIs across upstream providers.",
+  "type": "local",
+  "icon": {
+    "color": "icons/litellm/color.svg",
+    "light": "icons/litellm/light.svg",
+    "dark": "icons/litellm/dark.svg"
+  },
+  "links": {
+    "official": "https://www.litellm.ai",
+    "docs": "https://docs.litellm.ai",
+    "api_reference": "https://docs.litellm.ai/docs/proxy_server",
+    "github": "https://github.com/BerriAI/litellm",
+    "models": "https://models.litellm.ai"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:4000",
+    "openai_responses": "http://localhost:4000/v1",
+    "openai_chat_completions": "http://localhost:4000/v1",
+    "openai_embeddings": "http://localhost:4000/v1",
+    "google_generate_content": "http://localhost:4000/v1beta",
+    "google_interactions": "http://localhost:4000/v1beta",
+    "cohere_rerank": "http://localhost:4000/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:4000/v1/models",
+      "format": "openai"
+    }
+  }
+}

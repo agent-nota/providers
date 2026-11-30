@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "typesafe",
+  "name": "TypeSafe Jev",
+  "description": "Decision model service for routing and model selection.",
+  "type": "decision",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/typesafe/color.svg",
+    "light": "icons/typesafe/light.svg",
+    "dark": "icons/typesafe/dark.svg"
+  },
+  "links": {
+    "official": "https://typesafe.ai",
+    "console": "https://console.typesafe.ai",
+    "docs": "https://docs.typesafe.ai",
+    "api_reference": "https://docs.typesafe.ai/api/system-one",
+    "api_keys": "https://console.typesafe.ai/keys",
+    "models": "https://docs.typesafe.ai/models"
+  },
+  "endpoints": {
+    "system_one": "https://api.typesafe.ai/v1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "bailian_decision",
+  "name": "Alibaba Cloud Bailian Decision",
+  "description": "Alibaba Cloud Model Studio (Bailian) structured decision model service via the System One protocol.",
+  "type": "decision",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/qwen/color.svg",
+    "light": "icons/qwen/light.svg",
+    "dark": "icons/qwen/dark.svg"
+  },
+  "links": {
+    "official": "https://bailian.console.aliyun.com",
+    "console": "https://bailian.console.aliyun.com",
+    "docs": "https://help.aliyun.com/zh/model-studio/getting-started/decision-model",
+    "api_reference": "https://help.aliyun.com/zh/model-studio/developer-reference/decision-model-api",
+    "github": "https://github.com/dashscope",
+    "api_keys": "https://bailian.console.aliyun.com/?tab=model#/api-key",
+    "models": "https://help.aliyun.com/zh/model-studio/models",
+    "pricing": "https://help.aliyun.com/zh/model-studio/model-pricing"
+  },
+  "endpoints": {
+    "system_one": "https://{workspace_id}.{region}.maas.aliyuncs.com/compatible-mode/v1"
+  },
+  "endpoint_variables": {
+    "workspace_id": {
+      "description": "Alibaba Cloud Model Studio workspace ID.",
+      "example": "ws-example"
+    },
+    "region": {
+      "description": "Alibaba Cloud Model Studio region identifier (for example cn-beijing or ap-southeast-1).",
+      "example": "cn-beijing"
+    }
+  }
+}

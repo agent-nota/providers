@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "fireworks",
+  "name": "Fireworks AI",
+  "description": "High-speed multi-model inference cloud from Fireworks AI.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/fireworks/color.svg",
+    "light": "icons/fireworks/light.svg",
+    "dark": "icons/fireworks/dark.svg"
+  },
+  "links": {
+    "official": "https://fireworks.ai",
+    "console": "https://app.fireworks.ai",
+    "docs": "https://docs.fireworks.ai",
+    "api_reference": "https://docs.fireworks.ai/api-reference/introduction",
+    "github": "https://github.com/fw-ai",
+    "api_keys": "https://app.fireworks.ai/settings/users/api-keys",
+    "models": "https://fireworks.ai/models",
+    "pricing": "https://fireworks.ai/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.fireworks.ai/inference",
+    "openai_responses": "https://api.fireworks.ai/inference/v1",
+    "openai_chat_completions": "https://api.fireworks.ai/inference/v1",
+    "openai_embeddings": "https://api.fireworks.ai/inference/v1",
+    "generative_media": "https://audio-prod.us-virginia-1.direct.fireworks.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.fireworks.ai/inference/v1/models",
+      "format": "openai"
+    }
+  }
+}

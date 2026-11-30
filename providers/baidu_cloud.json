@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "baidu_cloud",
+  "name": "Baidu Cloud Qianfan",
+  "description": "Official Qianfan foundation model platform on Baidu AI Cloud.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/baidu_cloud/color.svg",
+    "light": "icons/baidu_cloud/light.svg",
+    "dark": "icons/baidu_cloud/dark.svg"
+  },
+  "links": {
+    "official": "https://cloud.baidu.com/product/wenxinworkshop",
+    "console": "https://console.bce.baidu.com/qianfan",
+    "docs": "https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html",
+    "github": "https://github.com/baidubce/bce-qianfan-sdk",
+    "api_keys": "https://console.bce.baidu.com/iam/#/iam/apikey/list",
+    "pricing": "https://cloud.baidu.com/product-price/qianfan.html"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://qianfan.baidubce.com/anthropic",
+    "openai_responses": "https://qianfan.baidubce.com/v2",
+    "openai_chat_completions": "https://qianfan.baidubce.com/v2",
+    "openai_embeddings": "https://qianfan.baidubce.com/v2"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://qianfan.baidubce.com/v2/models",
+      "format": "openai"
+    }
+  }
+}

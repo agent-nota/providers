@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cherryin",
+  "name": "CherryIN",
+  "description": "Unified multi-provider AI model relay gateway.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/cherryin/color.svg",
+    "light": "icons/cherryin/light.svg",
+    "dark": "icons/cherryin/dark.svg"
+  },
+  "links": {
+    "official": "https://open.cherryin.ai",
+    "console": "https://open.cherryin.ai/console",
+    "docs": "https://docs.cherryin.ai",
+    "api_keys": "https://open.cherryin.ai/console/token",
+    "models": "https://open.cherryin.ai/pricing",
+    "pricing": "https://open.cherryin.ai/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://open.cherryin.ai",
+    "openai_responses": "https://open.cherryin.ai/v1",
+    "openai_chat_completions": "https://open.cherryin.ai/v1",
+    "openai_embeddings": "https://open.cherryin.ai/v1",
+    "google_generate_content": "https://open.cherryin.ai/v1beta",
+    "cohere_rerank": "https://open.cherryin.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://open.cherryin.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "dmxapi",
+  "name": "DMXAPI",
+  "description": "Multi-provider AI model aggregation and API relay platform.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/dmxapi/color.svg",
+    "light": "icons/dmxapi/light.svg",
+    "dark": "icons/dmxapi/dark.svg"
+  },
+  "links": {
+    "official": "https://www.dmxapi.cn",
+    "console": "https://www.dmxapi.cn/console",
+    "docs": "https://doc.dmxapi.cn",
+    "api_keys": "https://www.dmxapi.cn/token",
+    "pricing": "https://www.dmxapi.cn/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://www.dmxapi.cn",
+    "openai_responses": "https://www.dmxapi.cn/v1",
+    "openai_chat_completions": "https://www.dmxapi.cn/v1",
+    "openai_embeddings": "https://www.dmxapi.cn/v1",
+    "google_generate_content": "https://www.dmxapi.cn/v1beta",
+    "cohere_rerank": "https://www.dmxapi.cn/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://www.dmxapi.cn/v1/models",
+      "format": "openai"
+    }
+  }
+}

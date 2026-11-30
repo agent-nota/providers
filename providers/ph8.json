@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ph8",
+  "name": "PH8",
+  "description": "Multi-provider AI model aggregation and open API platform.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/ph8/color.svg",
+    "light": "icons/ph8/light.svg",
+    "dark": "icons/ph8/dark.svg"
+  },
+  "links": {
+    "official": "https://ph8.co",
+    "console": "https://ph8.co",
+    "docs": "https://ph8.co/docs",
+    "api_keys": "https://ph8.co/api-keys",
+    "pricing": "https://ph8.co/price"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://ph8.co",
+    "openai_chat_completions": "https://ph8.co/openai/v1",
+    "openai_embeddings": "https://ph8.co/openai/v1",
+    "cohere_rerank": "https://ph8.co/openai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ph8.co/openai/v1/models",
+      "format": "openai"
+    }
+  }
+}

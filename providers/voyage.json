@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "voyage",
+  "name": "Voyage AI",
+  "description": "Official embedding and reranker API from Voyage AI.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/voyage/color.svg",
+    "light": "icons/voyage/light.svg",
+    "dark": "icons/voyage/dark.svg"
+  },
+  "links": {
+    "official": "https://www.voyageai.com",
+    "console": "https://dash.voyageai.com",
+    "docs": "https://docs.voyageai.com",
+    "api_reference": "https://docs.voyageai.com/reference",
+    "github": "https://github.com/voyage-ai",
+    "api_keys": "https://dash.voyageai.com/api-keys",
+    "models": "https://docs.voyageai.com/docs/embeddings",
+    "pricing": "https://docs.voyageai.com/docs/pricing"
+  },
+  "endpoints": {
+    "openai_embeddings": "https://api.voyageai.com/v1",
+    "voyage_rerank": "https://api.voyageai.com/v1"
+  }
+}

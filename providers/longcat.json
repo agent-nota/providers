@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "longcat",
+  "name": "LongCat",
+  "description": "Official LongCat model API from Meituan.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/longcat/color.svg",
+    "light": "icons/longcat/light.svg",
+    "dark": "icons/longcat/dark.svg"
+  },
+  "links": {
+    "official": "https://longcat.chat",
+    "console": "https://longcat.chat/platform",
+    "docs": "https://longcat.chat/platform/docs",
+    "github": "https://github.com/meituan-longcat",
+    "api_keys": "https://longcat.chat/platform/api_keys"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.longcat.chat/anthropic",
+    "openai_responses": "https://api.longcat.chat/openai/v1",
+    "openai_chat_completions": "https://api.longcat.chat/openai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.longcat.chat/openai/v1/models",
+      "format": "openai"
+    }
+  }
+}

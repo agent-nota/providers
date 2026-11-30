@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "cloudflare_workers_ai",
+  "name": "Cloudflare Workers AI",
+  "description": "Serverless model inference on Cloudflare Workers AI.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/cloudflare/color.svg",
+    "light": "icons/cloudflare/light.svg",
+    "dark": "icons/cloudflare/dark.svg"
+  },
+  "links": {
+    "official": "https://www.cloudflare.com/products/workers-ai/",
+    "console": "https://dash.cloudflare.com",
+    "docs": "https://developers.cloudflare.com/workers-ai/",
+    "api_reference": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/",
+    "github": "https://github.com/cloudflare",
+    "api_keys": "https://dash.cloudflare.com/profile/api-tokens",
+    "models": "https://developers.cloudflare.com/workers-ai/models/",
+    "pricing": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+    "openai_responses": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+    "openai_embeddings": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+  },
+  "endpoint_variables": {
+    "account_id": {
+      "description": "Cloudflare account ID.",
+      "example": "0123456789abcdef0123456789abcdef"
+    }
+  }
+}

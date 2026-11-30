@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "qwen_global",
+  "name": "Qwen DashScope (Global)",
+  "description": "Alibaba Cloud Model Studio (DashScope) international API for Qwen models.",
+  "type": "vendor",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/qwen/color.svg",
+    "light": "icons/qwen/light.svg",
+    "dark": "icons/qwen/dark.svg"
+  },
+  "links": {
+    "official": "https://www.alibabacloud.com/product/modelstudio",
+    "console": "https://modelstudio.console.alibabacloud.com",
+    "docs": "https://www.alibabacloud.com/help/en/model-studio",
+    "api_reference": "https://www.alibabacloud.com/help/en/model-studio/developer-reference",
+    "github": "https://github.com/QwenLM",
+    "api_keys": "https://modelstudio.console.alibabacloud.com/?tab=model#/api-key",
+    "models": "https://www.alibabacloud.com/help/en/model-studio/models",
+    "pricing": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://dashscope-intl.aliyuncs.com/apps/anthropic",
+    "openai_responses": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "openai_chat_completions": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "openai_embeddings": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models",
+      "format": "openai"
+    }
+  }
+}

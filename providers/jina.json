@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "jina",
+  "name": "Jina AI",
+  "description": "Official embeddings, reranker, and DeepSearch API from Jina AI.",
+  "type": "vendor",
+  "origin_country": "de",
+  "icon": {
+    "color": "icons/jina/color.svg",
+    "light": "icons/jina/light.svg",
+    "dark": "icons/jina/dark.svg"
+  },
+  "links": {
+    "official": "https://jina.ai",
+    "docs": "https://docs.jina.ai",
+    "github": "https://github.com/jina-ai",
+    "api_keys": "https://jina.ai/api-dashboard/key-manager",
+    "pricing": "https://jina.ai/pricing"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://deepsearch.jina.ai/v1",
+    "openai_embeddings": "https://api.jina.ai/v1",
+    "cohere_rerank": "https://api.jina.ai/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.jina.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "perplexity",
+  "name": "Perplexity",
+  "description": "Search-grounded model API from Perplexity.",
+  "type": "vendor",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/perplexity/color.svg",
+    "light": "icons/perplexity/light.svg",
+    "dark": "icons/perplexity/dark.svg"
+  },
+  "links": {
+    "official": "https://www.perplexity.ai",
+    "console": "https://www.perplexity.ai/settings/api",
+    "docs": "https://docs.perplexity.ai",
+    "api_reference": "https://docs.perplexity.ai/api-reference",
+    "github": "https://github.com/perplexityai",
+    "api_keys": "https://www.perplexity.ai/settings/api",
+    "pricing": "https://docs.perplexity.ai/getting-started/pricing"
+  },
+  "endpoints": {
+    "openai_responses": "https://api.perplexity.ai/v1",
+    "openai_chat_completions": "https://api.perplexity.ai"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.perplexity.ai/v1/models",
+      "format": "openai"
+    }
+  }
+}

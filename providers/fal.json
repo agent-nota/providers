@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "fal",
+  "name": "fal",
+  "description": "Serverless generative media inference cloud for image, video, and audio models from fal.",
+  "type": "relay",
+  "origin_country": "us",
+  "icon": {
+    "color": "icons/fal/color.svg",
+    "light": "icons/fal/light.svg",
+    "dark": "icons/fal/dark.svg"
+  },
+  "links": {
+    "official": "https://fal.ai",
+    "console": "https://fal.ai/dashboard",
+    "docs": "https://fal.ai/docs/documentation",
+    "github": "https://github.com/fal-ai",
+    "api_keys": "https://fal.ai/dashboard/keys",
+    "models": "https://fal.ai/explore",
+    "pricing": "https://fal.ai/pricing"
+  },
+  "endpoints": {
+    "generative_media": "https://queue.fal.run"
+  }
+}

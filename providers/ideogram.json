@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "ideogram",
+  "name": "Ideogram",
+  "description": "Official image generation and editing API from Ideogram.",
+  "type": "vendor",
+  "origin_country": "ca",
+  "icon": {
+    "color": "icons/ideogram/color.svg",
+    "light": "icons/ideogram/light.svg",
+    "dark": "icons/ideogram/dark.svg"
+  },
+  "links": {
+    "official": "https://ideogram.ai",
+    "docs": "https://developer.ideogram.ai",
+    "api_reference": "https://developer.ideogram.ai/v1/api-reference/generate-images/generate-v3"
+  },
+  "endpoints": {
+    "generative_media": "https://api.ideogram.ai"
+  }
+}

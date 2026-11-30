@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "xirang",
+  "name": "China Telecom Xirang",
+  "description": "Multi-provider AI model inference and TokenHub platform from China Telecom.",
+  "type": "relay",
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/xirang/color.svg",
+    "light": "icons/xirang/light.svg",
+    "dark": "icons/xirang/dark.svg"
+  },
+  "links": {
+    "official": "https://ctxirang.ctyun.cn",
+    "console": "https://ctxirang.ctyun.cn/maas/home",
+    "docs": "https://www.ctyun.cn/document"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://ai.ctaigw.cn/v1",
+    "openai_embeddings": "https://ai.ctaigw.cn/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://ai.ctaigw.cn/v1/models",
+      "format": "openai"
+    }
+  }
+}

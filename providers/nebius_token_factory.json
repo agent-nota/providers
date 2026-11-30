@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "nebius_token_factory",
+  "name": "Nebius Token Factory",
+  "description": "OpenAI-compatible inference for open models on Nebius Token Factory.",
+  "type": "relay",
+  "origin_country": "nl",
+  "icon": {
+    "color": "icons/nebius/color.svg",
+    "light": "icons/nebius/light.svg",
+    "dark": "icons/nebius/dark.svg"
+  },
+  "links": {
+    "official": "https://nebius.com/token-factory",
+    "console": "https://tokenfactory.nebius.com",
+    "docs": "https://docs.tokenfactory.nebius.com",
+    "api_reference": "https://docs.tokenfactory.nebius.com/api-reference/introduction",
+    "github": "https://github.com/nebius",
+    "pricing": "https://nebius.com/token-factory/prices"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.tokenfactory.nebius.com/v1",
+    "openai_responses": "https://api.tokenfactory.nebius.com/v1",
+    "openai_embeddings": "https://api.tokenfactory.nebius.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.tokenfactory.nebius.com/v1/models",
+      "format": "openai"
+    }
+  }
+}
