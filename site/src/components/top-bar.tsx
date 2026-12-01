@@ -79,13 +79,9 @@ export function TopBar() {
               rel="noreferrer"
             >
               {/* 资源用 currentColor 填色，以 img 引用时固定为黑色，深色主题下需要反色。 */}
-              <img src={githubIcon} alt="" className="size-3.5 dark:invert" />
-              <span className="hidden sm:inline">{t('common.repository')}</span>
-              <ExternalLink className="hidden size-3.5 sm:block" aria-hidden="true" />
+              <img src={githubIcon} alt="" className="size-5 dark:invert" />
             </a>
           </div>
-
-          <span className="hidden h-5 w-px bg-neutral-200 sm:block dark:bg-neutral-800" aria-hidden="true" />
 
           <Select
             items={languageOptions}
