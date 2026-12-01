@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "oxlint --deny-warnings src scripts vite.config.ts vitest.config.ts",
-    "format:check": "oxfmt --check src scripts index.html vite.config.ts vitest.config.ts tsconfig.json package.json README.md"
+    "format:check": "oxfmt --check src scripts index.html vite.config.ts vitest.config.ts tsconfig.json package.json README.md components.json"
   },
   "dependencies": {
     "@agent-nota/providers": "workspace:*",
