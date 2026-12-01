@@ -97,9 +97,10 @@ The repository root also provides shortcut scripts: `pnpm run site:dev`, `pnpm r
 
 ### Site CI and release
 
-Site validation and release run in separate workflows, decoupled from the root package CI:
+Site validation and release run in separate workflows, decoupled from the root package CI. Each workflow only runs when its own inputs change:
 
-- [site-ci.yml](.github/workflows/site-ci.yml): runs site lint, format check, type check, Vitest unit tests, and the production build on pushes and pull requests that touch `site/` or inputs that affect the site build (`providers/`, `icons/`, `schema/`, build scripts, the dependency lockfile, and workspace and toolchain config).
+- [ci.yml](.github/workflows/ci.yml): runs root package lint, repository-wide format check, type check, data checks, tests, and build. It only runs on pushes and pull requests that touch root package inputs and configs (`providers/`, `deprecated/`, `icons/`, `schema/`, `scripts/`, `tests/`, root manifests, lockfile, workspace and toolchain config, `.changeset/`, and workflow files). Pure site or documentation changes don't trigger it; run `pnpm run format:check` locally before changing docs.
+- [site-ci.yml](.github/workflows/site-ci.yml): runs site lint, format check, type check, Vitest unit tests, and the production build on pushes and pull requests that touch `site/` or inputs that affect the site build (`providers/`, `icons/`, `schema/`, build scripts, the dependency lockfile, and workspace and toolchain config). Pushes to `changeset-release/main` are covered by the release pull request event instead, so the same commit isn't validated twice; pushes of `@agent-nota/providers@*` tags only trigger [pages.yml](.github/workflows/pages.yml).
 - [pages.yml](.github/workflows/pages.yml): builds the root package dataset first, then builds the site with the current Pages base path and publishes `site/dist` through the official GitHub Actions Pages mechanism without maintaining a `gh-pages` branch. It runs automatically via `workflow_call` from [release.yml](.github/workflows/release.yml) after a successful npm publish, on pushes of `@agent-nota/providers@*` tags (for manual releases), or via manual `workflow_dispatch` runs (for pure UI fixes on the selected branch commit).
 
 Complete these repository settings before releasing the site:
@@ -125,11 +126,13 @@ Local release helper scripts:
 - `pnpm run version-packages`: consume pending changesets, bump `package.json`, and update `CHANGELOG.md`.
 - `pnpm run release`: build the dataset and run `changeset publish` locally.
 
-Automated releases run in [release.yml](.github/workflows/release.yml) on pushes to `main` using `changesets/action@v2`:
+Automated releases run in [release.yml](.github/workflows/release.yml) on `main` pushes that change `.changeset/`, `package.json`, or `CHANGELOG.md`, using `changesets/action@v2`. Other `main` pushes don't start the workflow:
 
 1. When pending changesets exist on `main`, the workflow creates or updates a release pull request titled `chore(release): version packages` with the version bump and generated `CHANGELOG.md` entries. The release branch commit uses the same message. Squash-merging the pull request keeps the commit subject on `main` in Conventional Commits form.
 2. When you merge the release pull request, the workflow runs `pnpm run check`, `pnpm test`, and `pnpm run build`, packs the package tarball, publishes `@agent-nota/providers` to npm via Trusted Publishing (OIDC), creates the `@agent-nota/providers@<version>` tag and GitHub Release, and calls [pages.yml](.github/workflows/pages.yml) to deploy the site.
 3. Placeholder version `0.0.0` is skipped by automated publishing so pushes to `main` before the first versioned release don't publish `0.0.0`.
+
+If a release run is missed, start it manually on `main` with `gh workflow run release.yml --ref main`. The workflow still selects `version`, `publish`, or `none`; a manual run with pending publish work is not a dry run.
 
 Complete these settings before the first automated release:
 

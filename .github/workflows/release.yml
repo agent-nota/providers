@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - main
+    # 发布 PR 合并会修改 package.json 与 CHANGELOG.md；
+    # 不依赖删除 .changeset 文件的匹配，GitHub paths 对纯删除的匹配不可靠。
+    paths:
+      - '.changeset/**'
+      - 'package.json'
+      - 'CHANGELOG.md'
+  workflow_dispatch:
 
 permissions: {}
 
@@ -13,6 +20,8 @@ concurrency:
 
 jobs:
   select-mode:
+    # workflow_dispatch 可选任意分支或 tag；限制在 main，避免从其他 ref 进入发布流程。
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

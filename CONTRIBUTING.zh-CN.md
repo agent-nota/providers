@@ -97,9 +97,10 @@ pnpm --filter @agent-nota/providers-site run build
 
 ### 站点 CI 与发布
 
-站点校验与发布分别由独立工作流承担，与根包 CI 解耦：
+站点校验与发布分别由独立工作流承担，与根包 CI 解耦；每个工作流只在自身输入变化时运行：
 
-- [site-ci.yml](.github/workflows/site-ci.yml)：在涉及 `site/` 或影响站点构建的输入（`providers/`、`icons/`、`schema/`、构建脚本、依赖锁、工作空间与工具链配置）的推送与拉取请求中，运行站点 lint、格式检查、类型校验、Vitest 单测与生产构建。
+- [ci.yml](.github/workflows/ci.yml)：运行根包 lint、全仓库格式检查、类型校验、数据校验、测试与构建。仅在推送或拉取请求改动根包输入与配置时运行，包括 `providers/`、`deprecated/`、`icons/`、`schema/`、`scripts/`、`tests/`、根清单、依赖锁、工作空间与工具链配置、`.changeset/` 与 workflow 文件。纯站点或纯文档改动不会触发；改动文档前请在本地运行 `pnpm run format:check`。
+- [site-ci.yml](.github/workflows/site-ci.yml)：在涉及 `site/` 或影响站点构建的输入（`providers/`、`icons/`、`schema/`、构建脚本、依赖锁、工作空间与工具链配置）的推送与拉取请求中，运行站点 lint、格式检查、类型校验、Vitest 单测与生产构建。推送 `changeset-release/main` 时由发布拉取请求事件负责校验，避免同一提交重复运行；推送 `@agent-nota/providers@*` 标签只会触发 [pages.yml](.github/workflows/pages.yml)。
 - [pages.yml](.github/workflows/pages.yml)：先构建根包数据集，再以当前 Pages 基路径构建站点，通过官方 GitHub Actions Pages 机制发布 `site/dist`，不维护 `gh-pages` 分支。工作流由 [release.yml](.github/workflows/release.yml) 在 npm 发布成功后通过 `workflow_call` 自动调用，也可在推送 `@agent-nota/providers@*` 标签时触发（覆盖手工发布），或通过 `workflow_dispatch` 手动触发（用于纯界面修复，使用所选分支的提交）。
 
 发布站点前需在仓库完成以下设置：
@@ -125,11 +126,13 @@ pnpm run changeset
 - `pnpm run version-packages`：消费待发布 changeset，更新 `package.json` 版本号并写入 `CHANGELOG.md`。
 - `pnpm run release`：在本地构建数据集并执行 `changeset publish`。
 
-自动发布由 [release.yml](.github/workflows/release.yml) 在推送到 `main` 时运行，基于 `changesets/action@v2`：
+自动发布由 [release.yml](.github/workflows/release.yml) 在推送到 `main` 且改动 `.changeset/`、`package.json` 或 `CHANGELOG.md` 时运行，基于 `changesets/action@v2`；其他 `main` 推送不会启动该工作流：
 
 1. `main` 存在未消费的 changeset 时，工作流自动创建或更新 `Version Packages` 拉取请求，包含版本升级与 `@changesets/changelog-github` 生成的变更日志。
 2. 合并 `Version Packages` 拉取请求后，工作流执行 `pnpm run check`、`pnpm test` 与 `pnpm run build`，打包 tarball 并通过 npm Trusted Publishing（OIDC）发布 `@agent-nota/providers`，同时创建 `@agent-nota/providers@<version>` 标签与 GitHub Release，并在发布成功后调用 [pages.yml](.github/workflows/pages.yml) 部署站点。
 3. 自动发布逻辑会跳过占位版本 `0.0.0`，避免首次正式定版前向 `main` 推送时误发 `0.0.0`。
+
+若发布运行未触发，可在 `main` 上手动执行 `gh workflow run release.yml --ref main` 补跑。工作流仍会判断 `version`、`publish` 或 `none`；存在待发布内容时手动运行不是 dry run。
 
 首次自动发布前需完成以下仓库与 npm 设置：
 

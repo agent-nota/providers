@@ -2,7 +2,47 @@ name: CI
 
 on:
   push:
+    # 发布分支的检查由 pull_request 事件负责，避免同一提交在 push 与 PR 事件下各跑一遍。
+    # 只声明 branches-ignore 时，tag 属于未定义的 ref，tag push 不会触发本工作流。
+    branches-ignore:
+      - changeset-release/main
+    paths:
+      - '.changeset/**'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'deprecated/**'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'providers/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tsconfig.json'
   pull_request:
+    # 与 push 的 paths 保持一致；文档与 site 改动不触发根 CI。
+    paths:
+      - '.changeset/**'
+      - '.github/workflows/**'
+      - '.gitignore'
+      - '.oxfmtrc.json'
+      - '.oxlintrc.json'
+      - 'deprecated/**'
+      - 'icons/**'
+      - 'mise.toml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'providers/**'
+      - 'schema/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
