@@ -7,9 +7,13 @@ import {
   languageDirection,
   normalizeIconMode,
   normalizeLanguage,
+  normalizePinnedProviders,
   normalizeThemeSetting,
+  parsePinnedProviders,
   resolveInitialLanguage,
   resolveTheme,
+  serializePinnedProviders,
+  togglePinnedProvider,
 } from './preferences';
 
 describe('supported languages', () => {
@@ -156,5 +160,47 @@ describe('normalizeIconMode', () => {
     expect(normalizeIconMode('adaptive')).toBe('adaptive');
     expect(normalizeIconMode('mono')).toBeUndefined();
     expect(normalizeIconMode(null)).toBeUndefined();
+  });
+});
+
+describe('pinned provider preferences', () => {
+  it('normalizes pinned ids by trimming, dropping blanks and non-strings, and preserving first-seen order', () => {
+    expect(
+      normalizePinnedProviders([' openrouter ', '', '  ', 123, null, 'deepseek', 'openrouter', 'anthropic'])
+    ).toEqual(['openrouter', 'deepseek', 'anthropic']);
+  });
+
+  it('parses valid JSON arrays and falls back to an empty list for missing or corrupted storage values', () => {
+    expect(parsePinnedProviders('["openrouter","deepseek","openrouter"]')).toEqual(['openrouter', 'deepseek']);
+    expect(parsePinnedProviders('[" deepseek ", 42, "", null]')).toEqual(['deepseek']);
+    expect(parsePinnedProviders(null)).toEqual([]);
+    expect(parsePinnedProviders(undefined)).toEqual([]);
+    expect(parsePinnedProviders('')).toEqual([]);
+    expect(parsePinnedProviders('not-json')).toEqual([]);
+    expect(parsePinnedProviders('{"id":"deepseek"}')).toEqual([]);
+    expect(parsePinnedProviders('"deepseek"')).toEqual([]);
+  });
+
+  it('round-trips normalized pinned ids through serialization', () => {
+    const serialized = serializePinnedProviders([' openrouter ', 'deepseek', 'openrouter', '']);
+
+    expect(serialized).toBe('["openrouter","deepseek"]');
+    expect(parsePinnedProviders(serialized)).toEqual(['openrouter', 'deepseek']);
+  });
+
+  it('toggles pins in FIFO order without mutating the input list', () => {
+    const initial = ['deepseek', 'openrouter'];
+
+    const afterPin = togglePinnedProvider(initial, 'anthropic');
+    expect(afterPin).toEqual(['deepseek', 'openrouter', 'anthropic']);
+    expect(initial).toEqual(['deepseek', 'openrouter']);
+
+    const afterUnpin = togglePinnedProvider(afterPin, 'openrouter');
+    expect(afterUnpin).toEqual(['deepseek', 'anthropic']);
+
+    const afterRepin = togglePinnedProvider(afterUnpin, 'openrouter');
+    expect(afterRepin).toEqual(['deepseek', 'anthropic', 'openrouter']);
+
+    expect(togglePinnedProvider(afterRepin, '   ')).toEqual(['deepseek', 'anthropic', 'openrouter']);
   });
 });

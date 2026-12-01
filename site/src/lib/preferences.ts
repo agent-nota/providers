@@ -56,6 +56,7 @@ export const PREFERENCE_STORAGE_KEYS = {
   language: 'agent-nota-providers:language',
   theme: 'agent-nota-providers:theme',
   iconMode: 'agent-nota-providers:icon-mode',
+  pinnedProviders: 'agent-nota-providers:pinned-providers',
 } as const;
 
 // 浏览器语言标签可能带地区或书写系统后缀；先精确匹配站点 locale，再按中文书写系统/地区或主语言子标签匹配。
@@ -134,4 +135,59 @@ export function resolveTheme(setting: ThemeSetting, systemPrefersDark: boolean):
   }
 
   return setting;
+}
+
+// 置顶列表按首次出现的先后顺序去重，过滤空白和非字符串脏值，保持用户的偏好优先级。
+export function normalizePinnedProviders(values: readonly unknown[]): string[] {
+  const normalized: string[] = [];
+  const seen = new Set<string>();
+
+  for (const value of values) {
+    if (typeof value !== 'string') {
+      continue;
+    }
+
+    const id = value.trim();
+    if (id === '' || seen.has(id)) {
+      continue;
+    }
+
+    seen.add(id);
+    normalized.push(id);
+  }
+
+  return normalized;
+}
+
+// 本地存储可能被手工改写或损坏；非 JSON 数组时安全回退为空列表。
+export function parsePinnedProviders(raw: string | null | undefined): string[] {
+  if (raw === null || raw === undefined || raw.trim() === '') {
+    return [];
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? normalizePinnedProviders(parsed) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function serializePinnedProviders(ids: readonly string[]): string {
+  return JSON.stringify(normalizePinnedProviders(ids));
+}
+
+// 取消置顶只移除目标项，保留其余置顶项的原有顺序；新置顶项追加到末尾（先 Pin 的排前面）。
+export function togglePinnedProvider(pinnedIds: readonly string[], id: string): string[] {
+  const normalized = normalizePinnedProviders(pinnedIds);
+  const target = id.trim();
+  if (target === '') {
+    return normalized;
+  }
+
+  if (normalized.includes(target)) {
+    return normalized.filter((pinnedId) => pinnedId !== target);
+  }
+
+  return [...normalized, target];
 }

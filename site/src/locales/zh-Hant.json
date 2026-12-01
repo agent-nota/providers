@@ -42,7 +42,9 @@
   },
   "card": {
     "endpoints_one": "{{count}} 個端點",
-    "endpoints_other": "{{count}} 個端點"
+    "endpoints_other": "{{count}} 個端點",
+    "pin": "釘選",
+    "unpin": "取消釘選"
   },
   "provider": {
     "backToCatalog": "返回目錄",

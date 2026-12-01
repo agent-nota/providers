@@ -46,7 +46,9 @@
     "endpoints_one": "{{count}} эндпоинт",
     "endpoints_few": "{{count}} эндпоинта",
     "endpoints_many": "{{count}} эндпоинтов",
-    "endpoints_other": "{{count}} эндпоинтов"
+    "endpoints_other": "{{count}} эндпоинтов",
+    "pin": "Закрепить",
+    "unpin": "Открепить"
   },
   "provider": {
     "backToCatalog": "Назад в каталог",

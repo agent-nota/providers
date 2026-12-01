@@ -42,7 +42,9 @@
   },
   "card": {
     "endpoints_one": "엔드포인트 {{count}}개",
-    "endpoints_other": "엔드포인트 {{count}}개"
+    "endpoints_other": "엔드포인트 {{count}}개",
+    "pin": "고정",
+    "unpin": "고정 해제"
   },
   "provider": {
     "backToCatalog": "카탈로그로 돌아가기",

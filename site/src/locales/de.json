@@ -42,7 +42,9 @@
   },
   "card": {
     "endpoints_one": "{{count}} Endpunkt",
-    "endpoints_other": "{{count}} Endpunkte"
+    "endpoints_other": "{{count}} Endpunkte",
+    "pin": "Anheften",
+    "unpin": "Lösen"
   },
   "provider": {
     "backToCatalog": "Zurück zum Katalog",

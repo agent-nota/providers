@@ -44,7 +44,9 @@
   "card": {
     "endpoints_one": "{{count}} endpoint",
     "endpoints_many": "{{count}} endpoints",
-    "endpoints_other": "{{count}} endpoints"
+    "endpoints_other": "{{count}} endpoints",
+    "pin": "Fijar",
+    "unpin": "Desfijar"
   },
   "provider": {
     "backToCatalog": "Volver al catálogo",

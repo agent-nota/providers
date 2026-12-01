@@ -4,6 +4,7 @@ import {
   EMPTY_CATALOG_FILTERS,
   hasActiveCatalogFilters,
   parseCatalogFilters,
+  prioritizePinnedProviders,
   selectQuickLinks,
   serializeCatalogFilters,
   type CatalogFilters,
@@ -203,6 +204,50 @@ describe('buildCatalog origin country filter', () => {
 
     expect(result.filters.country).toBe('');
     expect(result.entries.map((entry) => entry.id)).toEqual(['ollama', 'openai', 'qwen_cn', 'qwen_global']);
+  });
+});
+
+describe('buildCatalog pinned ordering', () => {
+  const providers = makeDictionary(
+    makeProvider('alpha', { type: 'vendor', origin_country: 'us' }),
+    makeProvider('beta', { type: 'relay', origin_country: 'cn' }),
+    makeProvider('gamma', { type: 'vendor', origin_country: 'cn' }),
+    makeProvider('delta', { type: 'local' })
+  );
+
+  it('orders pinned providers first in FIFO pin order and keeps unpinned providers sorted by id', () => {
+    const result = buildCatalog(providers, EMPTY_CATALOG_FILTERS, ['gamma', 'beta']);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['gamma', 'beta', 'alpha', 'delta']);
+  });
+
+  it('ignores archived, duplicate, blank, and prototype-named pinned ids', () => {
+    const result = buildCatalog(providers, EMPTY_CATALOG_FILTERS, [
+      'archived_provider',
+      '',
+      'constructor',
+      '__proto__',
+      'delta',
+      'alpha',
+      'delta',
+    ]);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['delta', 'alpha', 'beta', 'gamma']);
+  });
+
+  it('keeps active filters authoritative so excluded pinned providers do not bypass filtering or alter counts', () => {
+    const result = buildCatalog(providers, filters({ type: 'vendor', country: 'cn' }), ['beta', 'gamma', 'alpha']);
+
+    expect(result.entries.map((entry) => entry.id)).toEqual(['gamma']);
+    expect(result.typeCounts).toEqual({ vendor: 1, relay: 1, local: 0, decision: 0 });
+  });
+
+  it('returns a fresh array without mutating the input entries in prioritizePinnedProviders', () => {
+    const original = buildCatalog(providers, EMPTY_CATALOG_FILTERS).entries;
+    const reordered = prioritizePinnedProviders(original, ['delta']);
+
+    expect(reordered.map((entry) => entry.id)).toEqual(['delta', 'alpha', 'beta', 'gamma']);
+    expect(original.map((entry) => entry.id)).toEqual(['alpha', 'beta', 'delta', 'gamma']);
   });
 });
 

@@ -14,3 +14,11 @@ export function writePreference(key: string, value: string): void {
     // 无法持久化时静默降级，偏好仍在当前会话生效。
   }
 }
+
+export function removePreference(key: string): void {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // 无法清除时静默降级，偏好仍在当前会话生效。
+  }
+}

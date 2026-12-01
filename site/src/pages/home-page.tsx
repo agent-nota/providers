@@ -2,6 +2,7 @@ import { RotateCcw, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { CatalogFilterBar } from '@/components/catalog-filter-bar';
+import { usePreferences } from '@/components/preferences-provider';
 import { ProviderCard } from '@/components/provider-card';
 import { TopBar } from '@/components/top-bar';
 import { Button } from '@/components/ui/button';
@@ -10,9 +11,11 @@ import { buildCatalog, parseCatalogFilters, serializeCatalogFilters, type Catalo
 
 export function HomePage() {
   const { t } = useTranslation();
+  const { pinnedProviders, togglePinnedProvider } = usePreferences();
   const [searchParams, setSearchParams] = useSearchParams();
   const parsedFilters = parseCatalogFilters(searchParams);
-  const { filters, entries, typeCounts, facets } = buildCatalog(providerDictionary, parsedFilters);
+  const { filters, entries, typeCounts, facets } = buildCatalog(providerDictionary, parsedFilters, pinnedProviders);
+  const pinnedSet = new Set(pinnedProviders);
 
   // 筛选状态完全由 URL 承载，浏览器前进后退与从详情页返回都会自动恢复。
   const updateFilters = (nextFilters: CatalogFilters) => {
@@ -57,7 +60,11 @@ export function HomePage() {
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {entries.map((entry) => (
               <li key={entry.id} className="min-w-0">
-                <ProviderCard entry={entry} />
+                <ProviderCard
+                  entry={entry}
+                  pinned={pinnedSet.has(entry.id)}
+                  onTogglePin={() => togglePinnedProvider(entry.id)}
+                />
               </li>
             ))}
           </ul>

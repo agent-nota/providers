@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Pin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
@@ -8,11 +8,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { countProviderEndpoints, listProviderCapabilities, selectQuickLinks, type ProviderEntry } from '@/lib/catalog';
 import { countryName } from '@/lib/country-names';
 import { domainLabel } from '@/lib/i18n-resources';
+import { cn } from '@/lib/utils';
 import { ProviderIcon } from './provider-icon';
 import { Badge } from './ui/badge';
 
 interface ProviderCardProps {
   entry: ProviderEntry;
+  pinned: boolean;
+  onTogglePin: () => void;
 }
 
 function CardIconBadge({ label, children }: { label: string; children: ReactNode }) {
@@ -34,7 +37,7 @@ function CardIconBadge({ label, children }: { label: string; children: ReactNode
   );
 }
 
-export function ProviderCard({ entry }: ProviderCardProps) {
+export function ProviderCard({ entry, pinned, onTogglePin }: ProviderCardProps) {
   const { t } = useTranslation();
   const { language } = usePreferences();
   const location = useLocation();
@@ -43,10 +46,19 @@ export function ProviderCard({ entry }: ProviderCardProps) {
   const capabilities = listProviderCapabilities(record.capabilities);
   const endpointCount = countProviderEndpoints(record);
   const quickLinks = selectQuickLinks(record.links);
+  const pinLabel = pinned ? t('card.unpin') : t('card.pin');
 
   return (
-    <article className="group relative isolate flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-4 shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700">
-      {/* 覆盖整张卡片的详情入口；能力图标与快捷外链作为并列元素浮在它上方，避免嵌套链接。 */}
+    <article
+      data-pinned={pinned ? 'true' : undefined}
+      className={cn(
+        'group relative isolate flex h-full flex-col rounded-xl border bg-white p-4 shadow-sm transition duration-150 hover:-translate-y-0.5 hover:shadow-md dark:bg-neutral-900',
+        pinned
+          ? 'border-neutral-300 hover:border-neutral-400 dark:border-neutral-700 dark:hover:border-neutral-600'
+          : 'border-neutral-200 hover:border-neutral-300 dark:border-neutral-800 dark:hover:border-neutral-700'
+      )}
+    >
+      {/* 覆盖整张卡片的详情入口；置顶按钮、能力图标与快捷外链作为并列元素浮在它上方，避免嵌套链接。 */}
       <Link
         to={{ pathname: `/provider/${entry.id}`, search: location.search }}
         aria-label={record.name}
@@ -58,15 +70,41 @@ export function ProviderCard({ entry }: ProviderCardProps) {
           <ProviderIcon icon={record.icon} name={record.name} />
 
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-              <bdi dir="ltr">{record.name}</bdi>
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <bdi dir="ltr">{record.name}</bdi>
+              </h2>
+
+              <div className="flex shrink-0 items-center">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <button
+                        type="button"
+                        onClick={onTogglePin}
+                        aria-label={pinLabel}
+                        className={cn(
+                          '-my-0.5 inline-flex h-6 cursor-pointer items-center justify-center overflow-hidden rounded-md transition-[width,margin,opacity,background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100',
+                          pinned
+                            ? 'pointer-events-auto me-1 w-6 bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]'
+                            : 'pointer-events-none me-0 w-0 text-neutral-400 opacity-0 group-hover:pointer-events-auto group-hover:me-1 group-hover:w-6 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:me-1 group-focus-within:w-6 group-focus-within:opacity-100 hover:bg-neutral-100 hover:text-neutral-900 focus-visible:pointer-events-auto focus-visible:me-1 focus-visible:w-6 focus-visible:opacity-100 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:me-1 [@media(hover:none)]:w-6 [@media(hover:none)]:opacity-100'
+                        )}
+                      />
+                    }
+                  >
+                    <Pin className="size-3.5 shrink-0" aria-hidden="true" />
+                  </TooltipTrigger>
+                  <TooltipContent>{pinLabel}</TooltipContent>
+                </Tooltip>
+
+                <Badge variant={record.type}>{domainLabel(language, 'type', record.type)}</Badge>
+              </div>
+            </div>
+
             <p className="mt-0.5 truncate font-mono text-xs text-neutral-500 dark:text-neutral-400">
               <bdi dir="ltr">{entry.id}</bdi>
             </p>
           </div>
-
-          <Badge variant={record.type}>{domainLabel(language, 'type', record.type)}</Badge>
         </div>
 
         {record.description ? (

@@ -42,7 +42,9 @@
   },
   "card": {
     "endpoints_one": "{{count}} 个接入点",
-    "endpoints_other": "{{count}} 个接入点"
+    "endpoints_other": "{{count}} 个接入点",
+    "pin": "置顶",
+    "unpin": "取消置顶"
   },
   "provider": {
     "backToCatalog": "返回目录",

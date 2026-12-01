@@ -50,7 +50,9 @@
     "endpoints_two": "نقطتا نهاية ({{count}})",
     "endpoints_few": "{{count}} نقاط نهاية",
     "endpoints_many": "{{count}} نقطة نهاية",
-    "endpoints_other": "{{count}} نقطة نهاية"
+    "endpoints_other": "{{count}} نقطة نهاية",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت"
   },
   "provider": {
     "backToCatalog": "العودة إلى الدليل",

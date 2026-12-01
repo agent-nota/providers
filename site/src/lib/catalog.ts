@@ -235,8 +235,54 @@ function matchesSearch(entry: ProviderEntry, search: string): boolean {
   return [record.name, entry.id].some((value) => value.toLowerCase().includes(needle));
 }
 
+// 已置顶项排在前面并保持置顶的先后顺序；未置顶项维持原有顺序。
+// 不在当前结果集中的置顶标识（含已归档记录或被筛选排除的记录）会被自然忽略。
+export function prioritizePinnedProviders(
+  entries: readonly ProviderEntry[],
+  pinnedIds: readonly string[]
+): ProviderEntry[] {
+  if (entries.length <= 1 || pinnedIds.length === 0) {
+    return [...entries];
+  }
+
+  const pinRank = new Map<string, number>();
+  for (const rawId of pinnedIds) {
+    const id = rawId.trim();
+    if (id !== '' && !pinRank.has(id)) {
+      pinRank.set(id, pinRank.size);
+    }
+  }
+
+  if (pinRank.size === 0) {
+    return [...entries];
+  }
+
+  const pinned: ProviderEntry[] = [];
+  const rest: ProviderEntry[] = [];
+
+  for (const entry of entries) {
+    if (pinRank.has(entry.id)) {
+      pinned.push(entry);
+    } else {
+      rest.push(entry);
+    }
+  }
+
+  if (pinned.length === 0) {
+    return rest;
+  }
+
+  pinned.sort((left, right) => (pinRank.get(left.id) ?? 0) - (pinRank.get(right.id) ?? 0));
+  return [...pinned, ...rest];
+}
+
 // 目录查询以内存字典为输入，内部复用 normalizeProviders 的排序，保证结果与构建产物顺序一致。
-export function buildCatalog(providers: ProviderDictionary, filters: CatalogFilters): CatalogResult {
+// 置顶仅作用于筛选后的最终结果顺序，不绕过任何筛选条件，也不改变分类计数与筛选面。
+export function buildCatalog(
+  providers: ProviderDictionary,
+  filters: CatalogFilters,
+  pinnedIds: readonly string[] = []
+): CatalogResult {
   const allEntries = normalizeProviders(providers);
   const protocolGroups = collectProtocolFacets(allEntries);
   const facets: CatalogFacets = {
@@ -270,10 +316,12 @@ export function buildCatalog(providers: ProviderDictionary, filters: CatalogFilt
     typeCounts[entry.record.type] += 1;
   }
 
-  const entries =
+  const filteredEntries =
     effectiveFilters.type === 'all'
       ? matching
       : matching.filter((entry) => entry.record.type === effectiveFilters.type);
+
+  const entries = prioritizePinnedProviders(filteredEntries, pinnedIds);
 
   return { filters: effectiveFilters, entries, typeCounts, facets };
 }

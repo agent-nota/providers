@@ -42,7 +42,9 @@
   },
   "card": {
     "endpoints_one": "{{count}} エンドポイント",
-    "endpoints_other": "{{count}} エンドポイント"
+    "endpoints_other": "{{count}} エンドポイント",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを解除"
   },
   "provider": {
     "backToCatalog": "一覧に戻る",
