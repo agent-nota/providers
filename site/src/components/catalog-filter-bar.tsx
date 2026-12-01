@@ -311,6 +311,18 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
           )}
         </div>
 
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={onReset}
+          disabled={!hasActiveFilters}
+          className="h-8 px-2.5 text-xs"
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+          {t('home.resetFilters')}
+        </Button>
+
         <div className="ms-auto flex flex-wrap items-center gap-2">
           <SegmentedControl
             groupLabel={t('iconMode.groupLabel')}
@@ -318,17 +330,6 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
             options={iconModeOptions}
             onChange={setIconMode}
           />
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={onReset}
-            disabled={!hasActiveFilters}
-            className="h-8 px-2.5 text-xs"
-          >
-            <RotateCcw className="size-3.5" aria-hidden="true" />
-            {t('home.resetFilters')}
-          </Button>
         </div>
       </div>
     </div>
