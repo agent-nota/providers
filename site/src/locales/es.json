@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "Repositorio",
+    "providersJson": "providers.json",
+    "schema": "Esquema",
+    "copied": "Copiado"
+  },
+  "language": {
+    "groupLabel": "Idioma"
+  },
+  "theme": {
+    "groupLabel": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "iconMode": {
+    "groupLabel": "Iconos",
+    "color": "Color",
+    "adaptive": "Adaptativo"
+  },
+  "home": {
+    "title": "Catálogo de proveedores",
+    "activeProviders_one": "{{count}} proveedor activo",
+    "activeProviders_other": "{{count}} proveedores activos",
+    "resultsSummary": "Mostrando {{filtered}} de {{total}} proveedores activos",
+    "searchLabel": "Buscar proveedores",
+    "searchPlaceholder": "Buscar por nombre o ID",
+    "typeGroupLabel": "Tipo de proveedor",
+    "typeAll": "Todos",
+    "protocolFilterLabel": "Protocolos",
+    "protocolGroupCore": "Protocolos principales",
+    "protocolGroupShared": "Protocolos compartidos",
+    "protocolClear": "Limpiar protocolos",
+    "countryFilterLabel": "País de origen",
+    "countryAll": "Todos los países",
+    "countryClear": "Limpiar filtro de país",
+    "resetFilters": "Restablecer filtros",
+    "emptyTitle": "Sin proveedores coincidentes",
+    "emptyBody": "Ajusta la búsqueda o los filtros, o restablécelos para explorar el catálogo completo."
+  },
+  "card": {
+    "endpoints_one": "{{count}} endpoint",
+    "endpoints_other": "{{count}} endpoints"
+  },
+  "provider": {
+    "backToCatalog": "Volver al catálogo",
+    "copyId": "Copiar ID",
+    "originCountry": "País de origen",
+    "visitCn": "Ir al sitio CN",
+    "visitGlobal": "Ir al sitio Global",
+    "linksTitle": "Enlaces",
+    "endpointsTitle": "Endpoints",
+    "endpointGroupCore": "Protocolos principales",
+    "endpointGroupShared": "Protocolos compartidos",
+    "endpointGroupCustom": "Endpoints personalizados",
+    "variablesTitle": "Variables de endpoint",
+    "variablesHint": "Completa las variables para actualizar en tiempo real todas las direcciones de endpoints y listas de modelos a continuación.",
+    "fillExample": "Usar ejemplo",
+    "clearVariables": "Limpiar",
+    "template": "Plantilla",
+    "modelsTitle": "Endpoints de lista de modelos",
+    "format": "Formato",
+    "copyAddress": "Copiar dirección",
+    "copyTemplate": "Copiar plantilla",
+    "iconsTitle": "Variantes de icono",
+    "iconOnLight": "Sobre claro",
+    "iconOnDark": "Sobre oscuro",
+    "iconFallback": "Alternativa desde color",
+    "copyIconUrl": "Copiar URL SVG",
+    "downloadIcon": "Descargar SVG",
+    "codeTitle": "Datos sin procesar e integración",
+    "integrationTab": "Fragmentos de integración",
+    "copyJson": "Copiar JSON",
+    "downloadJson": "Descargar JSON",
+    "openJson": "Abrir JSON estático",
+    "esmImport": "Importación ESM",
+    "staticFetch": "Fetch HTTP estático",
+    "copyCode": "Copiar código",
+    "rawJson": "JSON sin procesar",
+    "schema": "Esquema de Provider"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La ruta o el identificador del proveedor no existe. Es posible que esté archivado o que el enlace sea incorrecto.",
+    "backToCatalog": "Volver al catálogo"
+  },
+  "domain": {
+    "type": {
+      "vendor": "Proveedor",
+      "relay": "Relay",
+      "local": "Local",
+      "decision": "Decisión"
+    },
+    "capability": {
+      "text": "Texto",
+      "image": "Imagen",
+      "audio": "Audio",
+      "video": "Video",
+      "embedding": "Embedding",
+      "rerank": "Rerank",
+      "decision": "Decisión",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "Sitio oficial",
+      "console": "Consola",
+      "docs": "Documentación",
+      "api_reference": "Referencia API",
+      "github": "GitHub",
+      "api_keys": "Claves API",
+      "billing": "Facturación",
+      "models": "Modelos",
+      "pricing": "Precios"
+    },
+    "modelsEndpointType": {
+      "default": "Predeterminado",
+      "embedding": "Embeddings",
+      "image": "Imágenes",
+      "reranker": "Rerankers"
+    }
+  }
+}

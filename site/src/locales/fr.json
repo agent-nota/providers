@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "Dépôt",
+    "providersJson": "providers.json",
+    "schema": "Schéma",
+    "copied": "Copié"
+  },
+  "language": {
+    "groupLabel": "Langue"
+  },
+  "theme": {
+    "groupLabel": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "iconMode": {
+    "groupLabel": "Icônes",
+    "color": "Couleur",
+    "adaptive": "Adaptatif"
+  },
+  "home": {
+    "title": "Catalogue de fournisseurs",
+    "activeProviders_one": "{{count}} fournisseur actif",
+    "activeProviders_other": "{{count}} fournisseurs actifs",
+    "resultsSummary": "Affichage de {{filtered}} sur {{total}} fournisseurs actifs",
+    "searchLabel": "Rechercher des fournisseurs",
+    "searchPlaceholder": "Rechercher par nom ou ID",
+    "typeGroupLabel": "Type de fournisseur",
+    "typeAll": "Tous",
+    "protocolFilterLabel": "Protocoles",
+    "protocolGroupCore": "Protocoles principaux",
+    "protocolGroupShared": "Protocoles partagés",
+    "protocolClear": "Effacer les protocoles",
+    "countryFilterLabel": "Pays d'origine",
+    "countryAll": "Tous les pays",
+    "countryClear": "Effacer le filtre de pays",
+    "resetFilters": "Réinitialiser les filtres",
+    "emptyTitle": "Aucun fournisseur correspondant",
+    "emptyBody": "Ajustez la recherche ou les filtres, ou réinitialisez-les pour parcourir tout le catalogue."
+  },
+  "card": {
+    "endpoints_one": "{{count}} endpoint",
+    "endpoints_other": "{{count}} endpoints"
+  },
+  "provider": {
+    "backToCatalog": "Retour au catalogue",
+    "copyId": "Copier l'ID",
+    "originCountry": "Pays d'origine",
+    "visitCn": "Site CN",
+    "visitGlobal": "Site Global",
+    "linksTitle": "Liens",
+    "endpointsTitle": "Endpoints",
+    "endpointGroupCore": "Protocoles principaux",
+    "endpointGroupShared": "Protocoles partagés",
+    "endpointGroupCustom": "Endpoints personnalisés",
+    "variablesTitle": "Variables d'endpoint",
+    "variablesHint": "Renseignez les variables pour mettre à jour en temps réel toutes les adresses d'endpoints et de listes de modèles ci-dessous.",
+    "fillExample": "Utiliser l'exemple",
+    "clearVariables": "Effacer",
+    "template": "Template",
+    "modelsTitle": "Endpoints de liste de modèles",
+    "format": "Format",
+    "copyAddress": "Copier l'adresse",
+    "copyTemplate": "Copier le template",
+    "iconsTitle": "Variantes d'icônes",
+    "iconOnLight": "Sur fond clair",
+    "iconOnDark": "Sur fond sombre",
+    "iconFallback": "Repli sur color",
+    "copyIconUrl": "Copier l'URL SVG",
+    "downloadIcon": "Télécharger le SVG",
+    "codeTitle": "Données brutes et intégration",
+    "integrationTab": "Extraits d'intégration",
+    "copyJson": "Copier le JSON",
+    "downloadJson": "Télécharger le JSON",
+    "openJson": "Ouvrir le JSON statique",
+    "esmImport": "Import ESM",
+    "staticFetch": "Fetch HTTP statique",
+    "copyCode": "Copier le code",
+    "rawJson": "JSON brut",
+    "schema": "Schéma Provider"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Le chemin ou l'identifiant du fournisseur n'existe pas. Il a peut-être été archivé ou le lien est incorrect.",
+    "backToCatalog": "Retour au catalogue"
+  },
+  "domain": {
+    "type": {
+      "vendor": "Fournisseur",
+      "relay": "Relais",
+      "local": "Local",
+      "decision": "Décision"
+    },
+    "capability": {
+      "text": "Texte",
+      "image": "Image",
+      "audio": "Audio",
+      "video": "Vidéo",
+      "embedding": "Embedding",
+      "rerank": "Rerank",
+      "decision": "Décision",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "Site officiel",
+      "console": "Console",
+      "docs": "Documentation",
+      "api_reference": "Référence API",
+      "github": "GitHub",
+      "api_keys": "Clés API",
+      "billing": "Facturation",
+      "models": "Modèles",
+      "pricing": "Tarifs"
+    },
+    "modelsEndpointType": {
+      "default": "Par défaut",
+      "embedding": "Embeddings",
+      "image": "Images",
+      "reranker": "Rerankers"
+    }
+  }
+}

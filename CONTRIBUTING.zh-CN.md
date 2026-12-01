@@ -21,7 +21,7 @@
   - `endpoints`：面向最广开发者群体与通用基础模型的核心主流协议受控枚举（`anthropic_messages`、`openai_responses`、`openai_chat_completions`、`google_generate_content`、`google_interactions`）。
   - `shared_endpoints`：面向垂直或专长能力的跨厂商通用协议受控枚举（`openai_embeddings`、`openai_images_generations`、`openai_audio_speech`、`openai_audio_transcriptions`、`cohere_rerank`、`system_one`）。
   - `custom_endpoints`：单厂商或单一项目专有的原生协议，不做闭合枚举。键名须为字母开头的小写 `snake_case`，且不得与 `endpoints` 或 `shared_endpoints` 中的任何受控协议键重名。同一原生协议基地址只写一个键（如 `elevenlabs`、`runway`、`dashscope_native`、`comfyui_prompt`）；存在不同基地址或独立原生协议体系时再拆键。
-- 向 `endpoints`、`shared_endpoints` 新增受控协议键，或扩展 `capabilities` 枚举时，需同步更新 schema、术语表、[README.md](README.md) 与 [README.zh-CN.md](README.zh-CN.md)、站点受控列表（`site/src/lib/catalog.ts`）以及 `site/src/locales/en.json`、`site/src/locales/zh-CN.json` 中的 `domain` 受控标签，并在存在权衡时记录 ADR。
+- 向 `endpoints`、`shared_endpoints` 新增受控协议键，或扩展 `capabilities` 枚举时，需同步更新 schema、术语表、[README.md](README.md) 与 [README.zh-CN.md](README.zh-CN.md)、站点受控列表（`site/src/lib/catalog.ts`）以及 `site/src/locales/*.json` 中各语言文件的 `domain` 受控标签，并在存在权衡时记录 ADR。
 
 ### 地区与平台规则
 

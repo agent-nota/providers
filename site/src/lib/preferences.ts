@@ -1,7 +1,20 @@
-export const SUPPORTED_LANGUAGES = ['zh-CN', 'en'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'zh-CN', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'it', 'es', 'pt'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
-// 中文浏览器由语言探测覆盖；其余地区回退英文，符合开发者工具站点的通行默认。
+export const LANGUAGE_LABELS = {
+  en: 'English',
+  'zh-CN': '简体中文',
+  'zh-Hant': '繁體中文',
+  ja: '日本語',
+  ko: '한국어',
+  de: 'Deutsch',
+  fr: 'Français',
+  it: 'Italiano',
+  es: 'Español',
+  pt: 'Português',
+} as const satisfies Record<Language, string>;
+
+// 浏览器语言由语言探测覆盖；未命中受支持语言时回退英文，符合开发者工具站点的通行默认。
 export const DEFAULT_LANGUAGE: Language = 'en';
 
 export const THEME_SETTINGS = ['light', 'dark', 'system'] as const;
@@ -22,7 +35,7 @@ export const PREFERENCE_STORAGE_KEYS = {
   iconMode: 'agent-nota-providers:icon-mode',
 } as const;
 
-// 浏览器语言标签可能带地区或书写系统后缀；先精确匹配站点 locale，再按主语言子标签匹配。
+// 浏览器语言标签可能带地区或书写系统后缀；先精确匹配站点 locale，再按中文书写系统/地区或主语言子标签匹配。
 function matchSupportedLanguage(candidate: string): Language | undefined {
   const tag = candidate.trim().toLowerCase();
   if (tag === '') {
@@ -34,9 +47,16 @@ function matchSupportedLanguage(candidate: string): Language | undefined {
     return exact;
   }
 
-  // 中文各变体（zh、zh-Hans、zh-TW）统一落到站点的简体中文资源。
-  const primary = tag.split('-')[0];
+  const subtags = tag.split('-');
+  const primary = subtags[0];
   if (primary === 'zh') {
+    // 显式书写系统优先于地区后缀；未指定书写系统时，台湾、香港、澳门归入繁体中文，其余中文变体归入简体中文。
+    if (subtags.includes('hans')) {
+      return 'zh-CN';
+    }
+    if (subtags.includes('hant') || subtags.includes('tw') || subtags.includes('hk') || subtags.includes('mo')) {
+      return 'zh-Hant';
+    }
     return 'zh-CN';
   }
 

@@ -17,11 +17,21 @@
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           const dark = setting === 'dark' || (setting !== 'light' && prefersDark);
           document.documentElement.classList.toggle('dark', dark);
-          const language = (localStorage.getItem('agent-nota-providers:language') ?? '').trim().toLowerCase();
-          if (language === 'zh-cn') {
-            document.documentElement.lang = 'zh-CN';
-          } else if (language === 'en') {
-            document.documentElement.lang = 'en';
+          const languages = {
+            en: 'en',
+            'zh-cn': 'zh-CN',
+            'zh-hant': 'zh-Hant',
+            ja: 'ja',
+            ko: 'ko',
+            de: 'de',
+            fr: 'fr',
+            it: 'it',
+            es: 'es',
+            pt: 'pt',
+          };
+          const rawLanguage = (localStorage.getItem('agent-nota-providers:language') ?? '').trim().toLowerCase();
+          if (Object.hasOwn(languages, rawLanguage)) {
+            document.documentElement.lang = languages[rawLanguage];
           }
         } catch {
           // 存储不可用时保持默认浅色；挂载后的偏好提供者会重新应用。

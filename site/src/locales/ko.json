@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "저장소",
+    "providersJson": "providers.json",
+    "schema": "Schema",
+    "copied": "복사됨"
+  },
+  "language": {
+    "groupLabel": "언어"
+  },
+  "theme": {
+    "groupLabel": "테마",
+    "light": "라이트",
+    "dark": "다크",
+    "system": "시스템"
+  },
+  "iconMode": {
+    "groupLabel": "아이콘",
+    "color": "컬러",
+    "adaptive": "테마 맞춤"
+  },
+  "home": {
+    "title": "프로바이더 카탈로그",
+    "activeProviders_one": "활성 프로바이더 {{count}}개",
+    "activeProviders_other": "활성 프로바이더 {{count}}개",
+    "resultsSummary": "전체 {{total}}개 중 {{filtered}}개 표시",
+    "searchLabel": "프로바이더 검색",
+    "searchPlaceholder": "이름 또는 ID 검색",
+    "typeGroupLabel": "프로바이더 유형",
+    "typeAll": "전체",
+    "protocolFilterLabel": "프로토콜",
+    "protocolGroupCore": "핵심 프로토콜",
+    "protocolGroupShared": "공용 프로토콜",
+    "protocolClear": "프로토콜 지우기",
+    "countryFilterLabel": "소속 국가",
+    "countryAll": "모든 국가",
+    "countryClear": "국가 필터 지우기",
+    "resetFilters": "필터 초기화",
+    "emptyTitle": "일치하는 프로바이더가 없습니다",
+    "emptyBody": "검색어나 필터를 조정하거나 초기화하여 전체 카탈로그를 확인하세요."
+  },
+  "card": {
+    "endpoints_one": "엔드포인트 {{count}}개",
+    "endpoints_other": "엔드포인트 {{count}}개"
+  },
+  "provider": {
+    "backToCatalog": "카탈로그로 돌아가기",
+    "copyId": "ID 복사",
+    "originCountry": "소속 국가",
+    "visitCn": "중국 사이트 이동",
+    "visitGlobal": "글로벌 사이트 이동",
+    "linksTitle": "링크",
+    "endpointsTitle": "엔드포인트",
+    "endpointGroupCore": "핵심 프로토콜",
+    "endpointGroupShared": "공용 프로토콜",
+    "endpointGroupCustom": "커스텀 엔드포인트",
+    "variablesTitle": "엔드포인트 변수",
+    "variablesHint": "변수를 입력하면 아래의 모든 엔드포인트와 모델 목록 주소가 실시간으로 업데이트됩니다.",
+    "fillExample": "예시 채우기",
+    "clearVariables": "지우기",
+    "template": "템플릿",
+    "modelsTitle": "모델 목록 엔드포인트",
+    "format": "형식",
+    "copyAddress": "주소 복사",
+    "copyTemplate": "템플릿 복사",
+    "iconsTitle": "아이콘 변형",
+    "iconOnLight": "라이트 배경",
+    "iconOnDark": "다크 배경",
+    "iconFallback": "color로 대체됨",
+    "copyIconUrl": "SVG URL 복사",
+    "downloadIcon": "SVG 다운로드",
+    "codeTitle": "원본 데이터 및 연동",
+    "integrationTab": "연동 코드",
+    "copyJson": "JSON 복사",
+    "downloadJson": "JSON 다운로드",
+    "openJson": "정적 JSON 열기",
+    "esmImport": "ESM 가져오기",
+    "staticFetch": "정적 HTTP fetch",
+    "copyCode": "코드 복사",
+    "rawJson": "원본 JSON",
+    "schema": "Provider Schema"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "요청한 경로 또는 프로바이더 ID가 존재하지 않습니다. 보관 처리되었거나 링크가 잘못되었을 수 있습니다.",
+    "backToCatalog": "카탈로그로 돌아가기"
+  },
+  "domain": {
+    "type": {
+      "vendor": "공식 벤더",
+      "relay": "릴레이",
+      "local": "로컬",
+      "decision": "의사결정"
+    },
+    "capability": {
+      "text": "텍스트",
+      "image": "이미지",
+      "audio": "오디오",
+      "video": "비디오",
+      "embedding": "임베딩",
+      "rerank": "리랭크",
+      "decision": "의사결정",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "공식 사이트",
+      "console": "콘솔",
+      "docs": "문서",
+      "api_reference": "API 레퍼런스",
+      "github": "GitHub",
+      "api_keys": "API 키",
+      "billing": "결제",
+      "models": "모델",
+      "pricing": "가격"
+    },
+    "modelsEndpointType": {
+      "default": "기본",
+      "embedding": "임베딩",
+      "image": "이미지",
+      "reranker": "리랭커"
+    }
+  }
+}

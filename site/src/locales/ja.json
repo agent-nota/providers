@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "リポジトリ",
+    "providersJson": "providers.json",
+    "schema": "Schema",
+    "copied": "コピー済み"
+  },
+  "language": {
+    "groupLabel": "言語"
+  },
+  "theme": {
+    "groupLabel": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  },
+  "iconMode": {
+    "groupLabel": "アイコン",
+    "color": "カラー",
+    "adaptive": "テーマ連動"
+  },
+  "home": {
+    "title": "プロバイダー一覧",
+    "activeProviders_one": "有効なプロバイダー {{count}} 件",
+    "activeProviders_other": "有効なプロバイダー {{count}} 件",
+    "resultsSummary": "全 {{total}} 件中 {{filtered}} 件を表示",
+    "searchLabel": "プロバイダーを検索",
+    "searchPlaceholder": "名前または ID で検索",
+    "typeGroupLabel": "プロバイダー種別",
+    "typeAll": "すべて",
+    "protocolFilterLabel": "プロトコル",
+    "protocolGroupCore": "コアプロトコル",
+    "protocolGroupShared": "共通プロトコル",
+    "protocolClear": "プロトコルをクリア",
+    "countryFilterLabel": "提供元の国",
+    "countryAll": "すべての国",
+    "countryClear": "国フィルターをクリア",
+    "resetFilters": "フィルターをリセット",
+    "emptyTitle": "一致するプロバイダーがありません",
+    "emptyBody": "検索語やフィルターを調整するか、リセットして全一覧を表示してください。"
+  },
+  "card": {
+    "endpoints_one": "{{count}} エンドポイント",
+    "endpoints_other": "{{count}} エンドポイント"
+  },
+  "provider": {
+    "backToCatalog": "一覧に戻る",
+    "copyId": "ID をコピー",
+    "originCountry": "提供元の国",
+    "visitCn": "中国サイトへ",
+    "visitGlobal": "グローバルサイトへ",
+    "linksTitle": "リンク",
+    "endpointsTitle": "エンドポイント",
+    "endpointGroupCore": "コアプロトコル",
+    "endpointGroupShared": "共通プロトコル",
+    "endpointGroupCustom": "カスタムエンドポイント",
+    "variablesTitle": "エンドポイント変数",
+    "variablesHint": "変数を入力すると、以下のすべてのエンドポイントとモデル一覧 URL がリアルタイムに更新されます。",
+    "fillExample": "例を入力",
+    "clearVariables": "クリア",
+    "template": "テンプレート",
+    "modelsTitle": "モデル一覧エンドポイント",
+    "format": "形式",
+    "copyAddress": "URL をコピー",
+    "copyTemplate": "テンプレートをコピー",
+    "iconsTitle": "アイコンバリエーション",
+    "iconOnLight": "ライト背景",
+    "iconOnDark": "ダーク背景",
+    "iconFallback": "color にフォールバック",
+    "copyIconUrl": "SVG URL をコピー",
+    "downloadIcon": "SVG をダウンロード",
+    "codeTitle": "生データと連携",
+    "integrationTab": "連携スニペット",
+    "copyJson": "JSON をコピー",
+    "downloadJson": "JSON をダウンロード",
+    "openJson": "静的 JSON を開く",
+    "esmImport": "ESM インポート",
+    "staticFetch": "静的 HTTP fetch",
+    "copyCode": "コードをコピー",
+    "rawJson": "生 JSON",
+    "schema": "Provider Schema"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "指定されたパスまたはプロバイダー ID は存在しません。アーカイブ済みか、リンクが誤っている可能性があります。",
+    "backToCatalog": "一覧に戻る"
+  },
+  "domain": {
+    "type": {
+      "vendor": "公式ベンダー",
+      "relay": "リレー",
+      "local": "ローカル",
+      "decision": "意思決定"
+    },
+    "capability": {
+      "text": "テキスト",
+      "image": "画像",
+      "audio": "音声",
+      "video": "動画",
+      "embedding": "埋め込み",
+      "rerank": "リランク",
+      "decision": "意思決定",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "公式サイト",
+      "console": "コンソール",
+      "docs": "ドキュメント",
+      "api_reference": "API リファレンス",
+      "github": "GitHub",
+      "api_keys": "API キー",
+      "billing": "請求",
+      "models": "モデル一覧",
+      "pricing": "料金"
+    },
+    "modelsEndpointType": {
+      "default": "デフォルト",
+      "embedding": "埋め込み",
+      "image": "画像",
+      "reranker": "リランカー"
+    }
+  }
+}

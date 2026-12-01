@@ -7,7 +7,7 @@ import { SegmentedControl, type SegmentedOption } from '@/components/segmented-c
 import { buttonVariants } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { resolveStaticMirrorUrl } from '@/lib/catalog';
-import { SUPPORTED_LANGUAGES, type ThemeSetting } from '@/lib/preferences';
+import { LANGUAGE_LABELS, SUPPORTED_LANGUAGES, type ThemeSetting } from '@/lib/preferences';
 
 const base = import.meta.env.BASE_URL;
 const navLinkClass = buttonVariants({ variant: 'ghost', size: 'sm' });
@@ -16,10 +16,10 @@ export function TopBar() {
   const { t } = useTranslation();
   const { language, setLanguage, themeSetting, setThemeSetting } = usePreferences();
 
-  // 语言名按当前界面语言展示；新增语言只需扩充 SUPPORTED_LANGUAGES 与各 locale 的 language 词条。
+  // 语言名统一以各自母语名称展示，切错语言时也能直接辨认。
   const languageOptions = SUPPORTED_LANGUAGES.map((code) => ({
     value: code,
-    label: t(`language.${code}`),
+    label: LANGUAGE_LABELS[code],
   }));
 
   const themeOptions: SegmentedOption<ThemeSetting>[] = [

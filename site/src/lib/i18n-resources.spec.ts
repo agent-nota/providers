@@ -10,6 +10,7 @@ import {
   KNOWN_SHARED_PROTOCOLS,
   PROVIDER_TYPES,
 } from './catalog';
+import i18n from './i18n';
 import { domainLabel, resources, type DomainLabelNamespace } from './i18n-resources';
 import { SUPPORTED_LANGUAGES } from './preferences';
 
@@ -64,11 +65,19 @@ describe('controlled domain labels', () => {
     expect(domainLabel('en', 'modelsEndpointType', 'embedding')).toBe('Embeddings');
   });
 
-  it('keeps protocol names readable in both languages', () => {
-    expect(domainLabel('zh-CN', 'protocol', 'openai_chat_completions')).toBe('OpenAI Chat Completions');
-    expect(domainLabel('en', 'protocol', 'openai_chat_completions')).toBe('OpenAI Chat Completions');
-    expect(domainLabel('zh-CN', 'protocol', 'google_generate_content')).toBe('Google generateContent');
-    expect(domainLabel('en', 'protocol', 'google_interactions')).toBe('Google Interactions');
+  it('keeps protocol and format names identical across every supported language', () => {
+    for (const language of SUPPORTED_LANGUAGES) {
+      for (const protocol of KNOWN_PROTOCOLS) {
+        expect(domainLabel(language, 'protocol', protocol), `${language} protocol.${protocol}`).toBe(
+          domainLabel('en', 'protocol', protocol)
+        );
+      }
+      for (const format of KNOWN_FORMATS) {
+        expect(domainLabel(language, 'format', format), `${language} format.${format}`).toBe(
+          domainLabel('en', 'format', format)
+        );
+      }
+    }
   });
 
   it('shows unknown keys as-is so future schema additions degrade gracefully', () => {
@@ -104,15 +113,43 @@ describe('schema alignment', () => {
 });
 
 describe('ui resources', () => {
-  it('defines the same UI key paths in every supported language', () => {
-    const paths = (value: object, prefix = ''): string[] =>
-      Object.entries(value).flatMap(([key, child]) =>
-        typeof child === 'string' ? [`${prefix}${key}`] : paths(child as object, `${prefix}${key}.`)
-      );
+  const flatten = (value: object, prefix = ''): Array<[string, string]> =>
+    Object.entries(value).flatMap(([key, child]) =>
+      typeof child === 'string' ? [[`${prefix}${key}`, child]] : flatten(child as object, `${prefix}${key}.`)
+    );
 
-    const englishKeys = paths(resources.en.translation).sort();
+  const placeholders = (text: string): string[] => [...text.matchAll(/\{\{[^}]+\}\}/g)].map(([token]) => token).sort();
+
+  it('defines the same non-empty UI keys and interpolation placeholders in every supported language', () => {
+    const englishEntries = flatten(resources.en.translation);
+    const englishKeys = englishEntries.map(([key]) => key).sort();
+    const englishPlaceholders = new Map(englishEntries.map(([key, value]) => [key, placeholders(value)]));
+
     for (const language of SUPPORTED_LANGUAGES) {
-      expect(paths(resources[language].translation).sort(), language).toEqual(englishKeys);
+      const entries = flatten(resources[language].translation);
+      expect(entries.map(([key]) => key).sort(), language).toEqual(englishKeys);
+
+      for (const [key, value] of entries) {
+        expect(value.trim().length, `${language} ${key}`).toBeGreaterThan(0);
+        expect(placeholders(value), `${language} ${key}`).toEqual(englishPlaceholders.get(key));
+      }
+    }
+  });
+
+  it('resolves translations and plural forms via i18next for every supported language', async () => {
+    for (const language of SUPPORTED_LANGUAGES) {
+      await i18n.changeLanguage(language);
+      expect(i18n.t('home.title'), language).toBe(resources[language].translation.home.title);
+      expect(i18n.t('card.endpoints', { count: 1 }), `${language} count=1`).toContain('1');
+      expect(i18n.t('card.endpoints', { count: 2 }), `${language} count=2`).toContain('2');
+    }
+  });
+
+  it('keeps the inline language map in site/index.html aligned with SUPPORTED_LANGUAGES', () => {
+    const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+
+    for (const language of SUPPORTED_LANGUAGES) {
+      expect(html, language).toContain(`'${language}'`);
     }
   });
 });

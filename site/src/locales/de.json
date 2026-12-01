@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "Repository",
+    "providersJson": "providers.json",
+    "schema": "Schema",
+    "copied": "Kopiert"
+  },
+  "language": {
+    "groupLabel": "Sprache"
+  },
+  "theme": {
+    "groupLabel": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "iconMode": {
+    "groupLabel": "Symbole",
+    "color": "Farbig",
+    "adaptive": "Adaptiv"
+  },
+  "home": {
+    "title": "Provider-Katalog",
+    "activeProviders_one": "{{count}} aktiver Provider",
+    "activeProviders_other": "{{count}} aktive Provider",
+    "resultsSummary": "{{filtered}} von {{total}} aktiven Providern angezeigt",
+    "searchLabel": "Provider durchsuchen",
+    "searchPlaceholder": "Name oder ID suchen",
+    "typeGroupLabel": "Provider-Typ",
+    "typeAll": "Alle",
+    "protocolFilterLabel": "Protokolle",
+    "protocolGroupCore": "Kernprotokolle",
+    "protocolGroupShared": "Gemeinsame Protokolle",
+    "protocolClear": "Protokolle zurücksetzen",
+    "countryFilterLabel": "Herkunftsland",
+    "countryAll": "Alle Länder",
+    "countryClear": "Länderfilter löschen",
+    "resetFilters": "Filter zurücksetzen",
+    "emptyTitle": "Keine passenden Provider",
+    "emptyBody": "Passe Suche oder Filter an oder setze sie zurück, um den gesamten Katalog anzuzeigen."
+  },
+  "card": {
+    "endpoints_one": "{{count}} Endpunkt",
+    "endpoints_other": "{{count}} Endpunkte"
+  },
+  "provider": {
+    "backToCatalog": "Zurück zum Katalog",
+    "copyId": "ID kopieren",
+    "originCountry": "Herkunftsland",
+    "visitCn": "CN-Website öffnen",
+    "visitGlobal": "Global-Website öffnen",
+    "linksTitle": "Links",
+    "endpointsTitle": "Endpunkte",
+    "endpointGroupCore": "Kernprotokolle",
+    "endpointGroupShared": "Gemeinsame Protokolle",
+    "endpointGroupCustom": "Eigene Endpunkte",
+    "variablesTitle": "Endpunkt-Variablen",
+    "variablesHint": "Fülle Variablen aus, um alle untenstehenden Endpunkt- und Modelllisten-Adressen in Echtzeit zu aktualisieren.",
+    "fillExample": "Beispiel verwenden",
+    "clearVariables": "Leeren",
+    "template": "Vorlage",
+    "modelsTitle": "Modelllisten-Endpunkte",
+    "format": "Format",
+    "copyAddress": "Adresse kopieren",
+    "copyTemplate": "Vorlage kopieren",
+    "iconsTitle": "Symbolvarianten",
+    "iconOnLight": "Auf Hell",
+    "iconOnDark": "Auf Dunkel",
+    "iconFallback": "Fallback auf color",
+    "copyIconUrl": "SVG-URL kopieren",
+    "downloadIcon": "SVG herunterladen",
+    "codeTitle": "Rohdaten & Integration",
+    "integrationTab": "Integrations-Snippets",
+    "copyJson": "JSON kopieren",
+    "downloadJson": "JSON herunterladen",
+    "openJson": "Statisches JSON öffnen",
+    "esmImport": "ESM-Import",
+    "staticFetch": "Statischer HTTP-Fetch",
+    "copyCode": "Code kopieren",
+    "rawJson": "Roh-JSON",
+    "schema": "Provider Schema"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Der Pfad oder die Provider-ID existiert nicht. Der Eintrag wurde möglicherweise archiviert oder der Link ist fehlerhaft.",
+    "backToCatalog": "Zurück zum Katalog"
+  },
+  "domain": {
+    "type": {
+      "vendor": "Anbieter",
+      "relay": "Relay",
+      "local": "Lokal",
+      "decision": "Entscheidung"
+    },
+    "capability": {
+      "text": "Text",
+      "image": "Bild",
+      "audio": "Audio",
+      "video": "Video",
+      "embedding": "Embedding",
+      "rerank": "Rerank",
+      "decision": "Entscheidung",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "Website",
+      "console": "Konsole",
+      "docs": "Dokumentation",
+      "api_reference": "API-Referenz",
+      "github": "GitHub",
+      "api_keys": "API-Schlüssel",
+      "billing": "Abrechnung",
+      "models": "Modelle",
+      "pricing": "Preise"
+    },
+    "modelsEndpointType": {
+      "default": "Standard",
+      "embedding": "Embeddings",
+      "image": "Bilder",
+      "reranker": "Reranker"
+    }
+  }
+}

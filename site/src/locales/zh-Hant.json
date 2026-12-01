@@ -1,0 +1,142 @@
+{
+  "common": {
+    "repository": "儲存庫",
+    "providersJson": "providers.json",
+    "schema": "Schema",
+    "copied": "已複製"
+  },
+  "language": {
+    "groupLabel": "語言"
+  },
+  "theme": {
+    "groupLabel": "主題",
+    "light": "淺色",
+    "dark": "深色",
+    "system": "跟隨系統"
+  },
+  "iconMode": {
+    "groupLabel": "圖示",
+    "color": "彩色",
+    "adaptive": "跟隨主題"
+  },
+  "home": {
+    "title": "Provider 目錄",
+    "activeProviders_one": "共 {{count}} 個活躍 Provider",
+    "activeProviders_other": "共 {{count}} 個活躍 Provider",
+    "resultsSummary": "顯示 {{filtered}} / {{total}} 個活躍 Provider",
+    "searchLabel": "搜尋 Provider",
+    "searchPlaceholder": "搜尋名稱或識別碼",
+    "typeGroupLabel": "Provider 類型",
+    "typeAll": "全部",
+    "protocolFilterLabel": "協定",
+    "protocolGroupCore": "核心協定",
+    "protocolGroupShared": "跨廠商通用協定",
+    "protocolClear": "清除協定",
+    "countryFilterLabel": "廠商所屬國",
+    "countryAll": "全部國家",
+    "countryClear": "清除國家篩選",
+    "resetFilters": "重設篩選",
+    "emptyTitle": "沒有符合的 Provider",
+    "emptyBody": "調整搜尋關鍵字或篩選條件，或直接重設以瀏覽完整目錄。"
+  },
+  "card": {
+    "endpoints_one": "{{count}} 個端點",
+    "endpoints_other": "{{count}} 個端點"
+  },
+  "provider": {
+    "backToCatalog": "返回目錄",
+    "copyId": "複製識別碼",
+    "originCountry": "廠商所屬國",
+    "visitCn": "前往中國站",
+    "visitGlobal": "前往國際站",
+    "linksTitle": "連結",
+    "endpointsTitle": "端點",
+    "endpointGroupCore": "核心協定",
+    "endpointGroupShared": "跨廠商通用協定",
+    "endpointGroupCustom": "自訂端點",
+    "variablesTitle": "端點變數",
+    "variablesHint": "填寫變數後，下方所有端點與模型列表網址會即時更新。",
+    "fillExample": "填入範例",
+    "clearVariables": "清空",
+    "template": "範本",
+    "modelsTitle": "模型列表端點",
+    "format": "格式",
+    "copyAddress": "複製網址",
+    "copyTemplate": "複製範本",
+    "iconsTitle": "圖示變體",
+    "iconOnLight": "淺色底板",
+    "iconOnDark": "深色底板",
+    "iconFallback": "回退自 color",
+    "copyIconUrl": "複製 SVG 網址",
+    "downloadIcon": "下載 SVG",
+    "codeTitle": "原始資料與整合",
+    "integrationTab": "整合程式碼",
+    "copyJson": "複製 JSON",
+    "downloadJson": "下載 JSON",
+    "openJson": "開啟靜態 JSON",
+    "esmImport": "ESM 匯入",
+    "staticFetch": "靜態 HTTP fetch",
+    "copyCode": "複製程式碼",
+    "rawJson": "原始 JSON",
+    "schema": "Provider Schema"
+  },
+  "notFound": {
+    "title": "頁面不存在",
+    "description": "存取的路徑或 Provider 識別碼不存在，可能已被歸檔或連結有誤。",
+    "backToCatalog": "返回目錄"
+  },
+  "domain": {
+    "type": {
+      "vendor": "官方廠商",
+      "relay": "中轉服務",
+      "local": "本地服務",
+      "decision": "決策型服務"
+    },
+    "capability": {
+      "text": "文字",
+      "image": "圖片",
+      "audio": "音訊",
+      "video": "影片",
+      "embedding": "向量嵌入",
+      "rerank": "重排",
+      "decision": "決策",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "官網",
+      "console": "主控台",
+      "docs": "文件",
+      "api_reference": "API 參考",
+      "github": "GitHub",
+      "api_keys": "API Key",
+      "billing": "帳單",
+      "models": "模型目錄",
+      "pricing": "價格"
+    },
+    "modelsEndpointType": {
+      "default": "預設",
+      "embedding": "向量嵌入",
+      "image": "圖像",
+      "reranker": "重排"
+    }
+  }
+}

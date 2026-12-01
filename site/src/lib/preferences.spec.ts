@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_LANGUAGE,
+  LANGUAGE_LABELS,
+  SUPPORTED_LANGUAGES,
   detectLanguage,
   normalizeIconMode,
   normalizeLanguage,
@@ -9,20 +11,56 @@ import {
   resolveTheme,
 } from './preferences';
 
+describe('supported languages', () => {
+  it('exposes the expected order and native labels for every supported locale', () => {
+    expect(SUPPORTED_LANGUAGES).toEqual(['en', 'zh-CN', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'it', 'es', 'pt']);
+    expect(LANGUAGE_LABELS).toEqual({
+      en: 'English',
+      'zh-CN': '简体中文',
+      'zh-Hant': '繁體中文',
+      ja: '日本語',
+      ko: '한국어',
+      de: 'Deutsch',
+      fr: 'Français',
+      it: 'Italiano',
+      es: 'Español',
+      pt: 'Português',
+    });
+  });
+});
+
 describe('detectLanguage', () => {
   it('prefers the first browser language that the site supports', () => {
     expect(detectLanguage(['zh-Hans-CN', 'en-US'])).toBe('zh-CN');
     expect(detectLanguage(['en-GB', 'zh-CN'])).toBe('en');
+    expect(detectLanguage(['ru-RU', 'ja-JP', 'en-US'])).toBe('ja');
   });
 
-  it('maps any Chinese or English tag to its supported locale without case sensitivity', () => {
+  it('distinguishes Simplified and Traditional Chinese tags by script or region', () => {
     expect(detectLanguage(['ZH-cn'])).toBe('zh-CN');
     expect(detectLanguage(['zh'])).toBe('zh-CN');
+    expect(detectLanguage(['zh-SG'])).toBe('zh-CN');
+    expect(detectLanguage(['zh-Hans-HK'])).toBe('zh-CN');
+    expect(detectLanguage(['zh-Hant'])).toBe('zh-Hant');
+    expect(detectLanguage(['zh-Hant-TW'])).toBe('zh-Hant');
+    expect(detectLanguage(['zh-TW'])).toBe('zh-Hant');
+    expect(detectLanguage(['zh-HK'])).toBe('zh-Hant');
+    expect(detectLanguage(['zh-MO'])).toBe('zh-Hant');
+  });
+
+  it('maps regional variants of every other supported language by primary subtag', () => {
     expect(detectLanguage(['en'])).toBe('en');
+    expect(detectLanguage(['ja-JP'])).toBe('ja');
+    expect(detectLanguage(['ko-KR'])).toBe('ko');
+    expect(detectLanguage(['de-DE'])).toBe('de');
+    expect(detectLanguage(['fr-CA'])).toBe('fr');
+    expect(detectLanguage(['it-CH'])).toBe('it');
+    expect(detectLanguage(['es-MX'])).toBe('es');
+    expect(detectLanguage(['pt-BR'])).toBe('pt');
   });
 
   it('falls back to the default language when no candidate is supported', () => {
-    expect(detectLanguage(['de-DE', 'fr-FR'])).toBe(DEFAULT_LANGUAGE);
+    expect(detectLanguage(['ru-RU', 'ar-SA'])).toBe(DEFAULT_LANGUAGE);
     expect(detectLanguage([])).toBe(DEFAULT_LANGUAGE);
   });
 });
@@ -31,12 +69,17 @@ describe('normalizeLanguage', () => {
   it('accepts only the exact supported locales, case-insensitively', () => {
     expect(normalizeLanguage('zh-CN')).toBe('zh-CN');
     expect(normalizeLanguage('zh-cn')).toBe('zh-CN');
+    expect(normalizeLanguage('zh-hant')).toBe('zh-Hant');
     expect(normalizeLanguage('EN')).toBe('en');
+    expect(normalizeLanguage('JA')).toBe('ja');
+    expect(normalizeLanguage('fr')).toBe('fr');
+    expect(normalizeLanguage('pt')).toBe('pt');
   });
 
   it('rejects unsupported or empty stored values', () => {
-    expect(normalizeLanguage('fr')).toBeUndefined();
+    expect(normalizeLanguage('ru')).toBeUndefined();
     expect(normalizeLanguage('zh-TW')).toBeUndefined();
+    expect(normalizeLanguage('pt-BR')).toBeUndefined();
     expect(normalizeLanguage('')).toBeUndefined();
     expect(normalizeLanguage(null)).toBeUndefined();
   });
@@ -45,12 +88,14 @@ describe('normalizeLanguage', () => {
 describe('resolveInitialLanguage', () => {
   it('lets a valid stored preference win over browser detection', () => {
     expect(resolveInitialLanguage('zh-CN', ['en-US'])).toBe('zh-CN');
+    expect(resolveInitialLanguage('zh-Hant', ['zh-CN'])).toBe('zh-Hant');
     expect(resolveInitialLanguage('en', ['zh-CN'])).toBe('en');
   });
 
   it('detects from the browser when the stored value is missing or invalid', () => {
     expect(resolveInitialLanguage(null, ['zh-CN'])).toBe('zh-CN');
-    expect(resolveInitialLanguage('fr', ['en-GB'])).toBe('en');
+    expect(resolveInitialLanguage(null, ['zh-TW'])).toBe('zh-Hant');
+    expect(resolveInitialLanguage('ru', ['en-GB'])).toBe('en');
   });
 });
 
