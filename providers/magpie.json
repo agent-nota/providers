@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "magpie",
+  "name": "Magpie",
+  "description": "Local and self-hosted multi-protocol AI gateway pooling subscriptions, API keys, and local models.",
+  "type": "local",
+  "capabilities": ["text", "image", "audio", "video", "embedding", "rerank", "decision"],
+  "icon": {
+    "color": "icons/magpie/color.svg",
+    "light": "icons/magpie/light.svg",
+    "dark": "icons/magpie/dark.svg"
+  },
+  "links": {
+    "official": "https://usemagpie.ai",
+    "docs": "https://usemagpie.ai/docs/start",
+    "api_reference": "https://usemagpie.ai/docs/integrate",
+    "github": "https://github.com/yetone/magpie"
+  },
+  "endpoints": {
+    "anthropic_messages": "http://localhost:3425",
+    "openai_responses": "http://localhost:3425/v1",
+    "openai_chat_completions": "http://localhost:3425/v1",
+    "google_generate_content": "http://localhost:3425/v1beta"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "http://localhost:3425/v1",
+    "openai_images_generations": "http://localhost:3425/v1",
+    "openai_audio_speech": "http://localhost:3425/v1",
+    "openai_audio_transcriptions": "http://localhost:3425/v1",
+    "cohere_rerank": "http://localhost:3425/v1",
+    "system_one": "http://localhost:3425/v1"
+  },
+  "custom_endpoints": {
+    "magpie_videos": "http://localhost:3425/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "http://localhost:3425/v1/models",
+      "format": "openai"
+    },
+    "embedding": {
+      "url": "http://localhost:3425/v1/models?kind=embedding",
+      "format": "openai"
+    },
+    "image": {
+      "url": "http://localhost:3425/v1/models?kind=image",
+      "format": "openai"
+    },
+    "reranker": {
+      "url": "http://localhost:3425/v1/models?kind=rerank",
+      "format": "openai"
+    }
+  }
+}

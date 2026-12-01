@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "siliconflow_global",
+  "name": "SiliconFlow (Global)",
+  "description": "International multi-provider model inference and aggregation cloud from SiliconFlow.",
+  "type": "relay",
+  "capabilities": ["text", "image", "audio", "video", "embedding", "rerank"],
+  "origin_country": "cn",
+  "icon": {
+    "color": "icons/siliconflow/color.svg",
+    "light": "icons/siliconflow/light.svg",
+    "dark": "icons/siliconflow/dark.svg"
+  },
+  "links": {
+    "official": "https://www.siliconflow.com",
+    "console": "https://cloud.siliconflow.com",
+    "docs": "https://docs.siliconflow.com",
+    "github": "https://github.com/siliconflow",
+    "api_keys": "https://cloud.siliconflow.com/account/ak",
+    "models": "https://cloud.siliconflow.com/models",
+    "pricing": "https://www.siliconflow.com/pricing"
+  },
+  "endpoints": {
+    "anthropic_messages": "https://api.siliconflow.com",
+    "openai_chat_completions": "https://api.siliconflow.com/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.siliconflow.com/v1",
+    "openai_images_generations": "https://api.siliconflow.com/v1",
+    "openai_audio_speech": "https://api.siliconflow.com/v1",
+    "openai_audio_transcriptions": "https://api.siliconflow.com/v1",
+    "cohere_rerank": "https://api.siliconflow.com/v1"
+  },
+  "custom_endpoints": {
+    "siliconflow_videos": "https://api.siliconflow.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://api.siliconflow.com/v1/models",
+      "format": "openai"
+    },
+    "embedding": {
+      "url": "https://api.siliconflow.com/v1/models?sub_type=embedding",
+      "format": "openai"
+    },
+    "image": {
+      "url": "https://api.siliconflow.com/v1/models?type=image",
+      "format": "openai"
+    },
+    "reranker": {
+      "url": "https://api.siliconflow.com/v1/models?sub_type=reranker",
+      "format": "openai"
+    }
+  }
+}

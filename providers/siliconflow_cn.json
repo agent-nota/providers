@@ -1,8 +1,8 @@
 {
   "$schema": "../schema/provider.schema.json",
-  "id": "siliconflow",
-  "name": "SiliconFlow",
-  "description": "Multi-provider model inference and aggregation cloud from SiliconFlow.",
+  "id": "siliconflow_cn",
+  "name": "SiliconFlow (CN)",
+  "description": "Multi-provider model inference and aggregation cloud from SiliconFlow in China.",
   "type": "relay",
   "capabilities": ["text", "image", "audio", "video", "embedding", "rerank"],
   "origin_country": "cn",
