@@ -26,6 +26,7 @@
     "resultsSummary": "显示 {{filtered}} / {{total}} 个活跃 Provider",
     "searchLabel": "搜索 Provider",
     "searchPlaceholder": "搜索名称或标识",
+    "searchClear": "清除搜索",
     "typeGroupLabel": "Provider 类型",
     "typeAll": "全部",
     "protocolFilterLabel": "协议",

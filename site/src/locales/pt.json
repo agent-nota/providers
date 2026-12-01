@@ -27,6 +27,7 @@
     "resultsSummary": "Exibindo {{filtered}} de {{total}} provedores ativos",
     "searchLabel": "Buscar provedores",
     "searchPlaceholder": "Buscar por nome ou ID",
+    "searchClear": "Limpar busca",
     "typeGroupLabel": "Tipo de provedor",
     "typeAll": "Todos",
     "protocolFilterLabel": "Protocolos",

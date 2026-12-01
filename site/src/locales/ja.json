@@ -26,6 +26,7 @@
     "resultsSummary": "全 {{total}} 件中 {{filtered}} 件を表示",
     "searchLabel": "プロバイダーを検索",
     "searchPlaceholder": "名前または ID で検索",
+    "searchClear": "検索をクリア",
     "typeGroupLabel": "プロバイダー種別",
     "typeAll": "すべて",
     "protocolFilterLabel": "プロトコル",

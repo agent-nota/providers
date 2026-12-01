@@ -26,6 +26,7 @@
     "resultsSummary": "顯示 {{filtered}} / {{total}} 個活躍 Provider",
     "searchLabel": "搜尋 Provider",
     "searchPlaceholder": "搜尋名稱或識別碼",
+    "searchClear": "清除搜尋",
     "typeGroupLabel": "Provider 類型",
     "typeAll": "全部",
     "protocolFilterLabel": "協定",

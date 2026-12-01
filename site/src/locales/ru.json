@@ -28,6 +28,7 @@
     "resultsSummary": "Показано {{filtered}} из {{total}} активных провайдеров",
     "searchLabel": "Поиск провайдеров",
     "searchPlaceholder": "Поиск по названию или ID",
+    "searchClear": "Очистить поиск",
     "typeGroupLabel": "Тип провайдера",
     "typeAll": "Все",
     "protocolFilterLabel": "Протоколы",

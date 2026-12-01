@@ -26,6 +26,7 @@
     "resultsSummary": "Showing {{filtered}} of {{total}} active Providers",
     "searchLabel": "Search Providers",
     "searchPlaceholder": "Search name or id",
+    "searchClear": "Clear search",
     "typeGroupLabel": "Provider type",
     "typeAll": "All",
     "protocolFilterLabel": "Protocols",

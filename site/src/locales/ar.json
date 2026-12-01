@@ -30,6 +30,7 @@
     "resultsSummary": "عرض {{filtered}} من أصل {{total}} مزوّد نشط",
     "searchLabel": "البحث عن المزوّدين",
     "searchPlaceholder": "ابحث بالاسم أو المعرّف",
+    "searchClear": "مسح البحث",
     "typeGroupLabel": "نوع المزوّد",
     "typeAll": "الكل",
     "protocolFilterLabel": "البروتوكولات",

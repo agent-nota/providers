@@ -54,6 +54,7 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
 
   const [searchDraft, setSearchDraft] = useState(filters.search);
   const committedSearch = useRef(filters.search);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const protocolTriggerRef = useRef<HTMLButtonElement>(null);
   const countryTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -117,6 +118,14 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
     onChange({ ...filters, protocols });
   };
 
+  // 清除按钮随输入内容卸载，先把待提交的值置空再清空草稿，避免防抖回写旧搜索词。
+  const clearSearch = () => {
+    committedSearch.current = '';
+    setSearchDraft('');
+    onChange({ ...filters, search: '' });
+    searchInputRef.current?.focus();
+  };
+
   // 清除按钮随选中状态卸载，先把焦点还给触发器，避免键盘操作后焦点落回页面根节点。
   const clearProtocols = () => {
     onChange({ ...filters, protocols: [] });
@@ -131,20 +140,37 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
   return (
     <div className="sticky top-0 z-30 border-b border-neutral-200/80 bg-neutral-50 dark:border-neutral-800/80 dark:bg-neutral-950 sm:top-14 sm:z-10">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-2 px-4 py-2 sm:px-6">
-        <label className="relative min-w-0 flex-1 basis-56 sm:max-w-xs">
-          <span className="sr-only">{t('home.searchLabel')}</span>
+        <div className="relative min-w-0 flex-1 basis-56 sm:max-w-xs">
+          <label htmlFor="catalog-search" className="sr-only">
+            {t('home.searchLabel')}
+          </label>
           <Search
             className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-neutral-400"
             aria-hidden="true"
           />
           <Input
+            id="catalog-search"
+            ref={searchInputRef}
             type="search"
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
             placeholder={t('home.searchPlaceholder')}
-            className="h-8 pe-2 ps-8 text-xs"
+            className={cn('h-8 ps-8 text-xs', searchDraft === '' ? 'pe-2' : 'pe-8')}
           />
-        </label>
+          {searchDraft !== '' && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t('home.searchClear')}
+              title={t('home.searchClear')}
+              onClick={clearSearch}
+              className="absolute top-1 end-1.5 text-muted-foreground"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </Button>
+          )}
+        </div>
 
         <div className="max-w-full overflow-x-auto">
           <SegmentedControl

@@ -27,6 +27,7 @@
     "resultsSummary": "Visualizzazione di {{filtered}} su {{total}} provider attivi",
     "searchLabel": "Cerca provider",
     "searchPlaceholder": "Cerca nome o ID",
+    "searchClear": "Cancella ricerca",
     "typeGroupLabel": "Tipo di provider",
     "typeAll": "Tutti",
     "protocolFilterLabel": "Protocolli",

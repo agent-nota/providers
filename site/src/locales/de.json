@@ -26,6 +26,7 @@
     "resultsSummary": "{{filtered}} von {{total}} aktiven Providern angezeigt",
     "searchLabel": "Provider durchsuchen",
     "searchPlaceholder": "Name oder ID suchen",
+    "searchClear": "Suche löschen",
     "typeGroupLabel": "Provider-Typ",
     "typeAll": "Alle",
     "protocolFilterLabel": "Protokolle",
