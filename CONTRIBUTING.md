@@ -127,12 +127,13 @@ Local release helper scripts:
 
 Automated releases run in [release.yml](.github/workflows/release.yml) on pushes to `main` using `changesets/action@v2`:
 
-1. When pending changesets exist on `main`, the workflow creates or updates a `Version Packages` pull request with the version bump and generated `CHANGELOG.md` entries.
-2. When you merge the `Version Packages` pull request, the workflow runs `pnpm run check`, `pnpm test`, and `pnpm run build`, packs the package tarball, publishes `@agent-nota/providers` to npm via Trusted Publishing (OIDC), creates the `@agent-nota/providers@<version>` tag and GitHub Release, and calls [pages.yml](.github/workflows/pages.yml) to deploy the site.
+1. When pending changesets exist on `main`, the workflow creates or updates a release pull request titled `chore(release): version packages` with the version bump and generated `CHANGELOG.md` entries. The release branch commit uses the same message. Squash-merging the pull request keeps the commit subject on `main` in Conventional Commits form.
+2. When you merge the release pull request, the workflow runs `pnpm run check`, `pnpm test`, and `pnpm run build`, packs the package tarball, publishes `@agent-nota/providers` to npm via Trusted Publishing (OIDC), creates the `@agent-nota/providers@<version>` tag and GitHub Release, and calls [pages.yml](.github/workflows/pages.yml) to deploy the site.
 3. Placeholder version `0.0.0` is skipped by automated publishing so pushes to `main` before the first versioned release don't publish `0.0.0`.
 
 Complete these settings before the first automated release:
 
+- GitHub organization and personal settings: create a fine-grained personal access token with resource owner `agent-nota`, repository access **All repositories**, and permissions `contents: write` and `pull-requests: write`. Store it as the `CHANGESETS_TOKEN` organization secret under Organization settings → Secrets and variables → Actions with visibility **All repositories**. The version job creates the release pull request with this token, because pull requests created with the default `GITHUB_TOKEN` do not trigger workflows.
 - GitHub Settings → Actions → General → Workflow permissions: enable **Allow GitHub Actions to create and approve pull requests**.
 - npm package settings for `@agent-nota/providers` → Trusted Publisher: link GitHub repository `agent-nota/providers` and workflow filename `release.yml`. Because npm requires a package to exist before you configure a Trusted Publisher, perform the initial publish to create the package on npm first.
 

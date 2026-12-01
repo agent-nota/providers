@@ -76,6 +76,10 @@ jobs:
 
       - name: Version packages
         uses: changesets/action/version@v2
+        with:
+          github-token: ${{ secrets.CHANGESETS_TOKEN }}
+          commit-message: 'chore(release): version packages'
+          pr-title: 'chore(release): version packages'
 
   pack:
     # Skip placeholder 0.0.0 so pushes to main before the first versioned release do not publish 0.0.0.
