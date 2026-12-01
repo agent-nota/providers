@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![npm 版本](https://img.shields.io/npm/v/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![npm 月下载量](https://img.shields.io/npm/dm/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![npm 解包体积](https://img.shields.io/npm/unpacked-size/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![许可](https://img.shields.io/npm/l/@agent-nota/providers)](LICENSE)
+
 面向 AI Agent 与开发者工具的模型服务元数据。把分散在各厂商文档里的接入信息整理成结构化、机器可读的数据，供 CLI、IDE、Agent 和其他工具直接消费。
 
 ## 数据内容

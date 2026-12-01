@@ -2,6 +2,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![npm version](https://img.shields.io/npm/v/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![npm downloads](https://img.shields.io/npm/dm/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![npm unpacked size](https://img.shields.io/npm/unpacked-size/@agent-nota/providers)](https://www.npmjs.com/package/@agent-nota/providers) [![license](https://img.shields.io/npm/l/@agent-nota/providers)](LICENSE)
+
 Model service metadata for AI agents and developer tools. It turns access details scattered across vendor documentation into structured, machine-readable data that CLIs, IDEs, agents, and other tools can consume directly.
 
 ## What the data covers
