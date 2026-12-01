@@ -82,6 +82,21 @@ body {
   line-height: 1.25rem;
 }
 
+/* 行号由 Shiki transformer 逐行输出；固定宽度让多位数行号对齐，且不参与复制。 */
+.code-surface .line-number {
+  display: inline-block;
+  width: 3ch;
+  margin-right: 0.75em;
+  color: var(--color-neutral-400);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+
+.dark .code-surface .line-number {
+  color: var(--color-neutral-600);
+}
+
 .shiki,
 .shiki span {
   color: var(--shiki-light);

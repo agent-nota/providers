@@ -78,7 +78,7 @@ export function ProviderCodePanel({ entry }: { entry: ProviderEntry }) {
                   </a>
                 </div>
               </div>
-              <CodeBlock code={json.trimEnd()} language="json" />
+              <CodeBlock code={json.trimEnd()} language="json" lineNumbers />
             </div>
           </TabsContent>
         ) : null}
