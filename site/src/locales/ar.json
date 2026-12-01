@@ -1,0 +1,150 @@
+{
+  "common": {
+    "repository": "المستودع",
+    "providersJson": "providers.json",
+    "schema": "المخطط",
+    "copied": "تم النسخ"
+  },
+  "language": {
+    "groupLabel": "اللغة"
+  },
+  "theme": {
+    "groupLabel": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "النظام"
+  },
+  "iconMode": {
+    "groupLabel": "الأيقونات",
+    "color": "ملوّنة",
+    "adaptive": "متكيّفة"
+  },
+  "home": {
+    "title": "دليل المزوّدين",
+    "activeProviders_zero": "{{count}} مزوّد نشط",
+    "activeProviders_one": "{{count}} مزوّد نشط",
+    "activeProviders_two": "مزوّدان نشطان ({{count}})",
+    "activeProviders_few": "{{count}} مزوّدين نشطين",
+    "activeProviders_many": "{{count}} مزوّدًا نشطًا",
+    "activeProviders_other": "{{count}} مزوّد نشط",
+    "resultsSummary": "عرض {{filtered}} من أصل {{total}} مزوّد نشط",
+    "searchLabel": "البحث عن المزوّدين",
+    "searchPlaceholder": "ابحث بالاسم أو المعرّف",
+    "typeGroupLabel": "نوع المزوّد",
+    "typeAll": "الكل",
+    "protocolFilterLabel": "البروتوكولات",
+    "protocolGroupCore": "البروتوكولات الأساسية",
+    "protocolGroupShared": "البروتوكولات المشتركة",
+    "protocolClear": "مسح البروتوكولات",
+    "countryFilterLabel": "بلد المنشأ",
+    "countryAll": "جميع البلدان",
+    "countryClear": "مسح فلتر البلد",
+    "resetFilters": "إعادة تعيين الفلاتر",
+    "emptyTitle": "لا يوجد مزوّدون مطابقون",
+    "emptyBody": "عدّل البحث أو الفلاتر، أو أعد تعيينها لتصفّح الدليل بالكامل."
+  },
+  "card": {
+    "endpoints_zero": "{{count}} نقطة نهاية",
+    "endpoints_one": "{{count}} نقطة نهاية",
+    "endpoints_two": "نقطتا نهاية ({{count}})",
+    "endpoints_few": "{{count}} نقاط نهاية",
+    "endpoints_many": "{{count}} نقطة نهاية",
+    "endpoints_other": "{{count}} نقطة نهاية"
+  },
+  "provider": {
+    "backToCatalog": "العودة إلى الدليل",
+    "copyId": "نسخ المعرّف",
+    "originCountry": "بلد المنشأ",
+    "visitCn": "زيارة موقع CN",
+    "visitGlobal": "زيارة الموقع العالمي",
+    "linksTitle": "الروابط",
+    "endpointsTitle": "نقاط النهاية",
+    "endpointGroupCore": "البروتوكولات الأساسية",
+    "endpointGroupShared": "البروتوكولات المشتركة",
+    "endpointGroupCustom": "نقاط نهاية مخصّصة",
+    "variablesTitle": "متغيّرات نقاط النهاية",
+    "variablesHint": "املأ المتغيّرات لتحديث جميع عناوين نقاط النهاية وقوائم النماذج أدناه فوريًا.",
+    "fillExample": "استخدام مثال",
+    "clearVariables": "مسح",
+    "template": "القالب",
+    "modelsTitle": "نقاط نهاية قوائم النماذج",
+    "format": "التنسيق",
+    "copyAddress": "نسخ العنوان",
+    "copyTemplate": "نسخ القالب",
+    "iconsTitle": "أشكال الأيقونات",
+    "iconOnLight": "على خلفية فاتحة",
+    "iconOnDark": "على خلفية داكنة",
+    "iconFallback": "احتياطي من color",
+    "copyIconUrl": "نسخ رابط SVG",
+    "downloadIcon": "تنزيل SVG",
+    "codeTitle": "البيانات الخام والتكامل",
+    "integrationTab": "مقتطفات التكامل",
+    "copyJson": "نسخ JSON",
+    "downloadJson": "تنزيل JSON",
+    "openJson": "فتح JSON الثابت",
+    "esmImport": "استيراد ESM",
+    "staticFetch": "جلب HTTP ثابت",
+    "copyCode": "نسخ الكود",
+    "rawJson": "JSON خام",
+    "schema": "مخطط Provider"
+  },
+  "notFound": {
+    "title": "الصفحة غير موجودة",
+    "description": "المسار أو معرّف المزوّد غير موجود. قد يكون مؤرشفًا أو قد يكون الرابط غير صحيح.",
+    "backToCatalog": "العودة إلى الدليل"
+  },
+  "domain": {
+    "type": {
+      "vendor": "مزوّد رسمي",
+      "relay": "وسيط",
+      "local": "محلي",
+      "decision": "قرار"
+    },
+    "capability": {
+      "text": "نص",
+      "image": "صور",
+      "audio": "صوت",
+      "video": "فيديو",
+      "embedding": "تضمين",
+      "rerank": "إعادة الترتيب",
+      "decision": "قرار",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "الموقع الرسمي",
+      "console": "لوحة التحكم",
+      "docs": "التوثيق",
+      "api_reference": "مرجع API",
+      "github": "GitHub",
+      "api_keys": "مفاتيح API",
+      "billing": "الفوترة",
+      "models": "النماذج",
+      "pricing": "الأسعار"
+    },
+    "modelsEndpointType": {
+      "default": "افتراضي",
+      "embedding": "التضمين",
+      "image": "الصور",
+      "reranker": "إعادة الترتيب"
+    }
+  }
+}

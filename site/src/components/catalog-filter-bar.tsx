@@ -43,7 +43,7 @@ function TypeOptionContent({ label, count }: { label: string; count: number }) {
     <span className="flex items-baseline gap-1.5">
       <span>{label}</span>
       {/* 计数随筛选升降，预留三位数字宽度，避免个位/十位/百位切换时挤动整条筛选栏。 */}
-      <span className="min-w-[3ch] text-right text-[10px] tabular-nums opacity-60">{count}</span>
+      <span className="min-w-[3ch] text-end text-[10px] tabular-nums opacity-60">{count}</span>
     </span>
   );
 }
@@ -134,7 +134,7 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
         <label className="relative min-w-0 flex-1 basis-56 sm:max-w-xs">
           <span className="sr-only">{t('home.searchLabel')}</span>
           <Search
-            className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-neutral-400"
+            className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-neutral-400"
             aria-hidden="true"
           />
           <Input
@@ -142,7 +142,7 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
             value={searchDraft}
             onChange={(event) => setSearchDraft(event.target.value)}
             placeholder={t('home.searchPlaceholder')}
-            className="h-8 pr-2 pl-8 text-xs"
+            className="h-8 pe-2 ps-8 text-xs"
           />
         </label>
 
@@ -226,7 +226,7 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
               aria-label={t('home.protocolClear')}
               title={t('home.protocolClear')}
               onClick={clearProtocols}
-              className="absolute top-1 right-1.5 text-muted-foreground"
+              className="absolute top-1 end-1.5 text-muted-foreground"
             >
               <X className="size-4" aria-hidden="true" />
             </Button>
@@ -252,7 +252,7 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
             >
               <Globe className="size-3.5 text-neutral-400" aria-hidden="true" />
               {/* 所有选项叠在同一个网格单元里，触发器宽度取最长标签；切换国家时宽度不变。 */}
-              <span className="grid text-left">
+              <span className="grid text-start">
                 {countryOptions.map((country) => (
                   <span key={country.value} aria-hidden="true" className="invisible col-start-1 row-start-1">
                     {country.label}
@@ -278,14 +278,14 @@ export function CatalogFilterBar({ filters, typeCounts, facets, onChange, onRese
               aria-label={t('home.countryClear')}
               title={t('home.countryClear')}
               onClick={clearCountry}
-              className="absolute top-1 right-1.5 text-muted-foreground"
+              className="absolute top-1 end-1.5 text-muted-foreground"
             >
               <X className="size-4" aria-hidden="true" />
             </Button>
           )}
         </div>
 
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center gap-2">
           <SegmentedControl
             groupLabel={t('iconMode.groupLabel')}
             value={iconMode}

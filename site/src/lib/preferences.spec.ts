@@ -4,6 +4,7 @@ import {
   LANGUAGE_LABELS,
   SUPPORTED_LANGUAGES,
   detectLanguage,
+  languageDirection,
   normalizeIconMode,
   normalizeLanguage,
   normalizeThemeSetting,
@@ -13,7 +14,20 @@ import {
 
 describe('supported languages', () => {
   it('exposes the expected order and native labels for every supported locale', () => {
-    expect(SUPPORTED_LANGUAGES).toEqual(['en', 'zh-CN', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'it', 'es', 'pt']);
+    expect(SUPPORTED_LANGUAGES).toEqual([
+      'en',
+      'zh-CN',
+      'zh-Hant',
+      'ja',
+      'ko',
+      'de',
+      'fr',
+      'it',
+      'es',
+      'pt',
+      'ru',
+      'ar',
+    ]);
     expect(LANGUAGE_LABELS).toEqual({
       en: 'English',
       'zh-CN': '简体中文',
@@ -25,7 +39,18 @@ describe('supported languages', () => {
       it: 'Italiano',
       es: 'Español',
       pt: 'Português',
+      ru: 'Русский',
+      ar: 'العربية',
     });
+  });
+
+  it('resolves RTL direction for Arabic and LTR for every other supported locale', () => {
+    expect(languageDirection('ar')).toBe('rtl');
+    for (const language of SUPPORTED_LANGUAGES) {
+      if (language !== 'ar') {
+        expect(languageDirection(language), language).toBe('ltr');
+      }
+    }
   });
 });
 
@@ -33,7 +58,7 @@ describe('detectLanguage', () => {
   it('prefers the first browser language that the site supports', () => {
     expect(detectLanguage(['zh-Hans-CN', 'en-US'])).toBe('zh-CN');
     expect(detectLanguage(['en-GB', 'zh-CN'])).toBe('en');
-    expect(detectLanguage(['ru-RU', 'ja-JP', 'en-US'])).toBe('ja');
+    expect(detectLanguage(['tr-TR', 'ja-JP', 'en-US'])).toBe('ja');
   });
 
   it('distinguishes Simplified and Traditional Chinese tags by script or region', () => {
@@ -57,10 +82,13 @@ describe('detectLanguage', () => {
     expect(detectLanguage(['it-CH'])).toBe('it');
     expect(detectLanguage(['es-MX'])).toBe('es');
     expect(detectLanguage(['pt-BR'])).toBe('pt');
+    expect(detectLanguage(['ru-RU'])).toBe('ru');
+    expect(detectLanguage(['ar-SA'])).toBe('ar');
+    expect(detectLanguage(['ar-EG'])).toBe('ar');
   });
 
   it('falls back to the default language when no candidate is supported', () => {
-    expect(detectLanguage(['ru-RU', 'ar-SA'])).toBe(DEFAULT_LANGUAGE);
+    expect(detectLanguage(['tr-TR', 'pl-PL'])).toBe(DEFAULT_LANGUAGE);
     expect(detectLanguage([])).toBe(DEFAULT_LANGUAGE);
   });
 });
@@ -74,12 +102,15 @@ describe('normalizeLanguage', () => {
     expect(normalizeLanguage('JA')).toBe('ja');
     expect(normalizeLanguage('fr')).toBe('fr');
     expect(normalizeLanguage('pt')).toBe('pt');
+    expect(normalizeLanguage('ru')).toBe('ru');
+    expect(normalizeLanguage('AR')).toBe('ar');
   });
 
   it('rejects unsupported or empty stored values', () => {
-    expect(normalizeLanguage('ru')).toBeUndefined();
+    expect(normalizeLanguage('tr')).toBeUndefined();
     expect(normalizeLanguage('zh-TW')).toBeUndefined();
     expect(normalizeLanguage('pt-BR')).toBeUndefined();
+    expect(normalizeLanguage('ar-SA')).toBeUndefined();
     expect(normalizeLanguage('')).toBeUndefined();
     expect(normalizeLanguage(null)).toBeUndefined();
   });
@@ -89,13 +120,16 @@ describe('resolveInitialLanguage', () => {
   it('lets a valid stored preference win over browser detection', () => {
     expect(resolveInitialLanguage('zh-CN', ['en-US'])).toBe('zh-CN');
     expect(resolveInitialLanguage('zh-Hant', ['zh-CN'])).toBe('zh-Hant');
+    expect(resolveInitialLanguage('ar', ['en-US'])).toBe('ar');
     expect(resolveInitialLanguage('en', ['zh-CN'])).toBe('en');
   });
 
   it('detects from the browser when the stored value is missing or invalid', () => {
     expect(resolveInitialLanguage(null, ['zh-CN'])).toBe('zh-CN');
     expect(resolveInitialLanguage(null, ['zh-TW'])).toBe('zh-Hant');
-    expect(resolveInitialLanguage('ru', ['en-GB'])).toBe('en');
+    expect(resolveInitialLanguage(null, ['ru-RU'])).toBe('ru');
+    expect(resolveInitialLanguage(null, ['ar-AE'])).toBe('ar');
+    expect(resolveInitialLanguage('tr', ['en-GB'])).toBe('en');
   });
 });
 

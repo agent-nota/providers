@@ -63,11 +63,15 @@ interface EndpointAddressProps {
 function EndpointAddress({ value, template, labels }: EndpointAddressProps) {
   return (
     <div className="min-w-0 flex-1">
-      <code className="block break-all font-mono text-xs text-neutral-700 dark:text-neutral-300">{value}</code>
+      <code dir="ltr" className="block break-all text-left font-mono text-xs text-neutral-700 dark:text-neutral-300">
+        {value}
+      </code>
       {value !== template ? (
         <p className="mt-1 flex items-center gap-1 text-[11px] text-neutral-400 dark:text-neutral-500">
           <span className="shrink-0">{labels.templateLabel}</span>
-          <code className="break-all font-mono">{template}</code>
+          <code dir="ltr" className="break-all font-mono">
+            {template}
+          </code>
           <CopyButton value={template} label={labels.copyTemplate} copiedLabel={labels.copied} className="size-6" />
         </p>
       ) : null}
@@ -125,7 +129,7 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
           to={{ pathname: '/', search: location.search }}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         >
-          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          <ArrowLeft className="size-3.5 rtl:rotate-180" aria-hidden="true" />
           {t('provider.backToCatalog')}
         </Link>
 
@@ -134,12 +138,16 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-semibold tracking-tight">{record.name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">
+                <bdi dir="ltr">{record.name}</bdi>
+              </h1>
               <Badge variant={record.type}>{domainLabel(language, 'type', record.type)}</Badge>
             </div>
 
             <div className="mt-1 flex flex-wrap items-center gap-1">
-              <span className="font-mono text-sm text-neutral-500 dark:text-neutral-400">{entry.id}</span>
+              <span dir="ltr" className="font-mono text-sm text-neutral-500 dark:text-neutral-400">
+                {entry.id}
+              </span>
               <CopyButton
                 value={entry.id}
                 label={t('provider.copyId')}
@@ -169,7 +177,7 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
                     <ArrowLeftRight className="size-3" aria-hidden="true" />
                     {regionPairing.variant === 'cn' ? t('provider.visitGlobal') : t('provider.visitCn')}
                     <span className="font-normal text-neutral-400 dark:text-neutral-500">
-                      {regionPairing.partner.record.name}
+                      <bdi dir="ltr">{regionPairing.partner.record.name}</bdi>
                     </span>
                   </Link>
                 ) : null}
@@ -188,7 +196,7 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
             ) : null}
 
             {record.description ? (
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              <p dir="auto" className="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
                 {record.description}
               </p>
             ) : null}
@@ -213,7 +221,10 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
                     {domainLabel(language, 'link', link.key)}
                     <ExternalLink className="size-3.5 text-neutral-400" aria-hidden="true" />
                   </span>
-                  <span className="mt-1 truncate font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+                  <span
+                    dir="ltr"
+                    className="mt-1 truncate text-left font-mono text-[11px] text-neutral-400 dark:text-neutral-500"
+                  >
                     {link.url}
                   </span>
                 </a>
@@ -261,11 +272,17 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
                       className="min-w-0 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800"
                     >
                       <label htmlFor={inputId} className="block">
-                        <span className="font-mono text-xs font-medium text-neutral-800 dark:text-neutral-200">
+                        <span
+                          dir="ltr"
+                          className="inline-block font-mono text-xs font-medium text-neutral-800 dark:text-neutral-200"
+                        >
                           {`{${name}}`}
                         </span>
                         {definition.description ? (
-                          <span className="mt-0.5 block text-[11px] leading-4 text-neutral-500 dark:text-neutral-400">
+                          <span
+                            dir="auto"
+                            className="mt-0.5 block text-[11px] leading-4 text-neutral-500 dark:text-neutral-400"
+                          >
                             {definition.description}
                           </span>
                         ) : null}
@@ -275,6 +292,7 @@ function ProviderDetail({ entry }: { entry: ProviderEntry }) {
                         <Input
                           id={inputId}
                           type="text"
+                          dir="ltr"
                           value={variableValues[name] ?? ''}
                           onChange={(event) => updateVariable(name, event.target.value)}
                           placeholder={example ?? ''}

@@ -1,0 +1,146 @@
+{
+  "common": {
+    "repository": "Репозиторий",
+    "providersJson": "providers.json",
+    "schema": "Схема",
+    "copied": "Скопировано"
+  },
+  "language": {
+    "groupLabel": "Язык"
+  },
+  "theme": {
+    "groupLabel": "Тема",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Системная"
+  },
+  "iconMode": {
+    "groupLabel": "Иконки",
+    "color": "Цветные",
+    "adaptive": "Адаптивные"
+  },
+  "home": {
+    "title": "Каталог провайдеров",
+    "activeProviders_one": "{{count}} активный провайдер",
+    "activeProviders_few": "{{count}} активных провайдера",
+    "activeProviders_many": "{{count}} активных провайдеров",
+    "activeProviders_other": "{{count}} активных провайдеров",
+    "resultsSummary": "Показано {{filtered}} из {{total}} активных провайдеров",
+    "searchLabel": "Поиск провайдеров",
+    "searchPlaceholder": "Поиск по названию или ID",
+    "typeGroupLabel": "Тип провайдера",
+    "typeAll": "Все",
+    "protocolFilterLabel": "Протоколы",
+    "protocolGroupCore": "Основные протоколы",
+    "protocolGroupShared": "Общие протоколы",
+    "protocolClear": "Очистить протоколы",
+    "countryFilterLabel": "Страна происхождения",
+    "countryAll": "Все страны",
+    "countryClear": "Сбросить фильтр страны",
+    "resetFilters": "Сбросить фильтры",
+    "emptyTitle": "Подходящих провайдеров не найдено",
+    "emptyBody": "Измените запрос или фильтры либо сбросьте их, чтобы просмотреть весь каталог."
+  },
+  "card": {
+    "endpoints_one": "{{count}} эндпоинт",
+    "endpoints_few": "{{count}} эндпоинта",
+    "endpoints_many": "{{count}} эндпоинтов",
+    "endpoints_other": "{{count}} эндпоинтов"
+  },
+  "provider": {
+    "backToCatalog": "Назад в каталог",
+    "copyId": "Копировать ID",
+    "originCountry": "Страна происхождения",
+    "visitCn": "Сайт CN",
+    "visitGlobal": "Сайт Global",
+    "linksTitle": "Ссылки",
+    "endpointsTitle": "Эндпоинты",
+    "endpointGroupCore": "Основные протоколы",
+    "endpointGroupShared": "Общие протоколы",
+    "endpointGroupCustom": "Пользовательские эндпоинты",
+    "variablesTitle": "Переменные эндпоинтов",
+    "variablesHint": "Заполните переменные, чтобы все адреса эндпоинтов и списков моделей ниже обновлялись в реальном времени.",
+    "fillExample": "Пример",
+    "clearVariables": "Очистить",
+    "template": "Шаблон",
+    "modelsTitle": "Эндпоинты списков моделей",
+    "format": "Формат",
+    "copyAddress": "Копировать адрес",
+    "copyTemplate": "Копировать шаблон",
+    "iconsTitle": "Варианты иконок",
+    "iconOnLight": "На светлом",
+    "iconOnDark": "На тёмном",
+    "iconFallback": "Откат к color",
+    "copyIconUrl": "Копировать URL SVG",
+    "downloadIcon": "Скачать SVG",
+    "codeTitle": "Исходные данные и интеграция",
+    "integrationTab": "Примеры интеграции",
+    "copyJson": "Копировать JSON",
+    "downloadJson": "Скачать JSON",
+    "openJson": "Открыть статический JSON",
+    "esmImport": "ESM-импорт",
+    "staticFetch": "Статический HTTP fetch",
+    "copyCode": "Копировать код",
+    "rawJson": "Исходный JSON",
+    "schema": "Схема Provider"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "description": "Указанный путь или идентификатор провайдера не существует. Возможно, запись перенесена в архив или ссылка неверна.",
+    "backToCatalog": "Назад в каталог"
+  },
+  "domain": {
+    "type": {
+      "vendor": "Вендор",
+      "relay": "Ретранслятор",
+      "local": "Локальный",
+      "decision": "Решения"
+    },
+    "capability": {
+      "text": "Текст",
+      "image": "Изображения",
+      "audio": "Аудио",
+      "video": "Видео",
+      "embedding": "Эмбеддинги",
+      "rerank": "Реранкинг",
+      "decision": "Решения",
+      "3d": "3D"
+    },
+    "protocol": {
+      "anthropic_messages": "Anthropic Messages",
+      "openai_responses": "OpenAI Responses",
+      "openai_chat_completions": "OpenAI Chat Completions",
+      "google_generate_content": "Google generateContent",
+      "google_interactions": "Google Interactions",
+      "openai_embeddings": "OpenAI Embeddings",
+      "openai_images_generations": "OpenAI Images Generations",
+      "openai_audio_speech": "OpenAI Audio Speech",
+      "openai_audio_transcriptions": "OpenAI Audio Transcriptions",
+      "cohere_rerank": "Cohere Rerank",
+      "system_one": "System One"
+    },
+    "format": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google": "Google",
+      "ollama": "Ollama"
+    },
+    "link": {
+      "official": "Официальный сайт",
+      "console": "Консоль",
+      "docs": "Документация",
+      "api_reference": "Справочник API",
+      "github": "GitHub",
+      "api_keys": "API-ключи",
+      "billing": "Биллинг",
+      "models": "Модели",
+      "pricing": "Тарифы"
+    },
+    "modelsEndpointType": {
+      "default": "По умолчанию",
+      "embedding": "Эмбеддинги",
+      "image": "Изображения",
+      "reranker": "Реранкеры"
+    }
+  }
+}

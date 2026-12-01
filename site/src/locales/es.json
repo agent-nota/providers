@@ -22,6 +22,7 @@
   "home": {
     "title": "Catálogo de proveedores",
     "activeProviders_one": "{{count}} proveedor activo",
+    "activeProviders_many": "{{count}} proveedores activos",
     "activeProviders_other": "{{count}} proveedores activos",
     "resultsSummary": "Mostrando {{filtered}} de {{total}} proveedores activos",
     "searchLabel": "Buscar proveedores",
@@ -41,6 +42,7 @@
   },
   "card": {
     "endpoints_one": "{{count}} endpoint",
+    "endpoints_many": "{{count}} endpoints",
     "endpoints_other": "{{count}} endpoints"
   },
   "provider": {

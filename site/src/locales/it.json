@@ -22,6 +22,7 @@
   "home": {
     "title": "Catalogo provider",
     "activeProviders_one": "{{count}} provider attivo",
+    "activeProviders_many": "{{count}} provider attivi",
     "activeProviders_other": "{{count}} provider attivi",
     "resultsSummary": "Visualizzazione di {{filtered}} su {{total}} provider attivi",
     "searchLabel": "Cerca provider",
@@ -41,6 +42,7 @@
   },
   "card": {
     "endpoints_one": "{{count}} endpoint",
+    "endpoints_many": "{{count}} endpoint",
     "endpoints_other": "{{count}} endpoint"
   },
   "provider": {

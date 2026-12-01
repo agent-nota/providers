@@ -39,10 +39,12 @@ export function TopBar() {
             height={28}
             className="size-7 rounded-md ring-1 ring-black/10 dark:ring-white/15"
           />
-          <span className="hidden text-sm font-semibold tracking-tight md:inline">Agent Nota \ Providers</span>
+          <span dir="ltr" className="hidden text-sm font-semibold tracking-tight md:inline">
+            Agent Nota \ Providers
+          </span>
         </Link>
 
-        <nav className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+        <nav className="ms-auto flex flex-wrap items-center justify-end gap-1.5">
           <div className="flex items-center gap-1">
             <a
               className={navLinkClass}

@@ -28,10 +28,14 @@
             it: 'it',
             es: 'es',
             pt: 'pt',
+            ru: 'ru',
+            ar: 'ar',
           };
           const rawLanguage = (localStorage.getItem('agent-nota-providers:language') ?? '').trim().toLowerCase();
           if (Object.hasOwn(languages, rawLanguage)) {
-            document.documentElement.lang = languages[rawLanguage];
+            const resolvedLanguage = languages[rawLanguage];
+            document.documentElement.lang = resolvedLanguage;
+            document.documentElement.dir = resolvedLanguage === 'ar' ? 'rtl' : 'ltr';
           }
         } catch {
           // 存储不可用时保持默认浅色；挂载后的偏好提供者会重新应用。

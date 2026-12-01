@@ -14,6 +14,8 @@ describe('countryName', () => {
     expect(countryName('us', 'it')).toBe('Stati Uniti');
     expect(countryName('us', 'es')).toBe('Estados Unidos');
     expect(countryName('us', 'pt')).toBe('Estados Unidos');
+    expect(countryName('us', 'ru')).toBe('Соединенные Штаты');
+    expect(countryName('us', 'ar')).toBe('الولايات المتحدة');
     expect(countryName('gb', 'zh-CN')).toBe('英国');
     expect(countryName('de', 'en')).toBe('Germany');
 

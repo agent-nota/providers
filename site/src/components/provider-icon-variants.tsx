@@ -28,7 +28,7 @@ function IconPreviewPane({ backdrop, label, src, placeholder }: IconPreviewPaneP
     >
       <span
         className={cn(
-          'absolute left-2 top-1.5 text-[10px]',
+          'absolute start-2 top-1.5 text-[10px]',
           backdrop === 'light' ? 'text-neutral-400' : 'text-neutral-500'
         )}
       >

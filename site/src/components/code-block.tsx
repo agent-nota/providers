@@ -40,7 +40,7 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
   }, [code, language]);
 
   return (
-    <div className={cn('code-surface', className)}>
+    <div dir="ltr" className={cn('code-surface text-left', className)}>
       {html === undefined ? (
         <pre className="bg-white text-neutral-800 dark:bg-[#121212] dark:text-neutral-200">
           <code>{code}</code>

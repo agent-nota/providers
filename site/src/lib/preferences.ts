@@ -1,5 +1,20 @@
-export const SUPPORTED_LANGUAGES = ['en', 'zh-CN', 'zh-Hant', 'ja', 'ko', 'de', 'fr', 'it', 'es', 'pt'] as const;
+export const SUPPORTED_LANGUAGES = [
+  'en',
+  'zh-CN',
+  'zh-Hant',
+  'ja',
+  'ko',
+  'de',
+  'fr',
+  'it',
+  'es',
+  'pt',
+  'ru',
+  'ar',
+] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
+
+export type TextDirection = 'ltr' | 'rtl';
 
 export const LANGUAGE_LABELS = {
   en: 'English',
@@ -12,7 +27,15 @@ export const LANGUAGE_LABELS = {
   it: 'Italiano',
   es: 'Español',
   pt: 'Português',
+  ru: 'Русский',
+  ar: 'العربية',
 } as const satisfies Record<Language, string>;
+
+const RTL_LANGUAGES: ReadonlySet<Language> = new Set(['ar']);
+
+export function languageDirection(language: Language): TextDirection {
+  return RTL_LANGUAGES.has(language) ? 'rtl' : 'ltr';
+}
 
 // 浏览器语言由语言探测覆盖；未命中受支持语言时回退英文，符合开发者工具站点的通行默认。
 export const DEFAULT_LANGUAGE: Language = 'en';

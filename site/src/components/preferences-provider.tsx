@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import i18n, { initialLanguage } from '@/lib/i18n';
 import { readPreference, writePreference } from '@/lib/preference-storage';
@@ -5,17 +6,20 @@ import {
   DEFAULT_ICON_MODE,
   DEFAULT_THEME_SETTING,
   PREFERENCE_STORAGE_KEYS,
+  languageDirection,
   normalizeIconMode,
   normalizeThemeSetting,
   resolveTheme,
   type IconMode,
   type Language,
   type ResolvedTheme,
+  type TextDirection,
   type ThemeSetting,
 } from '@/lib/preferences';
 
 interface PreferencesContextValue {
   language: Language;
+  direction: TextDirection;
   setLanguage: (language: Language) => void;
   themeSetting: ThemeSetting;
   setThemeSetting: (setting: ThemeSetting) => void;
@@ -42,6 +46,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     resolveTheme(themeSetting, systemPrefersDark())
   );
 
+  const direction = languageDirection(language);
+
   // 只有手动切换才写入本地存储，避免首次访问的浏览器探测结果被固化。
   const setLanguage = useCallback((nextLanguage: Language) => {
     setLanguageState(nextLanguage);
@@ -51,7 +57,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void i18n.changeLanguage(language);
     document.documentElement.lang = language;
-  }, [language]);
+    document.documentElement.dir = direction;
+  }, [language, direction]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -78,6 +85,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const value = useMemo<PreferencesContextValue>(
     () => ({
       language,
+      direction,
       setLanguage,
       themeSetting,
       setThemeSetting,
@@ -85,10 +93,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       iconMode,
       setIconMode,
     }),
-    [language, setLanguage, themeSetting, resolvedTheme, iconMode]
+    [language, direction, setLanguage, themeSetting, resolvedTheme, iconMode]
   );
 
-  return <PreferencesContext value={value}>{children}</PreferencesContext>;
+  return (
+    <PreferencesContext value={value}>
+      <DirectionProvider direction={direction}>{children}</DirectionProvider>
+    </PreferencesContext>
+  );
 }
 
 export function usePreferences(): PreferencesContextValue {

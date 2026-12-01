@@ -52,7 +52,7 @@ export function ProviderCodePanel({ entry }: { entry: ProviderEntry }) {
           <TabsContent value="json" className="mt-2">
             <div className="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-900">
-                <code className="truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                <code dir="ltr" className="truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                   {jsonPath}
                 </code>
                 <div className="flex shrink-0 items-center gap-1">

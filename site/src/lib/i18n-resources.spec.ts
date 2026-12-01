@@ -113,43 +113,79 @@ describe('schema alignment', () => {
 });
 
 describe('ui resources', () => {
+  const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
+  const PLURAL_BASE_KEYS = ['home.activeProviders', 'card.endpoints'] as const;
+
   const flatten = (value: object, prefix = ''): Array<[string, string]> =>
     Object.entries(value).flatMap(([key, child]) =>
       typeof child === 'string' ? [[`${prefix}${key}`, child]] : flatten(child as object, `${prefix}${key}.`)
     );
 
+  const baseKey = (key: string): string => key.replace(PLURAL_SUFFIX, '');
   const placeholders = (text: string): string[] => [...text.matchAll(/\{\{[^}]+\}\}/g)].map(([token]) => token).sort();
 
-  it('defines the same non-empty UI keys and interpolation placeholders in every supported language', () => {
+  it('defines the same logical UI keys, required CLDR plural forms, and placeholders in every supported language', () => {
     const englishEntries = flatten(resources.en.translation);
-    const englishKeys = englishEntries.map(([key]) => key).sort();
-    const englishPlaceholders = new Map(englishEntries.map(([key, value]) => [key, placeholders(value)]));
+    const englishBaseKeys = [...new Set(englishEntries.map(([key]) => baseKey(key)))].sort();
+    const englishPlaceholders = new Map(englishEntries.map(([key, value]) => [baseKey(key), placeholders(value)]));
 
     for (const language of SUPPORTED_LANGUAGES) {
       const entries = flatten(resources[language].translation);
-      expect(entries.map(([key]) => key).sort(), language).toEqual(englishKeys);
+      const entryMap = new Map(entries);
+      const languageBaseKeys = [...new Set(entries.map(([key]) => baseKey(key)))].sort();
+
+      expect(languageBaseKeys, language).toEqual(englishBaseKeys);
+
+      const requiredCategories = new Set([
+        ...new Intl.PluralRules(language).resolvedOptions().pluralCategories,
+        'other',
+      ]);
+      for (const prefix of PLURAL_BASE_KEYS) {
+        for (const category of requiredCategories) {
+          expect(entryMap.has(`${prefix}_${category}`), `${language} ${prefix}_${category}`).toBe(true);
+        }
+      }
 
       for (const [key, value] of entries) {
         expect(value.trim().length, `${language} ${key}`).toBeGreaterThan(0);
-        expect(placeholders(value), `${language} ${key}`).toEqual(englishPlaceholders.get(key));
+        expect(placeholders(value), `${language} ${key}`).toEqual(englishPlaceholders.get(baseKey(key)));
       }
     }
   });
 
-  it('resolves translations and plural forms via i18next for every supported language', async () => {
+  it('resolves translations and CLDR plural forms via i18next for every supported language', async () => {
+    const sampleCounts = [0, 1, 2, 3, 5, 11, 21, 100];
+
     for (const language of SUPPORTED_LANGUAGES) {
       await i18n.changeLanguage(language);
       expect(i18n.t('home.title'), language).toBe(resources[language].translation.home.title);
-      expect(i18n.t('card.endpoints', { count: 1 }), `${language} count=1`).toContain('1');
-      expect(i18n.t('card.endpoints', { count: 2 }), `${language} count=2`).toContain('2');
+
+      for (const count of sampleCounts) {
+        expect(i18n.t('card.endpoints', { count }), `${language} count=${count}`).toContain(String(count));
+      }
     }
+
+    await i18n.changeLanguage('ru');
+    expect(i18n.t('card.endpoints', { count: 1 })).toBe('1 эндпоинт');
+    expect(i18n.t('card.endpoints', { count: 2 })).toBe('2 эндпоинта');
+    expect(i18n.t('card.endpoints', { count: 5 })).toBe('5 эндпоинтов');
+    expect(i18n.t('card.endpoints', { count: 21 })).toBe('21 эндпоинт');
+
+    await i18n.changeLanguage('ar');
+    expect(i18n.t('card.endpoints', { count: 0 })).toBe('0 نقطة نهاية');
+    expect(i18n.t('card.endpoints', { count: 1 })).toBe('1 نقطة نهاية');
+    expect(i18n.t('card.endpoints', { count: 2 })).toBe('نقطتا نهاية (2)');
+    expect(i18n.t('card.endpoints', { count: 3 })).toBe('3 نقاط نهاية');
+    expect(i18n.t('card.endpoints', { count: 11 })).toBe('11 نقطة نهاية');
+    expect(i18n.t('card.endpoints', { count: 100 })).toBe('100 نقطة نهاية');
   });
 
-  it('keeps the inline language map in site/index.html aligned with SUPPORTED_LANGUAGES', () => {
+  it('keeps the inline language map and RTL rule in site/index.html aligned with SUPPORTED_LANGUAGES', () => {
     const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
     for (const language of SUPPORTED_LANGUAGES) {
       expect(html, language).toContain(`'${language}'`);
     }
+    expect(html).toContain("'rtl'");
   });
 });

@@ -58,15 +58,19 @@ export function ProviderCard({ entry }: ProviderCardProps) {
           <ProviderIcon icon={record.icon} name={record.name} />
 
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">{record.name}</h2>
-            <p className="mt-0.5 truncate font-mono text-xs text-neutral-500 dark:text-neutral-400">{entry.id}</p>
+            <h2 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              <bdi dir="ltr">{record.name}</bdi>
+            </h2>
+            <p className="mt-0.5 truncate font-mono text-xs text-neutral-500 dark:text-neutral-400">
+              <bdi dir="ltr">{entry.id}</bdi>
+            </p>
           </div>
 
           <Badge variant={record.type}>{domainLabel(language, 'type', record.type)}</Badge>
         </div>
 
         {record.description ? (
-          <p className="mt-3 line-clamp-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+          <p dir="auto" className="mt-3 line-clamp-2 text-xs leading-5 text-neutral-600 dark:text-neutral-400">
             {record.description}
           </p>
         ) : null}
@@ -91,7 +95,7 @@ export function ProviderCard({ entry }: ProviderCardProps) {
           </div>
 
           {quickLinks.length > 0 ? (
-            <div className="-ml-1.5 mt-1 flex flex-wrap items-center gap-1">
+            <div className="-ms-1.5 mt-1 flex flex-wrap items-center gap-1">
               {quickLinks.map((link) => (
                 <a
                   key={link.key}
