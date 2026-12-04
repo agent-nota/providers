@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "runpod",
+  "name": "RunPod Serverless",
+  "description": "RunPod Serverless OpenAI-compatible inference endpoints.",
+  "type": "relay",
+  "capabilities": ["text", "embedding"],
+  "origin_country": "us",
+  "links": {
+    "official": "https://www.runpod.io/",
+    "docs": "https://docs.runpod.io/serverless/workers/vllm/openai-compatibility"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.runpod.ai/v2/{endpoint_id}/openai/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.runpod.ai/v2/{endpoint_id}/openai/v1"
+  },
+  "endpoint_variables": {
+    "endpoint_id": {
+      "description": "RunPod serverless endpoint identifier.",
+      "example": "abc123def456"
+    }
+  },
+  "icon": {
+    "color": "icons/runpod/color.svg",
+    "light": "icons/runpod/light.svg",
+    "dark": "icons/runpod/dark.svg"
+  }
+}

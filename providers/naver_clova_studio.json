@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "naver_clova_studio",
+  "name": "NAVER CLOVA Studio",
+  "description": "Official NAVER CLOVA Studio API for HyperCLOVA X, embeddings, and reranking.",
+  "type": "vendor",
+  "capabilities": ["text", "embedding", "rerank"],
+  "origin_country": "kr",
+  "links": {
+    "official": "https://www.ncloud.com/product/aiService/clovaStudio",
+    "docs": "https://api.ncloud-docs.com/docs/ai-naver-clovastudio-summary"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://clovastudio.stream.ntruss.com/v1/openai"
+  },
+  "custom_endpoints": {
+    "clova_studio": "https://clovastudio.stream.ntruss.com/v3"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://clovastudio.stream.ntruss.com/v1/openai/models",
+      "format": "openai"
+    }
+  },
+  "icon": {
+    "color": "icons/naver_clova_studio/color.svg",
+    "light": "icons/naver_clova_studio/light.svg",
+    "dark": "icons/naver_clova_studio/dark.svg"
+  }
+}

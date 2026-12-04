@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "synthesia",
+  "name": "Synthesia",
+  "description": "Official Synthesia API for AI avatar video generation and localization.",
+  "type": "vendor",
+  "capabilities": ["video"],
+  "origin_country": "gb",
+  "links": {
+    "official": "https://www.synthesia.io",
+    "docs": "https://developers.synthesia.io"
+  },
+  "custom_endpoints": {
+    "synthesia": "https://api.synthesia.io/v2"
+  },
+  "icon": {
+    "color": "icons/synthesia/color.svg",
+    "light": "icons/synthesia/light.svg",
+    "dark": "icons/synthesia/dark.svg"
+  }
+}

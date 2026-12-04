@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "sap_ai_core",
+  "name": "SAP AI Core",
+  "description": "SAP AI Core enterprise AI platform inference API.",
+  "type": "relay",
+  "capabilities": ["text", "embedding"],
+  "origin_country": "de",
+  "links": {
+    "official": "https://www.sap.com/products/artificial-intelligence/ai-core.html",
+    "docs": "https://help.sap.com/docs/sap-ai-core"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://{ai_api_host}/v2/inference/deployments/{deployment_id}"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://{ai_api_host}/v2/inference/deployments/{deployment_id}"
+  },
+  "endpoint_variables": {
+    "ai_api_host": {
+      "description": "Host portion of AI_API_URL from the SAP AI Core service key.",
+      "example": "api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com"
+    },
+    "deployment_id": {
+      "description": "SAP AI Core deployment identifier for the target model.",
+      "example": "d1234567890abcdef"
+    }
+  },
+  "icon": {
+    "color": "icons/sap_ai_core/color.svg",
+    "light": "icons/sap_ai_core/light.svg",
+    "dark": "icons/sap_ai_core/dark.svg"
+  }
+}

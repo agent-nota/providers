@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "jd_joymaas",
+  "name": "JD Cloud JoyMaaS",
+  "description": "JD Cloud JoyMaaS model aggregation API.",
+  "type": "relay",
+  "capabilities": ["text", "embedding"],
+  "origin_country": "cn",
+  "links": {
+    "official": "https://joymaas.jdcloud.com",
+    "docs": "https://docs.jdcloud.com/cn/joymaas/product"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://modelservice.jdcloud.com/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://modelservice.jdcloud.com/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://modelservice.jdcloud.com/v1/models",
+      "format": "openai"
+    }
+  },
+  "icon": {
+    "color": "icons/jd_joymaas/color.svg",
+    "light": "icons/jd_joymaas/light.svg",
+    "dark": "icons/jd_joymaas/dark.svg"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "adobe_firefly",
+  "name": "Adobe Firefly",
+  "description": "Official Adobe Firefly Services API for image and video generation.",
+  "type": "vendor",
+  "capabilities": ["image", "video"],
+  "origin_country": "us",
+  "links": {
+    "official": "https://www.adobe.com",
+    "docs": "https://developer.adobe.com/firefly-services/docs/"
+  },
+  "custom_endpoints": {
+    "adobe_firefly": "https://firefly-api.adobe.io"
+  },
+  "icon": {
+    "color": "icons/adobe_firefly/color.svg",
+    "light": "icons/adobe_firefly/light.svg",
+    "dark": "icons/adobe_firefly/dark.svg"
+  }
+}

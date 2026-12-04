@@ -1,5 +1,16 @@
 # @agent-nota/providers
 
+## 1.0.3
+
+### Patch Changes
+
+- feat: add 8 provider records across enterprise platforms, regional vendors, and media APIs
+
+  - **Enterprise and cloud**: add SAP AI Core, Vultr Serverless Inference, RunPod Serverless, and JD Cloud JoyMaaS.
+  - **Regional vendors**: add NAVER CLOVA Studio and Yandex AI Studio.
+  - **Media APIs**: add Adobe Firefly and Synthesia.
+  - **Metadata**: records use three-tier endpoints and controlled capabilities, with model list endpoints where the response format is supported.
+
 ## 1.0.2
 
 ### Patch Changes

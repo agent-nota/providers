@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "yandex_ai_studio",
+  "name": "Yandex AI Studio",
+  "description": "Official Yandex AI Studio API for YandexGPT, YandexART, and embeddings.",
+  "type": "vendor",
+  "capabilities": ["text", "image", "embedding"],
+  "origin_country": "ru",
+  "links": {
+    "official": "https://aistudio.yandex.ru",
+    "docs": "https://aistudio.yandex.ru/docs/en/"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://llm.api.cloud.yandex.net/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://llm.api.cloud.yandex.net/v1"
+  },
+  "custom_endpoints": {
+    "yandex_art": "https://llm.api.cloud.yandex.net/foundationModels/v1"
+  },
+  "models_endpoints": {
+    "default": {
+      "url": "https://llm.api.cloud.yandex.net/v1/models",
+      "format": "openai"
+    }
+  },
+  "icon": {
+    "color": "icons/yandex_ai_studio/color.svg",
+    "light": "icons/yandex_ai_studio/light.svg",
+    "dark": "icons/yandex_ai_studio/dark.svg"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@agent-nota/providers",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Structured metadata for AI model providers.",
   "homepage": "https://github.com/agent-nota/providers#readme",
   "bugs": {

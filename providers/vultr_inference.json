@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "vultr_inference",
+  "name": "Vultr Serverless Inference",
+  "description": "Vultr Serverless Inference API for chat, image, audio, and embedding models.",
+  "type": "relay",
+  "capabilities": ["text", "image", "audio", "embedding"],
+  "origin_country": "us",
+  "links": {
+    "official": "https://www.vultr.com/products/serverless-inference/",
+    "docs": "https://api.vultrinference.com/"
+  },
+  "endpoints": {
+    "openai_chat_completions": "https://api.vultrinference.com/v1",
+    "openai_responses": "https://api.vultrinference.com/v1"
+  },
+  "shared_endpoints": {
+    "openai_embeddings": "https://api.vultrinference.com/v1",
+    "openai_images_generations": "https://api.vultrinference.com/v1",
+    "openai_audio_speech": "https://api.vultrinference.com/v1",
+    "openai_audio_transcriptions": "https://api.vultrinference.com/v1"
+  },
+  "icon": {
+    "color": "icons/vultr_inference/color.svg",
+    "light": "icons/vultr_inference/light.svg",
+    "dark": "icons/vultr_inference/dark.svg"
+  }
+}
